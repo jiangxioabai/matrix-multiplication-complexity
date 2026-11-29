@@ -54,8 +54,18 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 .compare-count{font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .compare-shape{width:clamp(62px,10vw,120px);margin:.15rem auto}
 .comparison figcaption{border-top:1px solid var(--rule);padding:.66rem 1rem;color:var(--muted);font-size:.88rem}
+.object-label{font-weight:700}
+.compare-dimension,.shared-output output{font-size:clamp(1.04rem,2.3vw,1.6rem);font-weight:700;font-variant-numeric:tabular-nums}
+.comparison .shared-output{background:#edf0e6;display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;color:var(--ink)}
+.operation-details{margin:.6rem 0 0;padding:.65rem 0;border-bottom:1px solid var(--rule)}
+.operation-details summary{cursor:pointer;color:var(--accent);font-weight:650}
+.operation-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1rem}
+.operation-details dd{margin:0;font-weight:700}
 .cache-controls{grid-template-columns:minmax(120px,20rem)}
 .cache-comparison .compare-panel svg{width:min(100%,170px);margin:auto auto .5rem}
+.cache-axis{fill:var(--ink);font-size:18px;font-weight:650}
+.edit-mark{color:#925d35}
+.edit-marker{fill:#925d35}
 .cache-result{margin:1rem 0 0}
 .research-links{border-top:1px solid var(--rule);padding-top:1rem;margin-top:.35rem;white-space:normal}
 .topic-demo{margin-top:2rem;margin-bottom:1.4rem}
@@ -137,7 +147,9 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
  .compare-controls{gap:.7rem;padding:.7rem}
  .compare-controls label,.compare-panel .muted{font-size:.78rem}
  .compare-panel .formula{font-size:.86rem}
+ .compare-panel .object-label{min-height:3.3em}
  .compare-panel .compare-count{font-size:.86rem}
+ .operation-details dl{grid-template-columns:1fr}
  .compare-controls output{float:none;display:block}
  .compact-note{padding:1rem}
  .steps>div+div,.dimensions>div+div{border-left:0;border-top:1px solid var(--rule)}

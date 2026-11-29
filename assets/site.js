@@ -21,13 +21,18 @@ function dimensions(prefix) {
 }
 
 function renderChain() {
-  const { n, a, d } = dimensions("size");
+  const n = 2 ** Number(byId("size-n").value);
+  const width = byId("size-d");
+  const d = Math.min(n, Number(width.value));
+  width.max = n;
+  width.value = d;
+  output("size-n", integer.format(n));
+  output("size-d", integer.format(d));
   text("linear-shape", integer.format(d) + " × 1");
   text("softmax-shape", integer.format(n) + " × " + integer.format(n));
   text("linear-cost", integer.format(2 * n * d) + " multiplications");
   text("softmax-cost", integer.format(n * n * d) + " multiplications");
-  text("softmax-exponent", "ω(1, " + a.toFixed(2) + ", 1)");
-  text("chain-output", "Both outputs have shape " + integer.format(n) + " × 1. The multiplication counts are for ordinary dot products in the indicated steps.");
+  text("chain-output", integer.format(n) + " × 1");
 }
 
 function renderScores() {
@@ -77,17 +82,35 @@ function renderRectangular() {
 }
 
 function renderCacheLayer(n, second) {
-  const count = second ? n * (n + 1) / 2 : n;
+  const total = n * (n + 1) / 2;
+  const count = second ? total : n;
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 220 220");
+  svg.setAttribute("viewBox", "0 0 250 257");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", count + " of " + (n * (n + 1) / 2) + " causal scores potentially depend on the edit.");
+  svg.setAttribute("aria-label", count + " of " + total + " causal scores may change. Rows are queries and columns are keys. The edited token is key one.");
   const step = 220 / n;
+  const gridX = 28;
+  const gridY = 35;
+  const markerX = gridX + (step - 2) / 2;
+  const marker = document.createElementNS(svg.namespaceURI, "path");
+  marker.setAttribute("d", "M" + (markerX - 5) + ",23 h10 l-5,8 z");
+  marker.setAttribute("class", "edit-marker");
+  svg.append(marker);
+  for (const [label, x, y, rotation] of [["Key", 138, 15, 0], ["Query", 13, 145, -90]]) {
+    const axis = document.createElementNS(svg.namespaceURI, "text");
+    axis.setAttribute("x", x);
+    axis.setAttribute("y", y);
+    axis.setAttribute("text-anchor", "middle");
+    axis.setAttribute("class", "cache-axis");
+    if (rotation) axis.setAttribute("transform", "rotate(" + rotation + " " + x + " " + y + ")");
+    axis.textContent = label;
+    svg.append(axis);
+  }
   for (let i = 0; i < n; i++) {
     for (let j = 0; j <= i; j++) {
       const cell = document.createElementNS(svg.namespaceURI, "rect");
-      cell.setAttribute("x", j * step);
-      cell.setAttribute("y", i * step);
+      cell.setAttribute("x", gridX + j * step);
+      cell.setAttribute("y", gridY + i * step);
       cell.setAttribute("width", step - 2);
       cell.setAttribute("height", step - 2);
       cell.setAttribute("fill", second || j === 0 ? "#36765c" : "#dee6d9");
@@ -96,7 +119,7 @@ function renderCacheLayer(n, second) {
   }
   const layer = second ? "second" : "first";
   byId("cache-" + layer + "-diagram").replaceChildren(svg);
-  text("cache-" + layer + "-caption", count + " scores can change.");
+  text("cache-" + layer + "-caption", count + " of " + total + " scores may change.");
 }
 
 function renderCache() {
@@ -137,7 +160,7 @@ if (typeof renderMathInElement === "function") {
     throwOnError: false
   });
 }
-if (byId("size-n")) listen(["size-n", "size-a"], renderChain);
+if (byId("size-n")) listen(["size-n", "size-d"], renderChain);
 if (byId("score-family")) listen(["score-family", "score-x", "score-shift"], renderScores);
 if (byId("rect-n")) listen(["rect-n", "rect-a"], renderRectangular);
 if (byId("cache-n")) listen(["cache-n"], renderCache);

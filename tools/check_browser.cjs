@@ -26,19 +26,31 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
   }
   if(name !== "tablet"){
     await page.goto(root);
+    assert.equal(await page.locator("#linear-cost").isVisible(),false);
+    assert.match(await page.locator("#chain-output").innerText(),/128 × 1/);
+    await page.getByText("Show direct multiplication counts",{exact:true}).click();
+    assert.equal(await page.locator("#linear-cost").isVisible(),true);
     assert.match(await page.locator("#linear-cost").innerText(),/3,072/);
     assert.match(await page.locator("#softmax-cost").innerText(),/196,608/);
     await page.locator("#size-n").press("ArrowRight");
-    assert.match(await page.locator("#softmax-cost").innerText(),/1,048,576/);
-    assert.match(await page.locator("#linear-shape").innerText(),/16 × 1/);
-    await page.locator("#size-a").press("End");
+    assert.match(await page.locator("#softmax-cost").innerText(),/786,432/);
+    assert.match(await page.locator("#linear-shape").innerText(),/12 × 1/);
+    assert.match(await page.locator("#chain-output").innerText(),/256 × 1/);
+    await page.locator("#size-d").press("End");
     assert.match(await page.locator("#softmax-cost").innerText(),/16,777,216/);
     assert.match(await page.locator("#linear-cost").innerText(),/131,072/);
-    assert.match(await page.locator("#cache-first-caption").innerText(),/8 scores/);
-    assert.match(await page.locator("#cache-second-caption").innerText(),/36 scores/);
+    await page.locator("#size-n").press("Home");
+    assert.equal(await page.locator("#size-d").inputValue(),"8");
+    assert.match(await page.locator("#linear-shape").innerText(),/8 × 1/);
+    await page.getByText("Show direct multiplication counts",{exact:true}).click();
+    assert.equal(await page.locator("#linear-cost").isVisible(),false);
+    assert.match(await page.locator("#cache-first-caption").innerText(),/8 of 36 scores/);
+    assert.match(await page.locator("#cache-second-caption").innerText(),/36 of 36 scores/);
+    assert.deepEqual(await page.locator(".cache-axis").allTextContents(),["Key","Query","Key","Query"]);
+    assert.equal(await page.locator(".edit-marker").count(),2);
     await page.locator("#cache-n").press("End");
-    assert.match(await page.locator("#cache-first-caption").innerText(),/12 scores/);
-    assert.match(await page.locator("#cache-second-caption").innerText(),/78 scores/);
+    assert.match(await page.locator("#cache-first-caption").innerText(),/12 of 78 scores/);
+    assert.match(await page.locator("#cache-second-caption").innerText(),/78 of 78 scores/);
     assert.equal(await page.locator("#score-family, #rect-n").count(),0);
     await page.getByRole("link",{name:"Explore score differences"}).click();
     assert.match(page.url(),/foundations\/#score-differences$/);

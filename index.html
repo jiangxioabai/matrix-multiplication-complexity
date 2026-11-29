@@ -24,7 +24,7 @@
 <main id="main">
 <section class="hero"><div class="wrap">
   <h1>When Is Matrix Multiplication Unavoidable?</h1>
-  <p class="lede">Without softmax, we can compute $QK^\top v$ by combining keys and values first. With softmax, computing the same number of outputs exactly can cost as much arithmetic as the full query–key product. We study how the kernel, accuracy, and preprocessing change that cost.</p>
+  <p class="lede">With one scalar value per key, attention returns one weighted sum per query. Computing those sums exactly can take as much arithmetic as computing every query–key score.</p>
   <div class="hero-links"><a class="primary" href="#contraction">Compare the two computations</a></div>
   <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a></p>
 </div></section>
@@ -35,28 +35,34 @@
   <figure class="comparison">
     <div class="compare-controls">
       <label for="size-n">Sequence length $N$ <output id="size-n-out">128</output><input id="size-n" type="range" min="3" max="12" value="7" aria-valuetext="128"></label>
-      <label for="size-a">Width exponent $a$ <output id="size-a-out">0.50</output><input id="size-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50"></label>
+      <label for="size-d">Key width $d$ <output id="size-d-out">12</output><input id="size-d" type="range" min="1" max="128" value="12" aria-valuetext="12"></label>
     </div>
     <div class="compare-pair">
       <div class="compare-panel">
         <h3>Without softmax</h3>
         <p class="formula">$Q(K^\top v)$</p>
         <svg class="compare-shape" viewBox="0 0 120 120" aria-hidden="true"><path d="M52 25h16v70H52z" fill="#d9e9dd" stroke="#386451"/><path d="M52 39h16m-16 14h16m-16 14h16m-16 14h16" stroke="#386451"/></svg>
-        <p><b>Summary vector</b><br><output id="linear-shape">12 × 1</output></p>
-        <p class="muted">Direct evaluation</p><p class="compare-count" id="linear-cost">3,072 multiplications</p>
-        <p class="muted">Arithmetic upper bound</p><p class="compare-count">$O(Nd)$</p>
+        <p class="object-label">Summary vector</p>
+        <output class="compare-dimension" id="linear-shape">12 × 1</output>
       </div>
       <div class="compare-panel">
         <h3>With softmax</h3>
         <p class="formula">$\operatorname{softmax}(QK^\top)v$</p>
         <svg class="compare-shape" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84v84H18z" fill="#f0decd" stroke="#906143"/><path d="M18 32h84m-84 14h84m-84 14h84m-84 14h84m-84 14h84m-70-70v84m14-84v84m14-84v84m14-84v84m14-84v84" stroke="#906143"/><path d="M46 46h14v14H46zM74 74h14v14H74zM32 32h14v14H32z" fill="#af7751"/></svg>
-        <p><b>Standard score matrix</b><br><output id="softmax-shape">128 × 128</output></p>
-        <p class="muted">Direct score evaluation</p><p class="compare-count" id="softmax-cost">196,608 multiplications</p>
-        <p class="muted">Optimal arithmetic exponent</p><p class="compare-count" id="softmax-exponent">ω(1, 0.50, 1)</p>
+        <p class="object-label">Standard score matrix</p>
+        <output class="compare-dimension" id="softmax-shape">128 × 128</output>
       </div>
     </div>
-    <figcaption id="chain-output">Both outputs have shape 128 × 1. The multiplication counts are for ordinary dot products in the indicated steps.</figcaption>
+    <figcaption class="shared-output"><strong>Same output shape</strong> <output id="chain-output">128 × 1</output></figcaption>
   </figure>
+  <details class="operation-details">
+    <summary>Show direct multiplication counts</summary>
+    <dl>
+      <div><dt>Without softmax · compute the summary and output</dt><dd id="linear-cost">3,072 multiplications</dd></div>
+      <div><dt>With softmax · form the scores</dt><dd id="softmax-cost">196,608 multiplications</dd></div>
+    </dl>
+    <p class="muted">These counts use ordinary dot products. The score count covers forming $QK^\top$ only. The linear route uses $O(Nd)$ arithmetic operations in total.</p>
+  </details>
   <div class="theorem-note compact-note" id="exact-softmax">
     <p>For $d=\lceil N^a\rceil$ with fixed $0&lt;a\leq1$, the optimal cost of exact softmax attention with variable scalar values is $N^{\omega(1,a,1)+o(1)}$ in real arithmetic circuits with exp and log. The bound counts gates and applies even to circuits that never form the score matrix.</p>
     <p><a href="https://openreview.net/forum?id=uZLZCV3OA6">Exact-softmax theorem and assumptions</a></p>
@@ -69,10 +75,10 @@
   <figure class="comparison cache-comparison">
     <div class="compare-controls cache-controls"><label for="cache-n">Tokens <output id="cache-n-out">8</output><input id="cache-n" type="range" min="3" max="12" value="8"></label></div>
     <div class="compare-pair">
-      <div class="compare-panel"><h3>First layer</h3><div id="cache-first-diagram"></div><p id="cache-first-caption" class="compare-count">8 scores can change.</p></div>
-      <div class="compare-panel"><h3>Second layer</h3><div id="cache-second-diagram"></div><p id="cache-second-caption" class="compare-count">36 scores can change.</p></div>
+      <div class="compare-panel"><h3>First layer</h3><div id="cache-first-diagram"></div><p id="cache-first-caption" class="compare-count">8 of 36 scores may change.</p><p class="muted">Each query can see the edited key.</p></div>
+      <div class="compare-panel"><h3>Second layer</h3><div id="cache-second-diagram"></div><p id="cache-second-caption" class="compare-count">36 of 36 scores may change.</p><p class="muted">Both queries and keys can reflect the edit.</p></div>
     </div>
-    <figcaption>Each cell is one causal query–key pair. Dark cells mark scores that may depend on the edit.</figcaption>
+    <figcaption><span class="edit-mark" aria-hidden="true">▼</span> Edited token (key 1). Dark cells mark scores that may depend on the edit.</figcaption>
   </figure>
   <p class="section-copy cache-result">The third layer’s KV cache stores projections of the second layer’s output. At square width, the proof shows that one edit can make restoring the full cache as costly, in arithmetic exponent, as recomputing it. <a href="results/#exact-transformer-cache-updates">Cache-update theorem</a></p>
 </div></section>
