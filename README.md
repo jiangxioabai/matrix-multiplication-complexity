@@ -1,7 +1,7 @@
-<h1 align="center">When Is Matrix Multiplication Unavoidable?</h1>
+<h1 align="center">Matrix Multiplication and the Complexity of Attention</h1>
 
 <p align="center">
-  <em>Arithmetic Complexity of Attention, Learning, and Verification</em>
+  <em>When Is Matrix Multiplication Unavoidable?</em>
 </p>
 
 <p align="center">
@@ -17,14 +17,17 @@
 </p>
 
 <p align="center">
-  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/">Website</a> ·
-  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/#research-map">Research map</a> ·
+  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/">Interactive website</a> ·
+  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/results/">Theorem Atlas</a> ·
+  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/foundations/">Foundations</a> ·
   <a href="#paper-index">Papers</a>
 </p>
 
 Which problems inherit the cost of matrix multiplication without returning the product? When can that cost be avoided?
 
 These papers study exact computation and approximation in attention, prediction, verification, and learning. They trace how the cost changes with the kernel, precision, available information, and resource being counted.
+
+The [interactive introduction](https://jiangxioabai.github.io/matrix-multiplication-complexity/#contraction) starts with the difference between linear contraction and row softmax. For theorem statements, assumptions, and proof ingredients, use the [Theorem Atlas](https://jiangxioabai.github.io/matrix-multiplication-complexity/results/). Website contributors can find build and editing instructions in the [maintenance guide](docs/website.md).
 
 ## Paper index
 
@@ -148,4 +151,4 @@ When inputs share structure or outputs are aggregated, which independent product
 
 - The anonymous manuscript [Exact Softmax Attention Has the Rectangular Matrix-Multiplication Exponent in Extended Arithmetic Circuits](https://openreview.net/forum?id=uZLZCV3OA6) establishes a lower bound for exact attention even with a single scalar value per key. Its exp–log span theorem is used in the analysis of attention I/O.
 - The [OpenAI square-exponent preprint](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) reports a square matrix multiplication exponent of 9/4. The attention I/O paper derives a tensor inequality from that work's spectral theory.
-- The accompanying [square and rectangular exponent results](https://github.com/openai/math/blob/main/lean/docs/107.md) are used where a paper specializes a symbolic bound to numerical exponents. The papers state the assumptions behind those specializations.
+- The accompanying [square and rectangular exponent results](https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md) are used where a paper specializes a symbolic bound to numerical exponents. The papers state the assumptions behind those specializations.

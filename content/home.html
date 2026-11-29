@@ -1,0 +1,96 @@
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="label project">Matrix Multiplication and the Complexity of Attention</p>
+    <h1>When Is Matrix Multiplication Unavoidable?</h1>
+    <p class="lede">Attention returns a weighted sum for each query. How much arithmetic is needed when the individual scores are hidden inside those sums?</p>
+    <div class="hero-links"><a class="primary" href="#contraction">Explore the calculation</a><a class="secondary" href="results/">Theorem Atlas</a></div>
+    <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a><br><span>Institute of Software, Chinese Academy of Sciences</span><br><span>University of Chinese Academy of Sciences · Equal contribution</span></p>
+  </div>
+  <figure class="hero-figure">__DIAGRAM__</figure>
+</div></section>
+
+<section class="section" id="contraction"><div class="wrap">
+<div class="section-head"><div><p class="label">The motivating calculation</p><h2>One chain, two costs</h2></div>
+<p>Take $N$ queries, $N$ keys of width $d$, and one scalar value per key. Both computations below return $N$ scalars.</p></div>
+<div class="experiment">
+<div class="experiment-controls">
+<h3>Choose a contraction</h3>
+<fieldset class="switch"><legend class="sr-only">Contraction</legend>
+<label><input type="radio" name="contraction" value="linear" checked> Linear</label>
+<label><input type="radio" name="contraction" value="softmax"> Row softmax</label>
+</fieldset>
+<label for="size-n">Sequence length <output id="size-n-out">128</output></label>
+<input id="size-n" type="range" min="3" max="12" value="7" aria-valuetext="128">
+<label for="size-a">Width exponent <output id="size-a-out">0.50</output></label>
+<input id="size-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50">
+</div>
+<div class="experiment-body">
+<p class="formula">$QK^\top v=Q(K^\top v)$</p>
+<div class="steps" id="chain-steps" aria-live="polite"><div><b>Keys × values</b><span>12 × 128 by 128 × 1</span></div><div><b>Queries × summary</b><span>128 × 12 by 12 × 1</span></div><div><b>Output</b><span>128 × 1</span></div></div>
+<p id="chain-cost" class="measure">The two contractions use 3,072 scalar multiplications.</p>
+<p id="chain-note" class="muted">The useful intermediate has only 12 entries.</p>
+</div></div>
+<div class="theorem-note" id="exact-softmax"><div><p class="label">Exact softmax benchmark</p>
+<div class="formula">$N^{\omega(1,a,1)+o(1)}$</div></div>
+<div><p>For $d=\lceil N^a\rceil$, $0&lt;a\leq1$, the public anonymous foundation manuscript gives matching arithmetic exponents for $\operatorname{softmax}(QK^\top)v$ in exact real extended arithmetic circuits.</p>
+<p>The lower bound concerns gate count, even for an algorithm that never forms the score matrix. It leaves hardware runtime and approximation to separate analyses.</p>
+<a href="__FOUNDATION__">Anonymous foundation manuscript</a> · <a href="foundations/#rectangular">About rectangular exponents</a></div>
+</div></div></section>
+
+<section class="section shaded" id="score-differences"><div class="wrap">
+<div class="section-head"><div><p class="label">Within a row</p><h2>What survives normalization?</h2></div>
+<p>A common score shift cancels in softmax. The exact transcendental cost of a rational score family is governed by the rational linear dimension of its score differences modulo constants.</p></div>
+<div class="experiment">
+<div class="experiment-controls"><h3>Edit the score family</h3>
+<label for="score-family">Score family<select id="score-family"><option value="same">(0, x, x)</option><option value="double">(0, x, 2x)</option><option value="root">(0, x, √2 x)</option></select></label>
+<label for="score-x">Input x <output id="score-x-out">1.00</output></label><input id="score-x" type="range" min="-30" max="30" value="10" step="1" aria-valuetext="1.00">
+<label for="score-shift">Common shift <output id="score-shift-out">0.00</output></label><input id="score-shift" type="range" min="-30" max="30" value="0" aria-valuetext="0.00">
+</div><div class="experiment-body">
+<div id="probabilities" class="probabilities" aria-label="Softmax weights"></div>
+<p id="score-difference" class="measure" aria-live="polite">Differences from the first score · x, x</p>
+<p id="score-proof" class="muted">One exp/log gate suffices. The two nonzero differences are equal.</p>
+<p class="muted">Gate counts concern exact evaluation on an open input set with variable values. The bars show numerical weights at the current input.</p>
+<noscript><p>For the three families listed here, the respective exact exp/log gate counts are one, one, and two.</p></noscript>
+</div></div></div></section>
+
+<section class="section" id="rectangular"><div class="wrap">
+<div class="section-head"><div><p class="label">Changing the width</p><h2>Which product sets the exponent?</h2></div>
+<p>The rectangular exponent records the cost of a shape, without assuming a closed numerical formula for that exponent.</p></div>
+<div class="experiment">
+<div class="experiment-controls"><h3>Choose the dimensions</h3>
+<label for="rect-n">Sequence length <output id="rect-n-out">256</output></label><input id="rect-n" type="range" min="3" max="12" value="8" aria-valuetext="256">
+<label for="rect-a">Width exponent <output id="rect-a-out">0.50</output></label><input id="rect-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50">
+<p class="muted">$d=\lceil N^a\rceil$</p>
+</div><div class="experiment-body">
+<dl class="dimensions"><div><dt>Queries and keys</dt><dd id="rect-input">256 × 16 each</dd></div><div><dt>Score matrix</dt><dd id="rect-score">256 × 256</dd></div><div><dt>One-channel output</dt><dd id="rect-output">256 × 1</dd></div></dl>
+<div class="softmax-exponent"><b>Exact softmax</b><span id="rect-exp">ω(1, 0.50, 1)</span></div>
+<div class="quadratic-exponent"><b>Exact quadratic Taylor attention</b><span id="rect-quad">ω(1, 0.50, 0.50)</span></div>
+<p class="muted">These are symbolic arithmetic exponents for fixed $a$ as $N$ grows. Row softmax uses the exact-real benchmark above. <a href="results/#exact-polynomial-attention">Polynomial attention theorem</a></p>
+</div></div></div></section>
+
+<section class="section shaded" id="cache-experiment"><div class="wrap">
+<div class="section-head"><div><p class="label">Changing the available information</p><h2>One edit, two rounds of interaction</h2></div>
+<p>After one token changes, the first attention layer can reuse contributions of unchanged keys. The updated representations can then interact throughout the next causal layer.</p></div>
+<div class="experiment">
+<div class="experiment-controls"><h3>Follow a prefix edit</h3>
+<label for="cache-n">Tokens <output id="cache-n-out">8</output></label><input id="cache-n" type="range" min="3" max="12" value="8">
+<label for="cache-layer">Attention layer<select id="cache-layer"><option value="1">First layer</option><option value="2">Second layer</option></select></label>
+<p class="muted">The edit is at the first position. Each cell is one causal query–key pair.</p>
+</div><div class="experiment-body cache-body">
+<div id="cache-diagram"></div><div><p id="cache-caption" class="measure" aria-live="polite">8 scores can depend on the edit.</p>
+<p class="muted">The marked cells indicate possible dependence, which by itself gives no gate lower bound. The proof embeds a product in the <strong>third-layer cache</strong> after two attention steps.</p>
+<a href="results/#exact-transformer-cache-updates">Cache-update theorem</a></div>
+</div></div></div></section>
+
+__LANDSCAPE__
+<section class="section paper-section" id="paper-index"><div class="wrap">
+<div class="section-head"><div><p class="label">Bibliographic index</p><h2 id="papers-title">Papers</h2></div><a class="secondary" href="results/">Browse the Theorem Atlas</a></div>
+<ul class="paper-list">__INDEX__</ul>
+</div></section>
+<section class="section" id="research-background"><div class="wrap section-head">
+<div><p class="label">Sources and conventions</p><h2 id="background-title">Research background</h2></div>
+<div><p>The <a href="__FOUNDATION__">anonymous exact-softmax manuscript</a> provides the benchmark and the exp–log span theorem cited above.</p>
+<p>The <a href="__SPECTRUM__">square-exponent preprint</a> and <a href="__EXPONENTS__">accompanying rectangular results</a> are cited where a result uses their numerical exponents or spectral inequalities. Those dependencies are marked in the atlas.</p></div>
+</div></section>
+</main>

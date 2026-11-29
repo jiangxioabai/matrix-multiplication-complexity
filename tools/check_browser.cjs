@@ -1,0 +1,74 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require(process.env.SITE_PLAYWRIGHT || "playwright");
+const screenshotDir = process.env.SITE_SCREENSHOTS || path.join(require("node:os").tmpdir(), "matrix-site-review");
+fs.mkdirSync(screenshotDir, { recursive: true });
+
+(async () => {
+const browser = await chromium.launch({channel: process.env.SITE_CHROME || "chrome", headless:true});
+const root = process.env.SITE_URL || "http://127.0.0.1:8765/";
+const paths = ["", "results/", "foundations/", ...require("../content/results.json").papers.map(p=>"preprints/"+p.id+"/")];
+const errors = [];
+for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["mobile",390,844]]) {
+  const page = await browser.newPage({ viewport:{ width,height } });
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("response", r => { if (r.status() >= 400) errors.push(r.status()+" "+r.url()); });
+  for (const path of paths) {
+    await page.goto(root+path);
+    await page.evaluate(() => document.fonts.ready);
+    const title = await page.locator("h1").count();
+    assert.equal(title,1,path);
+    assert.equal(await page.locator(".katex-error").count(),0,path);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1), "overflow "+path+" "+name);
+    if (!path.startsWith("preprints/")) assert.ok(await page.locator(".katex").count()>0,path);
+    await page.screenshot({path:screenshotDir+"/"+name+"-"+(path.replaceAll("/","-")||"home")+".png",fullPage:true});
+  }
+  if(name === "desktop"){
+    await page.goto(root);
+    await page.getByRole("radio",{name:"Row softmax"}).check();
+    assert.match(await page.locator("#chain-cost").innerText(),/196,608/);
+    await page.locator("#size-n").press("ArrowRight");
+    assert.match(await page.locator("#chain-cost").innerText(),/1,048,576/);
+    await page.locator("#size-a").press("End");
+    assert.match(await page.locator("#chain-cost").innerText(),/16,777,216/);
+    await page.getByRole("radio",{name:"Linear",exact:true}).check();
+    assert.match(await page.locator("#chain-cost").innerText(),/131,072/);
+    const before = await page.locator(".prob-row span:last-child").allTextContents();
+    await page.locator("#score-shift").press("End");
+    assert.deepEqual(await page.locator(".prob-row span:last-child").allTextContents(),before);
+    await page.locator("#score-family").selectOption("root");
+    assert.match(await page.locator("#score-proof").innerText(),/Two exp/);
+    await page.locator("#score-family").selectOption("double");
+    assert.match(await page.locator("#score-proof").innerText(),/square/);
+    await page.locator("#score-x").press("Home");
+    assert.match(await page.locator("#score-x-out").innerText(),/-3.00/);
+    await page.locator("#rect-a").press("End");
+    await page.locator("#rect-n").press("ArrowRight");
+    assert.match(await page.locator("#rect-input").innerText(),/512 × 512/);
+    await page.locator("#cache-layer").selectOption("2");
+    assert.match(await page.locator("#cache-caption").innerText(),/36 scores/);
+    await page.locator("#cache-n").press("End");
+    assert.match(await page.locator("#cache-caption").innerText(),/78 scores/);
+    await page.goto(root+"results/");
+    assert.equal(await page.locator(".result:visible").count(),12);
+    await page.locator("[data-filter=theme]").selectOption("resources");
+    assert.equal(await page.locator(".result:visible").count(),4);
+    await page.locator("[data-filter=model]").selectOption("Two-level I/O");
+    assert.equal(await page.locator(".result:visible").count(),1);
+    await page.locator("[data-filter=kind]").selectOption("Communication bound");
+    await page.locator("[data-filter=tools]").selectOption("memory");
+    assert.equal(await page.locator(".result:visible").count(),1);
+    await page.locator("#result-search").fill("absent-query");
+    assert.equal(await page.locator("#no-results").isVisible(),true);
+    await page.locator("#clear-filters").click();
+    assert.equal(await page.locator(".result:visible").count(),12);
+    await page.locator("#result-search").fill("ridge");
+    assert.equal(await page.locator(".result:visible").count(),1);
+  }
+  await page.close();
+  console.log(name+": "+paths.length+" pages, equations and viewport checked");
+}
+assert.deepEqual(errors,[]);
+await browser.close();
+})().catch(error=>{console.error(error);process.exit(1);});

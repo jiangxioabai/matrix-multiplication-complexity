@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Exact and approximate arithmetic complexity of attention, learning, prediction, and verification.">
+<meta name="theme-color" content="#f9f8f3">
+<title>Theorem Atlas · Matrix Multiplication and the Complexity of Attention</title>
+<link rel="canonical" href="https://jiangxioabai.github.io/matrix-multiplication-complexity/results/">
+<link rel="icon" href="../assets/matrix-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="../"><img src="../assets/matrix-mark.svg" alt=""> <span>Matrix Multiplication<br><small>&amp; the Complexity of Attention</small></span></a>
+<nav aria-label="Primary navigation"><a href="../">Overview</a><a href="../results/" aria-current="page">Theorem Atlas</a><a href="../foundations/">Foundations</a><a class="github" href="https://github.com/jiangxioabai/matrix-multiplication-complexity">GitHub</a></nav>
+</div></header>
+<main id="main" class="wrap inner atlas">
+<header class="page-intro"><p class="label">Research results</p><h1>Theorem Atlas</h1>
+<p>Browse the main results by problem, computational model, and proof technique. Each entry gives its scope and a reference to the theorem in the paper.</p></header>
+<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a> <span>The separately cited anonymous manuscript and its hypotheses.</span></aside>
+<div class="filters" id="filters" hidden>
+<label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
+<label>Research theme<select data-filter="theme"><option value="">All</option><option value="attention">Attention Kernels and Precision</option><option value="resources">Computational Resource Tradeoffs</option><option value="related-computations">Prediction and Verification</option><option value="learning">Learning and Recurrence</option></select></label><label>Computational model<select data-filter="model"><option value="">All</option><option value="Arithmetic circuits">Arithmetic circuits</option><option value="Extended arithmetic circuits">Extended arithmetic circuits</option><option value="Real computation trees">Real computation trees</option><option value="Two-level I/O">Two-level I/O</option></select></label><label>Result type<select data-filter="kind"><option value="">All</option><option value="Communication bound">Communication bound</option><option value="Matching bounds">Matching bounds</option><option value="Matching bounds and algorithms">Matching bounds and algorithms</option><option value="Precision tradeoff">Precision tradeoff</option><option value="Storage tradeoff">Storage tradeoff</option></select></label><label>Proof tool<select data-filter="tools"><option value="">All</option><option value="circuits">Arithmetic circuits</option><option value="rank">Tensor rank and border rank</option><option value="rectangular">Rectangular multiplication</option><option value="transcendence">Functional transcendence</option><option value="differentiation">Automatic and mixed differentiation</option><option value="reductions">Computational reductions</option><option value="selection">Definable selection</option><option value="memory">Memory and communication</option></select></label><button id="clear-filters" type="button">Clear filters</button>
+</div>
+<p class="muted" id="result-count" role="status">12 papers</p>
+<p class="empty" id="no-results" hidden>No papers match these filters.</p>
+<article class="result" id="exact-polynomial-attention" data-theme="attention" data-model="Extended arithmetic circuits" data-kind="Matching bounds" data-tools="circuits rectangular differentiation reductions">
+<p class="label">Attention Kernels and Precision</p><h2>The Arithmetic Complexity of Exact Polynomial Attention</h2>
+<p class="result-question">Which normalized Taylor attention kernels admit a smaller arithmetic exponent than exact softmax?</p>
+<div class="statement"><p class="label">Main result</p><p>For $d=\lceil N^a\rceil$, $0<a\leq1$, normalized quadratic Taylor attention has exponent $\omega(1,a,a)$. For higher fixed even degrees the paper gives degree-dependent lower bounds and two evaluation orders.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> One scalar value per key. Fixed even Taylor degree. Lower bounds allow exponential and logarithm gates and local correctness on a nonempty regular open set.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Form all scores, or contract through the finite-dimensional polynomial feature map.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Remove normalization by a dummy key and differentiation. For degree two, a Gram-type contraction gives the upper bound. For higher degrees, polynomial selectors separate independent rectangular products.</dd></div>
+<div><dt>Open question</dt><dd>Determine the exact exponent at higher degrees and nonsquare widths.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorems 3.4, 4.1, 5.3 and 6.1</span><div class="inline-links"><a href="../preprints/exact-polynomial-attention/">Abstract</a><a href="../preprints/exact-polynomial-attention/paper.pdf">PDF</a><a href="../preprints/exact-polynomial-attention/#citation">BibTeX</a></div></div>
+</article><article class="result" id="strassen-and-tensor-attention" data-theme="attention" data-model="Extended arithmetic circuits" data-kind="Matching bounds and algorithms" data-tools="circuits rank rectangular transcendence reductions">
+<p class="label">Attention Kernels and Precision</p><h2>Matrix Multiplication Lower Bounds for Strassen Attention and a Faster Algorithm for Tensor Attention</h2>
+<p class="result-question">How does the form of a three-way score change the cost of normalized attention?</p>
+<div class="statement"><p class="label">Main result</p><p>Normalized Strassen attention has exponent $\omega$ for $1\leq d\leq N$. For tensor attention, a crossing identity gives an alternative algorithm expressed through four rectangular products.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> Exact normalized maps with two value vectors. The Strassen result holds even at width one. Numerical tensor-attention exponents and improvements stated from the closed rectangular formula are conditional.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>For tensor attention, form the three-index scores using an $N\times d$ by $d\times N^2$ product.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Deform the score exponentials to recover a bilinear product for Strassen attention. Use a rational crossing identity to change the contraction order for tensor attention.</dd></div>
+<div><dt>Open question</dt><dd>Close the gap for unrestricted tensor attention at larger widths.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorem 3.1, Corollary 3.3 and Section 4</span><div class="inline-links"><a href="../preprints/strassen-and-tensor-attention/">Abstract</a><a href="../preprints/strassen-and-tensor-attention/paper.pdf">PDF</a><a href="../preprints/strassen-and-tensor-attention/#citation">BibTeX</a></div></div>
+</article><article class="result" id="arbitrarily-accurate-softmax-attention" data-theme="attention" data-model="Extended arithmetic circuits" data-kind="Precision tradeoff" data-tools="circuits rank rectangular differentiation">
+<p class="label">Attention Kernels and Precision</p><h2>The Arithmetic Cost of Precision in One-Channel Softmax Attention</h2>
+<p class="result-question">How does the required output accuracy change one-channel softmax complexity?</p>
+<div class="statement"><p class="label">Main result</p><p>At square width the exponent is two when $\log(1/\varepsilon)=N^{o(1)}$ and $\varepsilon\leq\varepsilon_0<1$. At an explicitly doubly exponentially small error the exponent is $\omega$. At fixed dimensions the least size sufficient for arbitrarily small error has the rectangular exponent in the polynomial-width regime.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> Deterministic circuits, unscaled scores, each input coordinate in $[-1,1]$, and uniform absolute output error. These are gate counts over reals.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Exact evaluation via rectangular multiplication. At inverse-polynomial error, the paper obtains a quadratic bound up to polylogarithmic factors.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Combine a finite-accuracy product with score-to-output stability. Extract a multiplication tensor from mixed derivatives and use effective bounds for very small error.</dd></div>
+<div><dt>Open question</dt><dd>Determine the exponent at intermediate accuracies, for instance $\varepsilon=2^{-N}$ at square width.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorems 3.1, 4.1 and 4.2</span><div class="inline-links"><a href="../preprints/arbitrarily-accurate-softmax-attention/">Abstract</a><a href="../preprints/arbitrarily-accurate-softmax-attention/paper.pdf">PDF</a><a href="../preprints/arbitrarily-accurate-softmax-attention/#citation">BibTeX</a></div></div>
+</article><article class="result" id="preprocessed-softmax-attention" data-theme="resources" data-model="Extended arithmetic circuits" data-kind="Matching bounds" data-tools="circuits rank rectangular transcendence differentiation selection">
+<p class="label">Computational Resource Tradeoffs</p><h2>Preprocessed Softmax Attention Is as Hard as Matrix Multiplication</h2>
+<p class="result-question">Does free preprocessing of a fixed key–value cache reduce the online cost?</p>
+<div class="statement"><p class="label">Main result</p><p>For almost every key matrix and every nonconstant scalar value vector, one query costs $\Theta(Nd)$. With $B=\lceil N^b\rceil$ queries and $d=\lceil N^a\rceil$, the generic exponent is $\omega(b,a,1)$ for fixed power-law dimensions as in the paper.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> Cache-dependent topology and arbitrary real constants. The lower bound holds for correctness on an open query set. Genericity is over keys.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Precompute the cache, then multiply the query batch by the fixed key transpose and aggregate.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Recover score exponentials from the fixed-value output. Use an exp–log span relation and smooth definable selection before extracting a mixed derivative tensor.</dd></div>
+<div><dt>Open question</dt><dd>Characterize exceptional structured key and value configurations.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorems 2.2, 4.2, 6.1 and 6.2</span><div class="inline-links"><a href="../preprints/preprocessed-softmax-attention/">Abstract</a><a href="../preprints/preprocessed-softmax-attention/paper.pdf">PDF</a><a href="../preprints/preprocessed-softmax-attention/#citation">BibTeX</a></div></div>
+</article><article class="result" id="exact-transformer-cache-updates" data-theme="resources" data-model="Extended arithmetic circuits" data-kind="Matching bounds" data-tools="circuits rank rectangular transcendence differentiation selection">
+<p class="label">Computational Resource Tradeoffs</p><h2>Exact Transformer Cache Updates Are as Hard as Matrix Multiplication</h2>
+<p class="result-question">How much online work does a single prefix edit require to restore a complete cache?</p>
+<div class="statement"><p class="label">Main result</p><p>At $d=\Theta(N)$, a scalar edit can force the square matrix multiplication exponent for a three-layer exact cache update. One and two layers admit quadratic work for a single edit at square width.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> Causal attention-only Transformers. The original sequence and all weights can be preprocessed arbitrarily. The output is the updated cache of every layer.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Recompute projected hidden states and attention from the edited sequence.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Embed $P(t)B$ in the third-layer value cache. The entries of $P(t)$ are algebraically independent as functions of the scalar edit. Definable selection exposes a bilinear tensor despite free preprocessing of $B$.</dd></div>
+<div><dt>Open question</dt><dd>Understand the amortized cost of successive edits.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorems 1.1 and 1.2</span><div class="inline-links"><a href="../preprints/exact-transformer-cache-updates/">Abstract</a><a href="../preprints/exact-transformer-cache-updates/paper.pdf">PDF</a><a href="../preprints/exact-transformer-cache-updates/#citation">BibTeX</a></div></div>
+</article><article class="result" id="memory-recomputation-attention" data-theme="resources" data-model="Extended arithmetic circuits" data-kind="Storage tradeoff" data-tools="circuits rank rectangular transcendence differentiation memory">
+<p class="label">Computational Resource Tradeoffs</p><h2>Memory–Recomputation Tradeoffs for Exact Attention Backpropagation</h2>
+<p class="result-question">What forward storage budget reduces the work of the exact value-gradient computation?</p>
+<div class="statement"><p class="label">Main result</p><p>For $d=\lceil N^a\rceil$ and $N(N-1)-M=N^{2b+o(1)}$, the optimal backward exponent is $\max\{2,\omega(b,a,b)\}$. Storing a subquadratic number of scalars gives no exponent improvement.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> A free forward circuit may store $M$ reals depending on queries and keys. The backward output is the value gradient for an arbitrary upstream vector.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Store every independent score difference, or recompute all scores from queries and keys.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Recover a projected multiplication tensor from missing score differences. A projection-to-product rank argument matches the algorithm that recomputes a square block.</dd></div>
+
+</dl>
+<div class="result-foot"><span>Theorem 2.2 and Corollary 2.3</span><div class="inline-links"><a href="../preprints/memory-recomputation-attention/">Abstract</a><a href="../preprints/memory-recomputation-attention/paper.pdf">PDF</a><a href="../preprints/memory-recomputation-attention/#citation">BibTeX</a></div></div>
+</article><article class="result" id="unrestricted-attention-io" data-theme="resources" data-model="Two-level I/O" data-kind="Communication bound" data-tools="memory rectangular rank transcendence differentiation">
+<p class="label">Computational Resource Tradeoffs</p><h2>On the Unrestricted I/O Complexity of Exact Softmax Attention</h2>
+<p class="result-question">What is the word-transfer cost when the schedule can recompute freely and need never write a score matrix?</p>
+<div class="statement"><p class="label">Main result</p><p>At square width, the reported lower bound is $\Omega(N^2+N^{9/4}/M^{1/8})$. For fixed power-law fast-memory capacities the upper bound matches up to subpolynomial factors under the stated matrix multiplication results.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Two-level I/O.</strong> One-channel exact softmax. Fixed read/write schedule, unrestricted local recomputation, $M=O(N^2)$ fast words. The square-width bounds use results from the cited matrix multiplication preprint.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Prior I/O bounds include models that charge a specified computation graph or the evaluation of each score.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Use the public anonymous foundation manuscript’s exp–log span theorem and I/O-aware differentiation to extract a product. Apply a tensor inequality to local computation phases.</dd></div>
+<div><dt>Open question</dt><dd>Close the rectangular-width I/O gap away from the endpoints.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorems 2.4–2.6 and 6.2</span><div class="inline-links"><a href="../preprints/unrestricted-attention-io/">Abstract</a><a href="../preprints/unrestricted-attention-io/paper.pdf">PDF</a><a href="../preprints/unrestricted-attention-io/#citation">BibTeX</a></div></div>
+</article><article class="result" id="exact-batched-top1" data-theme="related-computations" data-model="Real computation trees" data-kind="Matching bounds" data-tools="rank rectangular reductions differentiation">
+<p class="label">Prediction and Verification</p><h2>Exact Batched Top-1 Prediction Is as Hard as Matrix Multiplication</h2>
+<p class="result-question">Can returning only the index of the best inner product avoid the arithmetic work of computing the scores?</p>
+<div class="statement"><p class="label">Main result</p><p>With $N$ queries, $N$ candidates and width $N$, exact batched top-1 has exponent $\omega$. Smaller polynomial widths have separate upper and lower bounds.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Real computation trees.</strong> Deterministic exact comparisons, fixed least-index tie rule. The square lower bound extends to the exp–log model under the conditions stated in the paper.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Multiply queries by candidates and scan each row for its first maximum.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Reduce a translated orthant test for a bilinear product to finding winners. Extract border rank from sign tests on an execution path.</dd></div>
+<div><dt>Open question</dt><dd>Close the gap between the rectangular lower and upper bounds.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorem 3.2, Corollary 4.2 and Section 6</span><div class="inline-links"><a href="../preprints/exact-batched-top1/">Abstract</a><a href="../preprints/exact-batched-top1/paper.pdf">PDF</a><a href="../preprints/exact-batched-top1/#citation">BibTeX</a></div></div>
+</article><article class="result" id="exact-ridge-prediction" data-theme="related-computations" data-model="Extended arithmetic circuits" data-kind="Matching bounds" data-tools="circuits rank rectangular transcendence differentiation reductions">
+<p class="label">Prediction and Verification</p><h2>A Single Ridge Regression Prediction Is as Hard as Matrix Multiplication</h2>
+<p class="result-question">Can one exact prediction be computed more cheaply than forming a Gram matrix?</p>
+<div class="statement"><p class="label">Main result</p><p>For $X\in\mathbb R^{N\times d}$ and $d=\lceil N^a\rceil$, $0<a\leq1$, the scalar $q^\top(I+X^\top X)^{-1}X^\top y$ has exponent $\omega(a,1,a)$.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Extended arithmetic circuits.</strong> Real arithmetic circuits, with or without exp and log. The lower bound holds even for fixed coordinate vectors $y$ and $q$.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Form the Gram matrix and solve a regularized linear system.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Obtain a polynomial multiple of a determinant containing a matrix product. Use degeneration and derivative extraction to read the product. Ax’s theorem handles the extended gates.</dd></div>
+<div><dt>Open question</dt><dd>Quantify the complexity of approximate ridge prediction.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorem 6.2 and Corollary 6.5</span><div class="inline-links"><a href="../preprints/exact-ridge-prediction/">Abstract</a><a href="../preprints/exact-ridge-prediction/paper.pdf">PDF</a><a href="../preprints/exact-ridge-prediction/#citation">BibTeX</a></div></div>
+</article><article class="result" id="deterministic-matrix-product-verification" data-theme="related-computations" data-model="Real computation trees" data-kind="Matching bounds" data-tools="rank rectangular differentiation reductions">
+<p class="label">Prediction and Verification</p><h2>Deterministic Verification of Real Matrix Products Is as Hard as Multiplication</h2>
+<p class="result-question">Does deciding $AB=C$ cost less than computing $AB$?</p>
+<div class="statement"><p class="label">Main result</p><p>Deterministic verification over the reals has the arithmetic exponent of the corresponding product. More generally some accepting path for verification of a bilinear graph uses at least one sixth of its border rank in nonlinear gates.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Real computation trees.</strong> Exact deterministic real computation trees. Extended gates are covered by the paper. Randomized verification is a different resource model.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Compute the product and compare it entrywise. Freivalds’ faster check uses randomness.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Freeze an accepting path. Tilt a potential built from equality constraints and extract border rank through the mixed derivatives of a smooth selection of minimizers.</dd></div>
+
+</dl>
+<div class="result-foot"><span>Theorems 3.1 and 4.1</span><div class="inline-links"><a href="../preprints/deterministic-matrix-product-verification/">Abstract</a><a href="../preprints/deterministic-matrix-product-verification/paper.pdf">PDF</a><a href="../preprints/deterministic-matrix-product-verification/#citation">BibTeX</a></div></div>
+</article><article class="result" id="delta-rule-work-depth" data-theme="learning" data-model="Arithmetic circuits" data-kind="Matching bounds" data-tools="circuits rank rectangular differentiation reductions">
+<p class="label">Learning and Recurrence</p><h2>The Arithmetic Complexity of Batched Delta-Rule Readouts</h2>
+<p class="result-question">How much arithmetic can many readouts share when their recurrence parameters agree?</p>
+<div class="statement"><p class="label">Main result</p><p>For length $N$, width $d=N$ and $m=N^{b+o(1)}$ channels, $0<b\leq1$, the optimal work exponent is $1-b+\omega(1,b,b)$.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Arithmetic circuits.</strong> Exact arithmetic, shared keys, queries and gates, separate value sequences. The lower bound applies at any circuit depth. The specialization $2+b^2/4$ uses the claimed rectangular formula.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Chunkwise DeltaNet, using rectangular products within chunks.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Choose the chunk size to match channel width. Recover a direct sum of rectangular products from mixed second-order coefficients.</dd></div>
+<div><dt>Open question</dt><dd>Determine the matching exponent for smaller key dimensions.</dd></div>
+</dl>
+<div class="result-foot"><span>Theorems 3.1, 4.3 and 5.4</span><div class="inline-links"><a href="../preprints/delta-rule-work-depth/">Abstract</a><a href="../preprints/delta-rule-work-depth/paper.pdf">PDF</a><a href="../preprints/delta-rule-work-depth/#citation">BibTeX</a></div></div>
+</article><article class="result" id="exact-per-example-gradient-clipping" data-theme="learning" data-model="Real computation trees" data-kind="Matching bounds" data-tools="rank rectangular differentiation reductions">
+<p class="label">Learning and Recurrence</p><h2>The Arithmetic Complexity of Exact Per-Example Gradient Clipping</h2>
+<p class="result-question">Can the clipped gradient sum avoid the cost of many sample-specific products?</p>
+<div class="statement"><p class="label">Main result</p><p>The exponent is the larger of one $d\times(mT)$ by $(mT)\times d$ product and $m$ independent $k\times\ell$ by $\ell\times k$ products, with $k=\min(T,d)$ and $\ell=\max(T,d)$.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Real computation trees.</strong> Single linear layer, $m$ examples with $T$ tokens and width $d$, fixed power-law dimensions. Real computation trees with square roots and exact comparisons. The lower bound already applies to one entry on all-clipped inputs.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Compute individual norms using Gram or ghost-clipping identities, then aggregate a rescaled batch.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Differentiate a generic execution path and extract a family of independent bilinear products from a second-order expansion.</dd></div>
+
+</dl>
+<div class="result-foot"><span>Theorems 3.1 and 4.6</span><div class="inline-links"><a href="../preprints/exact-per-example-gradient-clipping/">Abstract</a><a href="../preprints/exact-per-example-gradient-clipping/paper.pdf">PDF</a><a href="../preprints/exact-per-example-gradient-clipping/#citation">BibTeX</a></div></div>
+</article>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+<div><b>Matrix Multiplication and the Complexity of Attention</b><p>Tao Jiang and Minbo Gao · Institute of Software, Chinese Academy of Sciences</p></div>
+<a href="https://github.com/jiangxioabai/matrix-multiplication-complexity">Source and paper index</a>
+</div></footer>
+</body></html>

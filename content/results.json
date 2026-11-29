@@ -1,0 +1,137 @@
+{
+  "themes": {
+    "attention": "Attention Kernels and Precision",
+    "resources": "Computational Resource Tradeoffs",
+    "related-computations": "Prediction and Verification",
+    "learning": "Learning and Recurrence"
+  },
+  "tools": {
+    "circuits": "Arithmetic circuits",
+    "rank": "Tensor rank and border rank",
+    "rectangular": "Rectangular multiplication",
+    "transcendence": "Functional transcendence",
+    "differentiation": "Automatic and mixed differentiation",
+    "reductions": "Computational reductions",
+    "selection": "Definable selection",
+    "memory": "Memory and communication"
+  },
+  "papers": [
+    {
+      "id": "exact-polynomial-attention", "theme": "attention", "short": "Polynomial attention", "kind": "Matching bounds", "model": "Extended arithmetic circuits",
+      "question": "Which normalized Taylor attention kernels admit a smaller arithmetic exponent than exact softmax?",
+      "theorem": "For $d=\\lceil N^a\\rceil$, $0<a\\leq1$, normalized quadratic Taylor attention has exponent $\\omega(1,a,a)$. For higher fixed even degrees the paper gives degree-dependent lower bounds and two evaluation orders.",
+      "scope": "One scalar value per key. Fixed even Taylor degree. Lower bounds allow exponential and logarithm gates and local correctness on a nonempty regular open set.",
+      "baseline": "Form all scores, or contract through the finite-dimensional polynomial feature map.",
+      "proof": "Remove normalization by a dummy key and differentiation. For degree two, a Gram-type contraction gives the upper bound. For higher degrees, polynomial selectors separate independent rectangular products.",
+      "reference": "Theorems 3.4, 4.1, 5.3 and 6.1", "tools": ["circuits","rectangular","differentiation","reductions"],
+      "open": "Determine the exact exponent at higher degrees and nonsquare widths."
+    },
+    {
+      "id": "strassen-and-tensor-attention", "theme": "attention", "short": "Higher-order attention", "kind": "Matching bounds and algorithms", "model": "Extended arithmetic circuits",
+      "question": "How does the form of a three-way score change the cost of normalized attention?",
+      "theorem": "Normalized Strassen attention has exponent $\\omega$ for $1\\leq d\\leq N$. For tensor attention, a crossing identity gives an alternative algorithm expressed through four rectangular products.",
+      "scope": "Exact normalized maps with two value vectors. The Strassen result holds even at width one. Numerical tensor-attention exponents and improvements stated from the closed rectangular formula are conditional.",
+      "baseline": "For tensor attention, form the three-index scores using an $N\\times d$ by $d\\times N^2$ product.",
+      "proof": "Deform the score exponentials to recover a bilinear product for Strassen attention. Use a rational crossing identity to change the contraction order for tensor attention.",
+      "reference": "Theorem 3.1, Corollary 3.3 and Section 4", "tools": ["circuits","rank","rectangular","transcendence","reductions"],
+      "open": "Close the gap for unrestricted tensor attention at larger widths."
+    },
+    {
+      "id": "arbitrarily-accurate-softmax-attention", "theme": "attention", "short": "Attention precision", "kind": "Precision tradeoff", "model": "Extended arithmetic circuits",
+      "question": "How does the required output accuracy change one-channel softmax complexity?",
+      "theorem": "At square width the exponent is two when $\\log(1/\\varepsilon)=N^{o(1)}$ and $\\varepsilon\\leq\\varepsilon_0<1$. At an explicitly doubly exponentially small error the exponent is $\\omega$. At fixed dimensions the least size sufficient for arbitrarily small error has the rectangular exponent in the polynomial-width regime.",
+      "scope": "Deterministic circuits, unscaled scores, each input coordinate in $[-1,1]$, and uniform absolute output error. These are gate counts over reals.",
+      "baseline": "Exact evaluation via rectangular multiplication. At inverse-polynomial error, the paper obtains a quadratic bound up to polylogarithmic factors.",
+      "proof": "Combine a finite-accuracy product with score-to-output stability. Extract a multiplication tensor from mixed derivatives and use effective bounds for very small error.",
+      "reference": "Theorems 3.1, 4.1 and 4.2", "tools": ["circuits","rank","rectangular","differentiation"],
+      "open": "Determine the exponent at intermediate accuracies, for instance $\\varepsilon=2^{-N}$ at square width."
+    },
+    {
+      "id": "preprocessed-softmax-attention", "theme": "resources", "short": "Preprocessed attention", "kind": "Matching bounds", "model": "Extended arithmetic circuits",
+      "question": "Does free preprocessing of a fixed key–value cache reduce the online cost?",
+      "theorem": "For almost every key matrix and every nonconstant scalar value vector, one query costs $\\Theta(Nd)$. With $B=\\lceil N^b\\rceil$ queries and $d=\\lceil N^a\\rceil$, the generic exponent is $\\omega(b,a,1)$ for fixed power-law dimensions as in the paper.",
+      "scope": "Cache-dependent topology and arbitrary real constants. The lower bound holds for correctness on an open query set. Genericity is over keys.",
+      "baseline": "Precompute the cache, then multiply the query batch by the fixed key transpose and aggregate.",
+      "proof": "Recover score exponentials from the fixed-value output. Use an exp–log span relation and smooth definable selection before extracting a mixed derivative tensor.",
+      "reference": "Theorems 2.2, 4.2, 6.1 and 6.2", "tools": ["circuits","rank","rectangular","transcendence","differentiation","selection"],
+      "open": "Characterize exceptional structured key and value configurations."
+    },
+    {
+      "id": "exact-transformer-cache-updates", "theme": "resources", "short": "Transformer cache updates", "kind": "Matching bounds", "model": "Extended arithmetic circuits",
+      "question": "How much online work does a single prefix edit require to restore a complete cache?",
+      "theorem": "At $d=\\Theta(N)$, a scalar edit can force the square matrix multiplication exponent for a three-layer exact cache update. One and two layers admit quadratic work for a single edit at square width.",
+      "scope": "Causal attention-only Transformers. The original sequence and all weights can be preprocessed arbitrarily. The output is the updated cache of every layer.",
+      "baseline": "Recompute projected hidden states and attention from the edited sequence.",
+      "proof": "Embed $P(t)B$ in the third-layer value cache. The entries of $P(t)$ are algebraically independent as functions of the scalar edit. Definable selection exposes a bilinear tensor despite free preprocessing of $B$.",
+      "reference": "Theorems 1.1 and 1.2", "tools": ["circuits","rank","rectangular","transcendence","differentiation","selection"],
+      "open": "Understand the amortized cost of successive edits."
+    },
+    {
+      "id": "memory-recomputation-attention", "theme": "resources", "short": "Attention backpropagation", "kind": "Storage tradeoff", "model": "Extended arithmetic circuits",
+      "question": "What forward storage budget reduces the work of the exact value-gradient computation?",
+      "theorem": "For $d=\\lceil N^a\\rceil$ and $N(N-1)-M=N^{2b+o(1)}$, the optimal backward exponent is $\\max\\{2,\\omega(b,a,b)\\}$. Storing a subquadratic number of scalars gives no exponent improvement.",
+      "scope": "A free forward circuit may store $M$ reals depending on queries and keys. The backward output is the value gradient for an arbitrary upstream vector.",
+      "baseline": "Store every independent score difference, or recompute all scores from queries and keys.",
+      "proof": "Recover a projected multiplication tensor from missing score differences. A projection-to-product rank argument matches the algorithm that recomputes a square block.",
+      "reference": "Theorem 2.2 and Corollary 2.3", "tools": ["circuits","rank","rectangular","transcendence","differentiation","memory"]
+    },
+    {
+      "id": "unrestricted-attention-io", "theme": "resources", "short": "Attention I/O", "kind": "Communication bound", "model": "Two-level I/O",
+      "question": "What is the word-transfer cost when the schedule can recompute freely and need never write a score matrix?",
+      "theorem": "At square width, the reported lower bound is $\\Omega(N^2+N^{9/4}/M^{1/8})$. For fixed power-law fast-memory capacities the upper bound matches up to subpolynomial factors under the stated matrix multiplication results.",
+      "scope": "One-channel exact softmax. Fixed read/write schedule, unrestricted local recomputation, $M=O(N^2)$ fast words. The square-width bounds use results from the cited matrix multiplication preprint.",
+      "baseline": "Prior I/O bounds include models that charge a specified computation graph or the evaluation of each score.",
+      "proof": "Use the public anonymous foundation manuscript’s exp–log span theorem and I/O-aware differentiation to extract a product. Apply a tensor inequality to local computation phases.",
+      "reference": "Theorems 2.4–2.6 and 6.2", "tools": ["memory","rectangular","rank","transcendence","differentiation"],
+      "open": "Close the rectangular-width I/O gap away from the endpoints."
+    },
+    {
+      "id": "exact-batched-top1", "theme": "related-computations", "short": "Batched top-1 prediction", "kind": "Matching bounds", "model": "Real computation trees",
+      "question": "Can returning only the index of the best inner product avoid the arithmetic work of computing the scores?",
+      "theorem": "With $N$ queries, $N$ candidates and width $N$, exact batched top-1 has exponent $\\omega$. Smaller polynomial widths have separate upper and lower bounds.",
+      "scope": "Deterministic exact comparisons, fixed least-index tie rule. The square lower bound extends to the exp–log model under the conditions stated in the paper.",
+      "baseline": "Multiply queries by candidates and scan each row for its first maximum.",
+      "proof": "Reduce a translated orthant test for a bilinear product to finding winners. Extract border rank from sign tests on an execution path.",
+      "reference": "Theorem 3.2, Corollary 4.2 and Section 6", "tools": ["rank","rectangular","reductions","differentiation"],
+      "open": "Close the gap between the rectangular lower and upper bounds."
+    },
+    {
+      "id": "exact-ridge-prediction", "theme": "related-computations", "short": "Ridge prediction", "kind": "Matching bounds", "model": "Extended arithmetic circuits",
+      "question": "Can one exact prediction be computed more cheaply than forming a Gram matrix?",
+      "theorem": "For $X\\in\\mathbb R^{N\\times d}$ and $d=\\lceil N^a\\rceil$, $0<a\\leq1$, the scalar $q^\\top(I+X^\\top X)^{-1}X^\\top y$ has exponent $\\omega(a,1,a)$.",
+      "scope": "Real arithmetic circuits, with or without exp and log. The lower bound holds even for fixed coordinate vectors $y$ and $q$.",
+      "baseline": "Form the Gram matrix and solve a regularized linear system.",
+      "proof": "Obtain a polynomial multiple of a determinant containing a matrix product. Use degeneration and derivative extraction to read the product. Ax’s theorem handles the extended gates.",
+      "reference": "Theorem 6.2 and Corollary 6.5", "tools": ["circuits","rank","rectangular","transcendence","differentiation","reductions"],
+      "open": "Quantify the complexity of approximate ridge prediction."
+    },
+    {
+      "id": "deterministic-matrix-product-verification", "theme": "related-computations", "short": "Matrix product verification", "kind": "Matching bounds", "model": "Real computation trees",
+      "question": "Does deciding $AB=C$ cost less than computing $AB$?",
+      "theorem": "Deterministic verification over the reals has the arithmetic exponent of the corresponding product. More generally some accepting path for verification of a bilinear graph uses at least one sixth of its border rank in nonlinear gates.",
+      "scope": "Exact deterministic real computation trees. Extended gates are covered by the paper. Randomized verification is a different resource model.",
+      "baseline": "Compute the product and compare it entrywise. Freivalds’ faster check uses randomness.",
+      "proof": "Freeze an accepting path. Tilt a potential built from equality constraints and extract border rank through the mixed derivatives of a smooth selection of minimizers.",
+      "reference": "Theorems 3.1 and 4.1", "tools": ["rank","rectangular","differentiation","reductions"]
+    },
+    {
+      "id": "delta-rule-work-depth", "theme": "learning", "short": "Delta-rule readouts", "kind": "Matching bounds", "model": "Arithmetic circuits",
+      "question": "How much arithmetic can many readouts share when their recurrence parameters agree?",
+      "theorem": "For length $N$, width $d=N$ and $m=N^{b+o(1)}$ channels, $0<b\\leq1$, the optimal work exponent is $1-b+\\omega(1,b,b)$.",
+      "scope": "Exact arithmetic, shared keys, queries and gates, separate value sequences. The lower bound applies at any circuit depth. The specialization $2+b^2/4$ uses the claimed rectangular formula.",
+      "baseline": "Chunkwise DeltaNet, using rectangular products within chunks.",
+      "proof": "Choose the chunk size to match channel width. Recover a direct sum of rectangular products from mixed second-order coefficients.",
+      "reference": "Theorems 3.1, 4.3 and 5.4", "tools": ["circuits","rank","rectangular","differentiation","reductions"],
+      "open": "Determine the matching exponent for smaller key dimensions."
+    },
+    {
+      "id": "exact-per-example-gradient-clipping", "theme": "learning", "short": "Per-example gradient clipping", "kind": "Matching bounds", "model": "Real computation trees",
+      "question": "Can the clipped gradient sum avoid the cost of many sample-specific products?",
+      "theorem": "The exponent is the larger of one $d\\times(mT)$ by $(mT)\\times d$ product and $m$ independent $k\\times\\ell$ by $\\ell\\times k$ products, with $k=\\min(T,d)$ and $\\ell=\\max(T,d)$.",
+      "scope": "Single linear layer, $m$ examples with $T$ tokens and width $d$, fixed power-law dimensions. Real computation trees with square roots and exact comparisons. The lower bound already applies to one entry on all-clipped inputs.",
+      "baseline": "Compute individual norms using Gram or ghost-clipping identities, then aggregate a rescaled batch.",
+      "proof": "Differentiate a generic execution path and extract a family of independent bilinear products from a second-order expansion.",
+      "reference": "Theorems 3.1 and 4.6", "tools": ["rank","rectangular","differentiation","reductions"]
+    }
+  ]
+}
