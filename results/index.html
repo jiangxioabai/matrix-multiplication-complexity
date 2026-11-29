@@ -29,7 +29,7 @@
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
 <label>Research theme<select data-filter="theme"><option value="">All themes</option><option value="attention">Attention Kernels and Precision</option><option value="resources">Computational Resource Tradeoffs</option><option value="related-computations">Prediction and Verification</option><option value="learning">Learning and Recurrence</option></select></label>
 </div>
-<p class="muted" id="result-count" role="status">12 papers</p>
+<p class="muted" id="result-count" role="status">13 papers</p>
 <p class="empty" id="no-results" hidden>No papers match these filters.</p>
 <article class="result" id="exact-polynomial-attention" data-theme="attention">
 <p class="label">Attention Kernels and Precision</p><h2>The Arithmetic Complexity of Exact Polynomial Attention</h2>
@@ -127,6 +127,18 @@
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#reductions">Computational reductions</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a></p>
 <div class="result-foot"><span>Theorem 3.2, Corollary 4.2 and Section 6</span><div class="inline-links"><a href="../preprints/exact-batched-top1/">Abstract</a><a href="../preprints/exact-batched-top1/paper.pdf">PDF</a><a href="../preprints/exact-batched-top1/#citation">BibTeX</a></div></div>
+</article><article class="result" id="softmax-sampling-min-entropy" data-theme="related-computations">
+<p class="label">Prediction and Verification</p><h2>The Query Complexity of Softmax Sampling under a Min-Entropy Promise</h2>
+<p class="result-question">Can one exact softmax sample be drawn without computing every vocabulary score?</p>
+<div class="statement"><p class="label">Main result</p><p>With an admissible cap and min-entropy at least $\alpha\log_2 V$, exact sampling takes $\widetilde{O}(V^{1-\alpha})$ expected online word operations. Under randomized Orthogonal Vectors, the sampling exponent is optimal and greedy decoding has online exponent one.</p></div>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Randomized word RAM.</strong> A fixed vocabulary matrix with polynomial preprocessing in the lower bounds, ternary query and vocabulary vectors of polylogarithmic dimension, and fixed $0<\alpha<1$. The sampling lower bound holds at any fixed total variation error below one.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Evaluate all inner products before sampling from the softmax law.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Use a Metropolis chain and a rare exact correction. Replicate candidates in the lower bound to lower individual token probabilities while preserving the candidate law.</dd></div>
+<div><dt>Open question</dt><dd>Obtain an exact sampler that adapts to the density ratio without being given a cap.</dd></div>
+</dl>
+<p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#reductions">Computational reductions</a></p>
+<div class="result-foot"><span>Theorems 3.5, 4.4 and 5.1</span><div class="inline-links"><a href="../preprints/softmax-sampling-min-entropy/">Abstract</a><a href="../preprints/softmax-sampling-min-entropy/paper.pdf">PDF</a><a href="../preprints/softmax-sampling-min-entropy/#citation">BibTeX</a></div></div>
 </article><article class="result" id="exact-ridge-prediction" data-theme="related-computations">
 <p class="label">Prediction and Verification</p><h2>A Single Ridge Regression Prediction Is as Hard as Matrix Multiplication</h2>
 <p class="result-question">Can one exact prediction be computed more cheaply than forming a Gram matrix?</p>

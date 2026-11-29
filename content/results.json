@@ -96,6 +96,23 @@
       "open": "Close the gap between the rectangular lower and upper bounds."
     },
     {
+      "id": "softmax-sampling-min-entropy",
+      "theme": "related-computations",
+      "short": "Exact softmax sampling",
+      "kind": "Matching bounds",
+      "model": "Randomized word RAM",
+      "question": "Can one exact softmax sample be drawn without computing every vocabulary score?",
+      "theorem": "With an admissible cap and min-entropy at least $\\alpha\\log_2 V$, exact sampling takes $\\widetilde{O}(V^{1-\\alpha})$ expected online word operations. Under randomized Orthogonal Vectors, the sampling exponent is optimal and greedy decoding has online exponent one.",
+      "scope": "A fixed vocabulary matrix with polynomial preprocessing in the lower bounds, ternary query and vocabulary vectors of polylogarithmic dimension, and fixed $0<\\alpha<1$. The sampling lower bound holds at any fixed total variation error below one.",
+      "baseline": "Evaluate all inner products before sampling from the softmax law.",
+      "proof": "Use a Metropolis chain and a rare exact correction. Replicate candidates in the lower bound to lower individual token probabilities while preserving the candidate law.",
+      "reference": "Theorems 3.5, 4.4 and 5.1",
+      "tools": [
+        "reductions"
+      ],
+      "open": "Obtain an exact sampler that adapts to the density ratio without being given a cap."
+    },
+    {
       "id": "exact-ridge-prediction", "theme": "related-computations", "short": "Ridge prediction", "kind": "Matching bounds", "model": "Extended arithmetic circuits",
       "question": "Can one exact prediction be computed more cheaply than forming a Gram matrix?",
       "theorem": "For $X\\in\\mathbb R^{N\\times d}$ and $d=\\lceil N^a\\rceil$, $0<a\\leq1$, the scalar $q^\\top(I+X^\\top X)^{-1}X^\\top y$ has exponent $\\omega(a,1,a)$.",

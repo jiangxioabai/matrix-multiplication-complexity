@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The Query Complexity of Softmax Sampling under a Min-Entropy Promise</title>
+  <link rel="canonical" href="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/softmax-sampling-min-entropy/">
+  <link rel="stylesheet" href="../../assets/pages.css">
+  <meta name="description" content="Abstract and PDF of The Query Complexity of Softmax Sampling under a Min-Entropy Promise, a preprint by Tao Jiang and Minbo Gao.">
+  <meta name="citation_title" content="The Query Complexity of Softmax Sampling under a Min-Entropy Promise">
+  <meta name="citation_author" content="Tao Jiang">
+  <meta name="citation_author" content="Minbo Gao">
+  <meta name="citation_publication_date" content="2026/11/29">
+  <meta name="citation_pdf_url" content="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/softmax-sampling-min-entropy/paper.pdf">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="shell nav" aria-label="Site navigation">
+      <a class="brand" href="../../"><img src="../../assets/matrix-mark.svg" alt=""> Matrix Multiplication</a>
+      <div class="paper-nav"><a href="../../results/#softmax-sampling-min-entropy">Results</a><a href="https://github.com/jiangxioabai/matrix-multiplication-complexity">GitHub</a></div>
+    </nav>
+  </header>
+  <main id="main" class="shell paper">
+    <header class="paper-heading">
+      <p class="kicker">Prediction</p>
+      <h1>The Query Complexity of Softmax Sampling under a Min-Entropy Promise</h1>
+      <p class="authors">Tao Jiang<sup>*</sup> and Minbo Gao<sup>*</sup></p>
+      <p class="credit">* Equal contribution (co-first authors).</p>
+      <p class="publication-date">First posted <time datetime="2026-11-29">November 29, 2026</time></p>
+      <div class="paper-links">
+        <a class="action" href="paper.pdf" type="application/pdf">Read PDF</a>
+        <a href="#citation">BibTeX</a>
+        <a href="../../foundations/#reductions">Mathematical Foundations</a>
+      </div>
+    </header>
+    <section class="reading" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>Stochastic decoding samples a token from the softmax distribution of the inner-product scores between a query vector and a fixed vocabulary matrix. On a randomized word RAM with ternary vectors of polylogarithmic dimension, a min-entropy promise and a supplied admissible probability cap allow one exact sample in nearly V<sup>1−α</sup> expected online word operations, where V is the vocabulary size and the promised min-entropy is at least α log<sub>2</sub> V. Under the randomized Orthogonal Vectors conjecture, the sampling exponent is optimal even at any fixed total variation error below one. Greedy decoding on the same input class requires online exponent one. The sampler uses a Metropolis chain with a rare exact correction. The lower bound replicates candidates to reduce the maximum token probability while preserving the induced law on candidates.</p>
+    </section>
+    <section class="reading citation" aria-labelledby="citation">
+      <h2 id="citation">Citation</h2>
+      <pre><code>@unpublished{jiang-gao-softmax-sampling-min-entropy,
+  title  = {The Query Complexity of Softmax Sampling under a Min-Entropy Promise},
+  author = {Jiang, Tao and Gao, Minbo},
+  note   = {Preprint}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="shell footer">Tao Jiang and Minbo Gao</footer>
+</body>
+</html>

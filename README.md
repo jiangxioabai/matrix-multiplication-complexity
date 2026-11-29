@@ -104,6 +104,12 @@ Can returning only an index, a scalar, or a yes/no answer avoid the cost of the 
   [Abstract](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/exact-batched-top1/) · [PDF](./preprints/exact-batched-top1/paper.pdf) · [BibTeX](./preprints/exact-batched-top1/README.md#citation)
 
   <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/exact-batched-top1/figure.png"><img src="./preprints/exact-batched-top1/figure.png" width="440" alt="Arithmetic and comparison bounds as query width changes"></a>
+- **[The Query Complexity of Softmax Sampling under a Min-Entropy Promise](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/softmax-sampling-min-entropy/)**
+
+  For a fixed vocabulary matrix, a supplied probability cap under a min-entropy promise gives an exact softmax sampler with nearly $V^{1-\alpha}$ expected online work on a randomized word RAM. Under randomized Orthogonal Vectors, the sampling exponent is optimal even at any fixed total variation error below one, while greedy decoding on the same input class requires exponent one.
+
+  [Abstract](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/softmax-sampling-min-entropy/) · [PDF](./preprints/softmax-sampling-min-entropy/paper.pdf) · [BibTeX](./preprints/softmax-sampling-min-entropy/README.md#citation)
+
 - **[A Single Ridge Regression Prediction Is as Hard as Matrix Multiplication](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/exact-ridge-prediction/)**
 
   A single exact ridge prediction from a design with N rows and width $d=N^a$ for fixed 0 < a ≤ 1 has exponent $\omega(a,1,a)$. The matching lower bound applies to real arithmetic circuits even with exponential and logarithm gates.
