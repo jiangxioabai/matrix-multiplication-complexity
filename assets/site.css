@@ -93,8 +93,7 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
 .page-intro>p:last-child{max-width:63ch;color:var(--muted);font-size:1.1rem}
 .foundation-link{background:var(--shade);border-left:3px solid #3b745d;padding:.85rem 1rem;margin-bottom:1.65rem;display:flex;gap:.25rem 1rem;flex-wrap:wrap}
 .foundation-link span{color:var(--muted)}
-.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem 1rem;margin-bottom:1rem}
-.filters .query{grid-column:1 / 4;grid-row:1}.filters button{grid-row:1;grid-column:4;align-self:end;min-height:43px;background:var(--shade);border:1px solid var(--rule)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.7rem 1rem;margin-bottom:1rem}
 .filters label{font-size:.85rem;font-weight:650}
 .filters input,.filters select{display:block;margin-top:.2rem;font-weight:450}
 .result{padding:2rem 0 2.2rem;border-top:1px solid var(--rule)}
@@ -105,6 +104,8 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.75rem}
 .fields dt{font-weight:700}.fields dd{margin:0;color:var(--muted)}
 .result-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap;font-size:.88rem}
+.result-methods{font-size:.88rem}
+.result-methods strong{margin-right:.45rem}
 .foundation-grid{display:grid;grid-template-columns:minmax(180px,.26fr) minmax(0,.74fr);gap:3rem;align-items:start}
 .contents{display:grid;gap:.46rem;position:sticky;top:1rem;font-size:.94rem;padding-left:.8rem;border-left:2px solid var(--rule)}
 .foundation-section{border-top:1px solid var(--rule);padding:1.55rem 0 2rem}
@@ -128,7 +129,6 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
  .steps>div+div,.dimensions>div+div{border-left:0;border-top:1px solid var(--rule)}
  .steps>div,.dimensions>div{padding:.52rem .4rem}
  .paper-list li,.footer-inner{flex-direction:column;align-items:flex-start;gap:.35rem}
- .filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .query{grid-column:1 / -1}
- .filters button{grid-row:auto;grid-column:1 / -1}
+ .filters{grid-template-columns:1fr}
  .prob-row{grid-template-columns:70px 1fr 53px;gap:.45rem}
 }

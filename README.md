@@ -18,8 +18,7 @@
 
 <p align="center">
   <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/">Interactive website</a> ·
-  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/results/">Theorem Atlas</a> ·
-  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/foundations/">Foundations</a> ·
+  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/results/">Results</a> ·
   <a href="#paper-index">Papers</a>
 </p>
 
@@ -27,7 +26,7 @@ Which problems inherit the cost of matrix multiplication without returning the p
 
 These papers study exact computation and approximation in attention, prediction, verification, and learning. They trace how the cost changes with the kernel, precision, available information, and resource being counted.
 
-The [interactive introduction](https://jiangxioabai.github.io/matrix-multiplication-complexity/#contraction) starts with the difference between linear contraction and row softmax. For theorem statements, assumptions, and proof ingredients, use the [Theorem Atlas](https://jiangxioabai.github.io/matrix-multiplication-complexity/results/). Website contributors can find build and editing instructions in the [maintenance guide](docs/website.md).
+The [interactive introduction](https://jiangxioabai.github.io/matrix-multiplication-complexity/#contraction) starts with the difference between linear contraction and row softmax. The [results page](https://jiangxioabai.github.io/matrix-multiplication-complexity/results/) gives theorem statements, assumptions, and proof ingredients. Website contributors can find build and editing instructions in the [maintenance guide](docs/website.md).
 
 ## Paper index
 

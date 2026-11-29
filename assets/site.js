@@ -124,17 +124,15 @@ function initializeAtlas() {
   if (!controls) return;
   controls.hidden = false;
   const search = byId("result-search");
-  const filters = [...controls.querySelectorAll("[data-filter]")];
+  const theme = controls.querySelector("[data-filter=theme]");
   const papers = [...document.querySelectorAll(".result")];
   const content = new Map(papers.map(paper => [paper, paper.textContent.toLowerCase()]));
   function filter() {
     const words = search.value.trim().toLowerCase().split(/\s+/);
     let count = 0;
     for (const paper of papers) {
-      const match = filters.every(({ value, dataset }) => {
-        const entry = paper.dataset[dataset.filter];
-        return !value || (dataset.filter === "tools" ? entry.split(" ").includes(value) : entry === value);
-      }) && words.every(word => content.get(paper).includes(word));
+      const match = (!theme.value || paper.dataset.theme === theme.value)
+        && words.every(word => content.get(paper).includes(word));
       paper.hidden = !match;
       if (match) count++;
     }
@@ -142,13 +140,7 @@ function initializeAtlas() {
     byId("no-results").hidden = count !== 0;
   }
   search.addEventListener("input", filter);
-  filters.forEach(select => select.addEventListener("change", filter));
-  byId("clear-filters").addEventListener("click", () => {
-    search.value = "";
-    filters.forEach(select => { select.value = ""; });
-    filter();
-    search.focus();
-  });
+  theme.addEventListener("change", filter);
 }
 
 initializeAtlas();

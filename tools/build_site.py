@@ -29,7 +29,7 @@ def write(path, text):
 def page(title, slug, body, scripts=""):
     name = "Matrix Multiplication and the Complexity of Attention"
     links = [
-        ("", "Overview"), ("results/", "Theorem Atlas"), ("foundations/", "Foundations")
+        ("", "Overview"), ("results/", "Results")
     ]
     base = "../" if slug else ""
     nav = ""
@@ -111,8 +111,8 @@ def paper_links(paper, root=""):
 
 
 def atlas_entry(paper):
-    tags = " ".join(paper["tools"])
-    return f"""<article class="result" id="{paper['id']}" data-theme="{paper['theme']}" data-model="{paper['model']}" data-kind="{paper['kind']}" data-tools="{tags}">
+    foundations = " · ".join(f'<a href="../foundations/#{key}">{TOOLS[key]}</a>' for key in paper["tools"])
+    return f"""<article class="result" id="{paper['id']}" data-theme="{paper['theme']}">
 <p class="label">{THEMES[paper['theme']]}</p><h2>{paper['title']}</h2>
 <p class="result-question">{paper['question']}</p>
 <div class="statement"><p class="label">Main result</p><p>{paper['theorem']}</p></div>
@@ -122,28 +122,20 @@ def atlas_entry(paper):
 <div><dt>Proof ingredients</dt><dd>{paper['proof']}</dd></div>
 {f"<div><dt>Open question</dt><dd>{paper['open']}</dd></div>" if 'open' in paper else ""}
 </dl>
+<p class="result-methods"><strong>Related foundations</strong> {foundations}</p>
 <div class="result-foot"><span>{paper['reference']}</span><div class="inline-links">{paper_links(paper, '../')}</div></div>
 </article>"""
 
 
-def select(field, label, options):
-    items = "".join(f'<option value="{escape(key)}">{escape(value)}</option>' for key, value in options.items())
-    return f'<label>{label}<select data-filter="{field}"><option value="">All</option>{items}</select></label>'
-
-
 def results():
-    filters = select("theme", "Research theme", THEMES)
-    for field, label in [("model", "Computational model"), ("kind", "Result type")]:
-        options = sorted({paper[field] for paper in PAPERS})
-        filters += select(field, label, {option: option for option in options})
-    filters += select("tools", "Proof tool", TOOLS)
+    options = "".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in THEMES.items())
     return f"""<main id="main" class="wrap inner atlas">
-<header class="page-intro"><p class="label">Research results</p><h1>Theorem Atlas</h1>
-<p>Browse the main results by problem, computational model, and proof technique. Each entry gives its scope and a reference to the theorem in the paper.</p></header>
-<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a> <span>The separately cited anonymous manuscript and its hypotheses.</span></aside>
+<header class="page-intro"><h1>Results</h1>
+<p>Main results by research theme, with their assumptions and theorem references.</p></header>
+<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
-{filters}<button id="clear-filters" type="button">Clear filters</button>
+<label>Research theme<select data-filter="theme"><option value="">All themes</option>{options}</select></label>
 </div>
 <p class="muted" id="result-count" role="status">{len(PAPERS)} papers</p>
 <p class="empty" id="no-results" hidden>No papers match these filters.</p>
@@ -229,7 +221,7 @@ def home():
 
 def main():
     write("index.html", page("When Is Matrix Multiplication Unavoidable?", "", home()))
-    write("results/index.html", page("Theorem Atlas", "results/", results()))
+    write("results/index.html", page("Results", "results/", results()))
     write("foundations/index.html", page("Mathematical Foundations", "foundations/", foundation_page()))
     urls = ("", "results/", "foundations/", *(paper["path"] for paper in PAPERS))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -9,7 +9,7 @@ From the repository root, use Python 3.10 or later.
     python tools/build_site.py
     python -m http.server 8765 --bind 127.0.0.1
 
-Open [the local homepage](http://127.0.0.1:8765/). The atlas and foundations are at /results/ and /foundations/. The checked-in output requires no framework, package installation, credentials or third-party HTTP requests to render. KaTeX and the fonts are vendored with their licenses under assets/vendor/.
+Open [the local homepage](http://127.0.0.1:8765/). Results is at /results/. Its entries and the paper pages link to the relevant topics under /foundations/. The checked-in output requires no framework, package installation, credentials or third-party HTTP requests to render. KaTeX and the fonts are vendored with their licenses under assets/vendor/.
 
 Commit the editable inputs and generated output together. Publishing from the existing GitHub Pages branch and root uses the current public URL.
 
@@ -32,7 +32,7 @@ For browser regression checks, install Playwright in a tooling environment with 
 
     node tools/check_browser.cjs
 
-Optional environment variables select the Playwright module path (SITE_PLAYWRIGHT), Chromium channel (SITE_CHROME), preview URL (SITE_URL), and screenshot directory (SITE_SCREENSHOTS). Site pages do not depend on Playwright. The browser check visits the overview, atlas, foundations, and all 12 abstract pages at three viewport sizes. It also exercises the four demonstrations and combined atlas filters.
+Optional environment variables select the Playwright module path (SITE_PLAYWRIGHT), Chromium channel (SITE_CHROME), preview URL (SITE_URL), and screenshot directory (SITE_SCREENSHOTS). Site pages do not depend on Playwright. The browser check visits the overview, results, foundations, and all 12 abstract pages at three viewport sizes. It also exercises the four demonstrations, search, and the research-theme filter.
 
 ## Source layout
 
