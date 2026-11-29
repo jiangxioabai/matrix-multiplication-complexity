@@ -22,142 +22,69 @@
 <nav aria-label="Primary navigation"><a href="./" aria-current="page">Overview</a><a href="./results/">Results</a><a class="github" href="https://github.com/jiangxioabai/matrix-multiplication-complexity">GitHub</a></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy">
-    <p class="label project">Matrix Multiplication and the Complexity of Attention</p>
-    <h1>When Is Matrix Multiplication Unavoidable?</h1>
-    <p class="lede">Attention returns a weighted sum for each query. How much arithmetic is needed when the individual scores are hidden inside those sums?</p>
-    <div class="hero-links"><a class="primary" href="#contraction">Explore the calculation</a><a class="secondary" href="results/">Results</a></div>
-    <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a><br><span>Institute of Software, Chinese Academy of Sciences</span><br><span>University of Chinese Academy of Sciences · Equal contribution</span></p>
-  </div>
-  <figure class="hero-figure"><svg viewBox="0 0 530 510" class="hero-diagram" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">Two ways of contracting a query, key and value chain</title>
-<desc id="diagram-desc">Without softmax, keys and values contract first. With row softmax, the standard evaluation contracts queries and keys and applies a nonlinearity before combining the values.</desc>
-<defs>
- <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d9e1d6" stroke-width="1"/></pattern>
- <pattern id="cells" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="currentColor" stroke-opacity=".65"/></pattern>
- <marker id="point" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#537467"/></marker>
- <symbol id="q" viewBox="0 0 68 68"><rect width="68" height="68" fill="currentColor" fill-opacity=".09"/><rect x="17" y="17" width="17" height="17" fill="currentColor" fill-opacity=".32"/><rect x="34" y="34" width="17" height="17" fill="currentColor" fill-opacity=".20"/><rect width="68" height="68" fill="url(#cells)" stroke="currentColor"/></symbol>
- <symbol id="v" viewBox="0 0 17 68"><rect width="17" height="68" fill="currentColor" fill-opacity=".20"/><rect y="17" width="17" height="17" fill="currentColor" fill-opacity=".40"/><rect width="17" height="68" fill="url(#cells)" stroke="currentColor"/></symbol>
-</defs>
-<rect x=".5" y=".5" width="529" height="509" fill="#eff2e9" stroke="#c8d4c8"/>
-<rect x="1" y="1" width="528" height="508" fill="url(#grid)"/>
-<path d="M38 238H492" fill="none" stroke="#9fb4a7"/>
-<g fill="#234c3f" font-size="16" font-weight="600">
-<text x="38" y="53">Linear contraction</text><text x="38" y="277">Softmax contraction</text>
-</g>
-<g fill="#426959" font-size="13"><text x="38" y="77">Contract keys with values first.</text><text x="38" y="301">Normalize the scores across each row.</text></g>
-<g fill="none" stroke="#537467" stroke-width="1.35" marker-end="url(#point)">
-<path d="M199 142H235"/><path d="M331 142H409"/><path d="M206 365H240"/><path d="M374 365H414"/>
-</g>
-<g style="color:#3c735c">
-<use href="#q" x="54" y="112" width="51" height="68"/><use href="#v" x="137" y="112" width="17" height="68"/>
-<use href="#v" x="247" y="124" width="17" height="51"/><use href="#q" x="285" y="110" width="34" height="68"/>
-<use href="#v" x="425" y="112" width="17" height="68"/>
-<use href="#q" x="54" y="330" width="51" height="68"/><use href="#q" x="126" y="330" width="68" height="68"/>
-<use href="#v" x="425" y="330" width="17" height="68"/>
-</g>
-<use href="#q" x="254" y="330" width="68" height="68" style="color:#a15a37"/>
-<use href="#v" x="345" y="330" width="17" height="68" style="color:#3c735c"/>
-<g fill="#284f42" font-size="14" text-anchor="middle" font-family="Georgia,serif">
-<text x="78" y="205">Kᵀ</text><text x="146" y="205">v</text><text x="255" y="205">Kᵀv</text><text x="302" y="205">Q</text><text x="434" y="205">output</text>
-<text x="79" y="422">Q</text><text x="160" y="422">Kᵀ</text><text x="287" y="422">softmax</text><text x="354" y="422">v</text><text x="434" y="422">output</text>
-</g>
-<text x="38" y="476" fill="#426959" font-size="13">Same output shape. Different arithmetic complexity.</text>
-</svg></figure>
+<section class="hero"><div class="wrap">
+  <h1>When Is Matrix Multiplication Unavoidable?</h1>
+  <p class="lede">Without softmax, we can compute $QK^\top v$ by combining keys and values first. With softmax, computing the same number of outputs exactly can cost as much arithmetic as the full query–key product. We study how the kernel, accuracy, and preprocessing change that cost.</p>
+  <div class="hero-links"><a class="primary" href="#contraction">Compare the two computations</a></div>
+  <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a></p>
 </div></section>
 
 <section class="section" id="contraction"><div class="wrap">
-<div class="section-head"><div><p class="label">The motivating calculation</p><h2>One chain, two costs</h2></div>
-<p>Take $N$ queries, $N$ keys of width $d$, and one scalar value per key. Both computations below return $N$ scalars.</p></div>
-<div class="experiment">
-<div class="experiment-controls">
-<h3>Choose a contraction</h3>
-<fieldset class="switch"><legend class="sr-only">Contraction</legend>
-<label><input type="radio" name="contraction" value="linear" checked> Linear</label>
-<label><input type="radio" name="contraction" value="softmax"> Row softmax</label>
-</fieldset>
-<label for="size-n">Sequence length <output id="size-n-out">128</output></label>
-<input id="size-n" type="range" min="3" max="12" value="7" aria-valuetext="128">
-<label for="size-a">Width exponent <output id="size-a-out">0.50</output></label>
-<input id="size-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50">
-</div>
-<div class="experiment-body">
-<p class="formula">$QK^\top v=Q(K^\top v)$</p>
-<div class="steps" id="chain-steps" aria-live="polite"><div><b>Keys × values</b><span>12 × 128 by 128 × 1</span></div><div><b>Queries × summary</b><span>128 × 12 by 12 × 1</span></div><div><b>Output</b><span>128 × 1</span></div></div>
-<p id="chain-cost" class="measure">The two contractions use 3,072 scalar multiplications.</p>
-<p id="chain-note" class="muted">The useful intermediate has only 12 entries.</p>
-</div></div>
-<div class="theorem-note" id="exact-softmax"><div><p class="label">Exact softmax benchmark</p>
-<div class="formula">$N^{\omega(1,a,1)+o(1)}$</div></div>
-<div><p>For $d=\lceil N^a\rceil$, $0&lt;a\leq1$, the public anonymous foundation manuscript gives matching arithmetic exponents for $\operatorname{softmax}(QK^\top)v$ in exact real extended arithmetic circuits.</p>
-<p>The lower bound concerns gate count, even for an algorithm that never forms the score matrix. It leaves hardware runtime and approximation to separate analyses.</p>
-<a href="https://openreview.net/forum?id=uZLZCV3OA6">Anonymous foundation manuscript</a> · <a href="foundations/#rectangular">About rectangular exponents</a></div>
-</div></div></section>
-
-<section class="section shaded" id="score-differences"><div class="wrap">
-<div class="section-head"><div><p class="label">Within a row</p><h2>What survives normalization?</h2></div>
-<p>A common score shift cancels in softmax. The exact transcendental cost of a rational score family is governed by the rational linear dimension of its score differences modulo constants.</p></div>
-<div class="experiment">
-<div class="experiment-controls"><h3>Edit the score family</h3>
-<label for="score-family">Score family<select id="score-family"><option value="same">(0, x, x)</option><option value="double">(0, x, 2x)</option><option value="root">(0, x, √2 x)</option></select></label>
-<label for="score-x">Input x <output id="score-x-out">1.00</output></label><input id="score-x" type="range" min="-30" max="30" value="10" step="1" aria-valuetext="1.00">
-<label for="score-shift">Common shift <output id="score-shift-out">0.00</output></label><input id="score-shift" type="range" min="-30" max="30" value="0" aria-valuetext="0.00">
-</div><div class="experiment-body">
-<div id="probabilities" class="probabilities" aria-label="Softmax weights"></div>
-<p id="score-difference" class="measure" aria-live="polite">Differences from the first score · x, x</p>
-<p id="score-proof" class="muted">One exp/log gate suffices. The two nonzero differences are equal.</p>
-<p class="muted">Gate counts concern exact evaluation on an open input set with variable values. The bars show numerical weights at the current input.</p>
-<noscript><p>For the three families listed here, the respective exact exp/log gate counts are one, one, and two.</p></noscript>
-</div></div></div></section>
-
-<section class="section" id="rectangular"><div class="wrap">
-<div class="section-head"><div><p class="label">Changing the width</p><h2>Which product sets the exponent?</h2></div>
-<p>The rectangular exponent records the cost of a shape, without assuming a closed numerical formula for that exponent.</p></div>
-<div class="experiment">
-<div class="experiment-controls"><h3>Choose the dimensions</h3>
-<label for="rect-n">Sequence length <output id="rect-n-out">256</output></label><input id="rect-n" type="range" min="3" max="12" value="8" aria-valuetext="256">
-<label for="rect-a">Width exponent <output id="rect-a-out">0.50</output></label><input id="rect-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50">
-<p class="muted">$d=\lceil N^a\rceil$</p>
-</div><div class="experiment-body">
-<dl class="dimensions"><div><dt>Queries and keys</dt><dd id="rect-input">256 × 16 each</dd></div><div><dt>Score matrix</dt><dd id="rect-score">256 × 256</dd></div><div><dt>One-channel output</dt><dd id="rect-output">256 × 1</dd></div></dl>
-<div class="softmax-exponent"><b>Exact softmax</b><span id="rect-exp">ω(1, 0.50, 1)</span></div>
-<div class="quadratic-exponent"><b>Exact quadratic Taylor attention</b><span id="rect-quad">ω(1, 0.50, 0.50)</span></div>
-<p class="muted">These are symbolic arithmetic exponents for fixed $a$ as $N$ grows. Row softmax uses the exact-real benchmark above. <a href="results/#exact-polynomial-attention">Polynomial attention theorem</a></p>
-</div></div></div></section>
+  <h2>What changes when we add softmax?</h2>
+  <p class="section-copy">Take $N$ queries, $N$ keys of width $d$, and one scalar value per key. Both computations return $N$ scalars.</p>
+  <figure class="comparison">
+    <div class="compare-controls">
+      <label for="size-n">Sequence length $N$ <output id="size-n-out">128</output><input id="size-n" type="range" min="3" max="12" value="7" aria-valuetext="128"></label>
+      <label for="size-a">Width exponent $a$ <output id="size-a-out">0.50</output><input id="size-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50"></label>
+    </div>
+    <div class="compare-pair">
+      <div class="compare-panel">
+        <h3>Without softmax</h3>
+        <p class="formula">$Q(K^\top v)$</p>
+        <svg class="compare-shape" viewBox="0 0 120 120" aria-hidden="true"><path d="M52 25h16v70H52z" fill="#d9e9dd" stroke="#386451"/><path d="M52 39h16m-16 14h16m-16 14h16m-16 14h16" stroke="#386451"/></svg>
+        <p><b>Summary vector</b><br><output id="linear-shape">12 × 1</output></p>
+        <p class="muted">Direct evaluation</p><p class="compare-count" id="linear-cost">3,072 multiplications</p>
+        <p class="muted">Arithmetic upper bound</p><p class="compare-count">$O(Nd)$</p>
+      </div>
+      <div class="compare-panel">
+        <h3>With softmax</h3>
+        <p class="formula">$\operatorname{softmax}(QK^\top)v$</p>
+        <svg class="compare-shape" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 18h84v84H18z" fill="#f0decd" stroke="#906143"/><path d="M18 32h84m-84 14h84m-84 14h84m-84 14h84m-84 14h84m-70-70v84m14-84v84m14-84v84m14-84v84m14-84v84" stroke="#906143"/><path d="M46 46h14v14H46zM74 74h14v14H74zM32 32h14v14H32z" fill="#af7751"/></svg>
+        <p><b>Standard score matrix</b><br><output id="softmax-shape">128 × 128</output></p>
+        <p class="muted">Direct score evaluation</p><p class="compare-count" id="softmax-cost">196,608 multiplications</p>
+        <p class="muted">Optimal arithmetic exponent</p><p class="compare-count" id="softmax-exponent">ω(1, 0.50, 1)</p>
+      </div>
+    </div>
+    <figcaption id="chain-output">Both outputs have shape 128 × 1. The multiplication counts are for ordinary dot products in the indicated steps.</figcaption>
+  </figure>
+  <div class="theorem-note compact-note" id="exact-softmax">
+    <p>For $d=\lceil N^a\rceil$ with fixed $0&lt;a\leq1$, the optimal cost of exact softmax attention with variable scalar values is $N^{\omega(1,a,1)+o(1)}$ in real arithmetic circuits with exp and log. The bound counts gates and applies even to circuits that never form the score matrix.</p>
+    <p><a href="https://openreview.net/forum?id=uZLZCV3OA6">Exact-softmax theorem and assumptions</a></p>
+  </div>
+</div></section>
 
 <section class="section shaded" id="cache-experiment"><div class="wrap">
-<div class="section-head"><div><p class="label">Changing the available information</p><h2>One edit, two rounds of interaction</h2></div>
-<p>After one token changes, the first attention layer can reuse contributions of unchanged keys. The updated representations can then interact throughout the next causal layer.</p></div>
-<div class="experiment">
-<div class="experiment-controls"><h3>Follow a prefix edit</h3>
-<label for="cache-n">Tokens <output id="cache-n-out">8</output></label><input id="cache-n" type="range" min="3" max="12" value="8">
-<label for="cache-layer">Attention layer<select id="cache-layer"><option value="1">First layer</option><option value="2">Second layer</option></select></label>
-<p class="muted">The edit is at the first position. Each cell is one causal query–key pair.</p>
-</div><div class="experiment-body cache-body">
-<div id="cache-diagram"></div><div><p id="cache-caption" class="measure" aria-live="polite">8 scores can depend on the edit.</p>
-<p class="muted">The marked cells indicate possible dependence, which by itself gives no gate lower bound. The proof embeds a product in the <strong>third-layer cache</strong> after two attention steps.</p>
-<a href="results/#exact-transformer-cache-updates">Cache-update theorem</a></div>
-</div></div></div></section>
+  <h2>How a prefix edit changes later attention scores</h2>
+  <p class="section-copy">Change the first token. In the first layer, scores involving that token can change. By the second layer, the edit can have reached every position, so every causal score can change.</p>
+  <figure class="comparison cache-comparison">
+    <div class="compare-controls cache-controls"><label for="cache-n">Tokens <output id="cache-n-out">8</output><input id="cache-n" type="range" min="3" max="12" value="8"></label></div>
+    <div class="compare-pair">
+      <div class="compare-panel"><h3>First layer</h3><div id="cache-first-diagram"></div><p id="cache-first-caption" class="compare-count">8 scores can change.</p></div>
+      <div class="compare-panel"><h3>Second layer</h3><div id="cache-second-diagram"></div><p id="cache-second-caption" class="compare-count">36 scores can change.</p></div>
+    </div>
+    <figcaption>Each cell is one causal query–key pair. Dark cells mark scores that may depend on the edit.</figcaption>
+  </figure>
+  <p class="section-copy cache-result">The third layer’s KV cache stores projections of the second layer’s output. At square width, the proof shows that one edit can make restoring the full cache as costly, in arithmetic exponent, as recomputing it. <a href="results/#exact-transformer-cache-updates">Cache-update theorem</a></p>
+</div></section>
 
 <section id="research-map" class="section"><div class="wrap">
-<div class="section-head"><div><p class="label">Research landscape</p><h2 id="map-title">Four ways to change the problem</h2></div>
-<p>Change the kernel, the resources, the output, or the structure shared across inputs.</p></div>
-<div class="themes"><article id="attention" class="theme"><span id="map-kernels"></span><h3 id="theme-kernels">Attention Kernels and Precision</h3><p>Which kernels or accuracy requirements change the arithmetic exponent?</p><ul><li><a href="results/#exact-polynomial-attention">Polynomial attention</a></li><li><a href="results/#strassen-and-tensor-attention">Higher-order attention</a></li><li><a href="results/#arbitrarily-accurate-softmax-attention">Attention precision</a></li></ul></article><article id="resources" class="theme"><span id="map-resources"></span><h3 id="theme-resources">Computational Resource Tradeoffs</h3><p>What can be reused, retained, or moved more cheaply?</p><ul><li><a href="results/#preprocessed-softmax-attention">Preprocessed attention</a></li><li><a href="results/#exact-transformer-cache-updates">Transformer cache updates</a></li><li><a href="results/#memory-recomputation-attention">Attention backpropagation</a></li><li><a href="results/#unrestricted-attention-io">Attention I/O</a></li></ul></article><article id="related-computations" class="theme"><span id="map-prediction"></span><h3 id="theme-prediction">Prediction and Verification</h3><p>How much of a product is encoded by a scalar, an index, or a decision?</p><ul><li><a href="results/#exact-batched-top1">Batched top-1 prediction</a></li><li><a href="results/#exact-ridge-prediction">Ridge prediction</a></li><li><a href="results/#deterministic-matrix-product-verification">Matrix product verification</a></li></ul></article><article id="learning" class="theme"><span id="map-learning"></span><h3 id="theme-learning">Learning and Recurrence</h3><p>What arithmetic can be shared across channels or examples?</p><ul><li><a href="results/#delta-rule-work-depth">Delta-rule readouts</a></li><li><a href="results/#exact-per-example-gradient-clipping">Per-example gradient clipping</a></li></ul></article></div>
-<div id="connections" class="connections" aria-labelledby="connections-title">
-<h3 class="sr-only" id="connections-title">Connections across the papers</h3>
-<div><b>Proof dependency</b><p><a href="https://openreview.net/forum?id=uZLZCV3OA6">Exact softmax span theorem</a> supplies a lemma used by <a href="results/#unrestricted-attention-io">Attention I/O</a>.</p></div>
-<div><b>Shared technique</b><p><a href="results/#preprocessed-softmax-attention">Preprocessing</a> and <a href="results/#exact-transformer-cache-updates">cache updates</a> use <a href="foundations/#selection">definable selection</a> to handle arbitrary fixed constants.</p></div>
-<div><b>Thematic connection</b><p><a href="results/#exact-batched-top1">Top-1</a>, <a href="results/#exact-ridge-prediction">ridge prediction</a>, and <a href="results/#deterministic-matrix-product-verification">verification</a> ask how much arithmetic survives when the requested output is small.</p></div>
-</div></div></section>
-<section class="section paper-section" id="paper-index"><div class="wrap">
-<div class="section-head"><div><p class="label">Bibliographic index</p><h2 id="papers-title">Papers</h2></div><a class="secondary" href="results/">Browse results</a></div>
-<ul class="paper-list"><li><div><a href="preprints/exact-polynomial-attention/">The Arithmetic Complexity of Exact Polynomial Attention</a><small>Attention Kernels and Precision</small></div><div class="inline-links"><a href="results/#exact-polynomial-attention">Result</a><a href="preprints/exact-polynomial-attention/paper.pdf">PDF</a><a href="preprints/exact-polynomial-attention/#citation">BibTeX</a></div></li><li><div><a href="preprints/strassen-and-tensor-attention/">Matrix Multiplication Lower Bounds for Strassen Attention and a Faster Algorithm for Tensor Attention</a><small>Attention Kernels and Precision</small></div><div class="inline-links"><a href="results/#strassen-and-tensor-attention">Result</a><a href="preprints/strassen-and-tensor-attention/paper.pdf">PDF</a><a href="preprints/strassen-and-tensor-attention/#citation">BibTeX</a></div></li><li><div><a href="preprints/arbitrarily-accurate-softmax-attention/">The Arithmetic Cost of Precision in One-Channel Softmax Attention</a><small>Attention Kernels and Precision</small></div><div class="inline-links"><a href="results/#arbitrarily-accurate-softmax-attention">Result</a><a href="preprints/arbitrarily-accurate-softmax-attention/paper.pdf">PDF</a><a href="preprints/arbitrarily-accurate-softmax-attention/#citation">BibTeX</a></div></li><li><div><a href="preprints/preprocessed-softmax-attention/">Preprocessed Softmax Attention Is as Hard as Matrix Multiplication</a><small>Computational Resource Tradeoffs</small></div><div class="inline-links"><a href="results/#preprocessed-softmax-attention">Result</a><a href="preprints/preprocessed-softmax-attention/paper.pdf">PDF</a><a href="preprints/preprocessed-softmax-attention/#citation">BibTeX</a></div></li><li><div><a href="preprints/exact-transformer-cache-updates/">Exact Transformer Cache Updates Are as Hard as Matrix Multiplication</a><small>Computational Resource Tradeoffs</small></div><div class="inline-links"><a href="results/#exact-transformer-cache-updates">Result</a><a href="preprints/exact-transformer-cache-updates/paper.pdf">PDF</a><a href="preprints/exact-transformer-cache-updates/#citation">BibTeX</a></div></li><li><div><a href="preprints/memory-recomputation-attention/">Memory–Recomputation Tradeoffs for Exact Attention Backpropagation</a><small>Computational Resource Tradeoffs</small></div><div class="inline-links"><a href="results/#memory-recomputation-attention">Result</a><a href="preprints/memory-recomputation-attention/paper.pdf">PDF</a><a href="preprints/memory-recomputation-attention/#citation">BibTeX</a></div></li><li><div><a href="preprints/unrestricted-attention-io/">On the Unrestricted I/O Complexity of Exact Softmax Attention</a><small>Computational Resource Tradeoffs</small></div><div class="inline-links"><a href="results/#unrestricted-attention-io">Result</a><a href="preprints/unrestricted-attention-io/paper.pdf">PDF</a><a href="preprints/unrestricted-attention-io/#citation">BibTeX</a></div></li><li><div><a href="preprints/exact-batched-top1/">Exact Batched Top-1 Prediction Is as Hard as Matrix Multiplication</a><small>Prediction and Verification</small></div><div class="inline-links"><a href="results/#exact-batched-top1">Result</a><a href="preprints/exact-batched-top1/paper.pdf">PDF</a><a href="preprints/exact-batched-top1/#citation">BibTeX</a></div></li><li><div><a href="preprints/exact-ridge-prediction/">A Single Ridge Regression Prediction Is as Hard as Matrix Multiplication</a><small>Prediction and Verification</small></div><div class="inline-links"><a href="results/#exact-ridge-prediction">Result</a><a href="preprints/exact-ridge-prediction/paper.pdf">PDF</a><a href="preprints/exact-ridge-prediction/#citation">BibTeX</a></div></li><li><div><a href="preprints/deterministic-matrix-product-verification/">Deterministic Verification of Real Matrix Products Is as Hard as Multiplication</a><small>Prediction and Verification</small></div><div class="inline-links"><a href="results/#deterministic-matrix-product-verification">Result</a><a href="preprints/deterministic-matrix-product-verification/paper.pdf">PDF</a><a href="preprints/deterministic-matrix-product-verification/#citation">BibTeX</a></div></li><li><div><a href="preprints/delta-rule-work-depth/">The Arithmetic Complexity of Batched Delta-Rule Readouts</a><small>Learning and Recurrence</small></div><div class="inline-links"><a href="results/#delta-rule-work-depth">Result</a><a href="preprints/delta-rule-work-depth/paper.pdf">PDF</a><a href="preprints/delta-rule-work-depth/#citation">BibTeX</a></div></li><li><div><a href="preprints/exact-per-example-gradient-clipping/">The Arithmetic Complexity of Exact Per-Example Gradient Clipping</a><small>Learning and Recurrence</small></div><div class="inline-links"><a href="results/#exact-per-example-gradient-clipping">Result</a><a href="preprints/exact-per-example-gradient-clipping/paper.pdf">PDF</a><a href="preprints/exact-per-example-gradient-clipping/#citation">BibTeX</a></div></li></ul>
-</div></section>
-<section class="section" id="research-background"><div class="wrap section-head">
-<div><p class="label">Sources and conventions</p><h2 id="background-title">Research background</h2></div>
-<div><p>The <a href="https://openreview.net/forum?id=uZLZCV3OA6">anonymous exact-softmax manuscript</a> provides the benchmark and the exp–log span theorem cited above.</p>
-<p>The <a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md">square-exponent preprint</a> and <a href="https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md">accompanying rectangular results</a> are cited where a result uses their numerical exponents or spectral inequalities. Those dependencies are marked in the atlas.</p></div>
+<h2 id="map-title">Research directions</h2>
+<div class="themes"><article id="attention" class="theme"><span id="map-kernels"></span><h3 id="theme-kernels">Attention Kernels and Precision</h3><p>A quadratic kernel lets queries share a summary of the keys and values.</p><a href="results/#exact-polynomial-attention">Polynomial attention</a></article><article id="resources" class="theme"><span id="map-resources"></span><h3 id="theme-resources">Computational Resource Tradeoffs</h3><p>Even arbitrary cache preprocessing leaves the generic exact single-query cost at $\Theta(Nd)$.</p><a href="results/#preprocessed-softmax-attention">Preprocessed attention</a></article><article id="related-computations" class="theme"><span id="map-prediction"></span><h3 id="theme-prediction">Prediction and Verification</h3><p>For square batches, finding the winning indices has the matrix multiplication exponent.</p><a href="results/#exact-batched-top1">Batched top-1 prediction</a></article><article id="learning" class="theme"><span id="map-learning"></span><h3 id="theme-learning">Learning and Recurrence</h3><p>Shared keys, queries, and gates let multiple readouts share arithmetic in the delta rule.</p><a href="results/#delta-rule-work-depth">Delta-rule readouts</a></article></div>
+<div class="inline-links research-links" id="paper-index">
+<a href="results/">Browse all results</a>
+<a href="results/#rectangular" id="rectangular">Explore rectangular exponents</a>
+<a href="foundations/#score-differences" id="score-differences">Explore score differences</a>
+</div>
 </div></section>
 </main>
 

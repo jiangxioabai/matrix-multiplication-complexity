@@ -37,6 +37,7 @@ Optional environment variables select the Playwright module path (SITE_PLAYWRIGH
 ## Source layout
 
 - content/home.html holds the homepage narrative and controls.
+- content/rectangular.html and content/score-differences.html hold the demonstrations on Results and Mathematical Foundations.
 - content/results.json holds structured results and classification.
 - tools/build_site.py holds the shared HTML, contraction figure, landscape relationships, and foundations prose.
 - assets/site.css and assets/site.js implement the shared design and interactive demonstrations.

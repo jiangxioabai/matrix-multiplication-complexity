@@ -24,16 +24,24 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     if (!path.startsWith("preprints/")) assert.ok(await page.locator(".katex").count()>0,path);
     await page.screenshot({path:screenshotDir+"/"+name+"-"+(path.replaceAll("/","-")||"home")+".png",fullPage:true});
   }
-  if(name === "desktop"){
+  if(name !== "tablet"){
     await page.goto(root);
-    await page.getByRole("radio",{name:"Row softmax"}).check();
-    assert.match(await page.locator("#chain-cost").innerText(),/196,608/);
+    assert.match(await page.locator("#linear-cost").innerText(),/3,072/);
+    assert.match(await page.locator("#softmax-cost").innerText(),/196,608/);
     await page.locator("#size-n").press("ArrowRight");
-    assert.match(await page.locator("#chain-cost").innerText(),/1,048,576/);
+    assert.match(await page.locator("#softmax-cost").innerText(),/1,048,576/);
+    assert.match(await page.locator("#linear-shape").innerText(),/16 × 1/);
     await page.locator("#size-a").press("End");
-    assert.match(await page.locator("#chain-cost").innerText(),/16,777,216/);
-    await page.getByRole("radio",{name:"Linear",exact:true}).check();
-    assert.match(await page.locator("#chain-cost").innerText(),/131,072/);
+    assert.match(await page.locator("#softmax-cost").innerText(),/16,777,216/);
+    assert.match(await page.locator("#linear-cost").innerText(),/131,072/);
+    assert.match(await page.locator("#cache-first-caption").innerText(),/8 scores/);
+    assert.match(await page.locator("#cache-second-caption").innerText(),/36 scores/);
+    await page.locator("#cache-n").press("End");
+    assert.match(await page.locator("#cache-first-caption").innerText(),/12 scores/);
+    assert.match(await page.locator("#cache-second-caption").innerText(),/78 scores/);
+    assert.equal(await page.locator("#score-family, #rect-n").count(),0);
+    await page.getByRole("link",{name:"Explore score differences"}).click();
+    assert.match(page.url(),/foundations\/#score-differences$/);
     const before = await page.locator(".prob-row span:last-child").allTextContents();
     await page.locator("#score-shift").press("End");
     assert.deepEqual(await page.locator(".prob-row span:last-child").allTextContents(),before);
@@ -43,13 +51,10 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.match(await page.locator("#score-proof").innerText(),/square/);
     await page.locator("#score-x").press("Home");
     assert.match(await page.locator("#score-x-out").innerText(),/-3.00/);
+    await page.goto(root+"results/#rectangular");
     await page.locator("#rect-a").press("End");
     await page.locator("#rect-n").press("ArrowRight");
     assert.match(await page.locator("#rect-input").innerText(),/512 × 512/);
-    await page.locator("#cache-layer").selectOption("2");
-    assert.match(await page.locator("#cache-caption").innerText(),/36 scores/);
-    await page.locator("#cache-n").press("End");
-    assert.match(await page.locator("#cache-caption").innerText(),/78 scores/);
     await page.goto(root+"results/");
     assert.equal(await page.locator("h1").innerText(),"Results");
     assert.equal(await page.locator("#filters select").count(),1);

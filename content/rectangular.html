@@ -1,0 +1,13 @@
+<section class="topic-demo" id="rectangular">
+<h3>How width changes the exponent</h3>
+<div class="experiment">
+<div class="experiment-controls"><h3>Choose the dimensions</h3>
+<label for="rect-n">Sequence length <output id="rect-n-out">256</output></label><input id="rect-n" type="range" min="3" max="12" value="8" aria-valuetext="256">
+<label for="rect-a">Width exponent <output id="rect-a-out">0.50</output></label><input id="rect-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50">
+<p class="muted">$d=\lceil N^a\rceil$</p>
+</div><div class="experiment-body">
+<dl class="dimensions"><div><dt>Queries and keys</dt><dd id="rect-input">256 × 16 each</dd></div><div><dt>Score matrix</dt><dd id="rect-score">256 × 256</dd></div><div><dt>One-channel output</dt><dd id="rect-output">256 × 1</dd></div></dl>
+<div class="softmax-exponent"><b>Exact softmax</b><span id="rect-exp">ω(1, 0.50, 1)</span></div>
+<div class="quadratic-exponent"><b>Exact quadratic Taylor attention</b><span id="rect-quad">ω(1, 0.50, 0.50)</span></div>
+<p class="muted">These are symbolic arithmetic exponents for fixed $a$ as $N$ grows. The softmax exponent is for the <a href="../#exact-softmax">exact-real benchmark</a>. <a href="#exact-polynomial-attention">Polynomial attention theorem</a></p>
+</div></div></section>

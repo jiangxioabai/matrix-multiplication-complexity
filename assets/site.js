@@ -22,30 +22,12 @@ function dimensions(prefix) {
 
 function renderChain() {
   const { n, a, d } = dimensions("size");
-  const softmax = document.querySelector("[name=contraction]:checked").value === "softmax";
-  const formula = document.querySelector("#contraction .experiment-body .formula");
-  const stages = softmax
-    ? [["Queries × keys", n + " × " + d + " by " + d + " × " + n], ["Row normalization", n + " × " + n + " scores"], ["Weighted output", n + " × 1"]]
-    : [["Keys × values", d + " × " + n + " by " + n + " × 1"], ["Queries × summary", n + " × " + d + " by " + d + " × 1"], ["Output", n + " × 1"]];
-  const expression = softmax ? "\\operatorname{softmax}(QK^\\top)v" : "QK^\\top v=Q(K^\\top v)";
-  if (window.katex) katex.render(expression, formula, { throwOnError: false });
-  else formula.textContent = softmax ? "softmax(QKᵀ)v" : "QKᵀv = Q(Kᵀv)";
-  byId("chain-steps").replaceChildren(...stages.map(([label, shape]) => {
-    const stage = document.createElement("div");
-    const heading = document.createElement("b");
-    const detail = document.createElement("span");
-    heading.textContent = label;
-    detail.textContent = shape;
-    stage.append(heading, detail);
-    return stage;
-  }));
-  if (softmax) {
-    text("chain-cost", "Direct score formation uses " + integer.format(n * n * d) + " scalar multiplications.");
-    text("chain-note", "The illustrative count is for ordinary dot products. The optimal symbolic exponent in the exact circuit model is ω(1, " + a.toFixed(2) + ", 1).");
-  } else {
-    text("chain-cost", "The two contractions use " + integer.format(2 * n * d) + " scalar multiplications.");
-    text("chain-note", "The useful intermediate has only " + integer.format(d) + " entries. The two products cost O(Nd) arithmetic operations.");
-  }
+  text("linear-shape", integer.format(d) + " × 1");
+  text("softmax-shape", integer.format(n) + " × " + integer.format(n));
+  text("linear-cost", integer.format(2 * n * d) + " multiplications");
+  text("softmax-cost", integer.format(n * n * d) + " multiplications");
+  text("softmax-exponent", "ω(1, " + a.toFixed(2) + ", 1)");
+  text("chain-output", "Both outputs have shape " + integer.format(n) + " × 1. The multiplication counts are for ordinary dot products in the indicated steps.");
 }
 
 function renderScores() {
@@ -94,11 +76,8 @@ function renderRectangular() {
   text("rect-quad", "ω(1, " + width + ", " + width + ")");
 }
 
-function renderCache() {
-  const n = Number(byId("cache-n").value);
-  const second = byId("cache-layer").value === "2";
+function renderCacheLayer(n, second) {
   const count = second ? n * (n + 1) / 2 : n;
-  output("cache-n", n);
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 220 220");
   svg.setAttribute("role", "img");
@@ -115,8 +94,16 @@ function renderCache() {
       svg.append(cell);
     }
   }
-  byId("cache-diagram").replaceChildren(svg);
-  text("cache-caption", count + " scores can depend on the edit.");
+  const layer = second ? "second" : "first";
+  byId("cache-" + layer + "-diagram").replaceChildren(svg);
+  text("cache-" + layer + "-caption", count + " scores can change.");
+}
+
+function renderCache() {
+  const n = Number(byId("cache-n").value);
+  output("cache-n", n);
+  renderCacheLayer(n, false);
+  renderCacheLayer(n, true);
 }
 
 function initializeAtlas() {
@@ -150,10 +137,7 @@ if (typeof renderMathInElement === "function") {
     throwOnError: false
   });
 }
-if (byId("size-n")) {
-  listen(["size-n", "size-a"], renderChain);
-  document.querySelectorAll("[name=contraction]").forEach(radio => radio.addEventListener("change", renderChain));
-  listen(["score-family", "score-x", "score-shift"], renderScores);
-  listen(["rect-n", "rect-a"], renderRectangular);
-  listen(["cache-n", "cache-layer"], renderCache);
-}
+if (byId("size-n")) listen(["size-n", "size-a"], renderChain);
+if (byId("score-family")) listen(["score-family", "score-x", "score-shift"], renderScores);
+if (byId("rect-n")) listen(["rect-n", "rect-a"], renderRectangular);
+if (byId("cache-n")) listen(["cache-n"], renderCache);

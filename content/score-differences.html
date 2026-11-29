@@ -1,0 +1,15 @@
+<section class="topic-demo" id="score-differences">
+<h3>Score differences and softmax</h3>
+<p>Shift all three scores by the same amount and the softmax weights stay fixed. Change the score family to see how its rational relations affect the number of exp and log gates.</p>
+<div class="experiment">
+<div class="experiment-controls"><h3>Edit the score family</h3>
+<label for="score-family">Score family<select id="score-family"><option value="same">(0, x, x)</option><option value="double">(0, x, 2x)</option><option value="root">(0, x, √2 x)</option></select></label>
+<label for="score-x">Input x <output id="score-x-out">1.00</output></label><input id="score-x" type="range" min="-30" max="30" value="10" step="1" aria-valuetext="1.00">
+<label for="score-shift">Common shift <output id="score-shift-out">0.00</output></label><input id="score-shift" type="range" min="-30" max="30" value="0" aria-valuetext="0.00">
+</div><div class="experiment-body">
+<div id="probabilities" class="probabilities" aria-label="Softmax weights"></div>
+<p id="score-difference" class="measure" aria-live="polite">Differences from the first score · x, x</p>
+<p id="score-proof" class="muted">One exp/log gate suffices. The two nonzero differences are equal.</p>
+<p class="muted">Gate counts concern exact evaluation on an open input set with variable values. The bars show numerical weights at the current input.</p>
+<noscript><p>For the three families listed here, the respective exact exp/log gate counts are one, one, and two.</p></noscript>
+</div></div></section>

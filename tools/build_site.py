@@ -67,44 +67,6 @@ def page(title, slug, body, scripts=""):
 </body></html>"""
 
 
-def diagram():
-    return """<svg viewBox="0 0 530 510" class="hero-diagram" role="img" aria-labelledby="diagram-title diagram-desc">
-<title id="diagram-title">Two ways of contracting a query, key and value chain</title>
-<desc id="diagram-desc">Without softmax, keys and values contract first. With row softmax, the standard evaluation contracts queries and keys and applies a nonlinearity before combining the values.</desc>
-<defs>
- <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#d9e1d6" stroke-width="1"/></pattern>
- <pattern id="cells" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="currentColor" stroke-opacity=".65"/></pattern>
- <marker id="point" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#537467"/></marker>
- <symbol id="q" viewBox="0 0 68 68"><rect width="68" height="68" fill="currentColor" fill-opacity=".09"/><rect x="17" y="17" width="17" height="17" fill="currentColor" fill-opacity=".32"/><rect x="34" y="34" width="17" height="17" fill="currentColor" fill-opacity=".20"/><rect width="68" height="68" fill="url(#cells)" stroke="currentColor"/></symbol>
- <symbol id="v" viewBox="0 0 17 68"><rect width="17" height="68" fill="currentColor" fill-opacity=".20"/><rect y="17" width="17" height="17" fill="currentColor" fill-opacity=".40"/><rect width="17" height="68" fill="url(#cells)" stroke="currentColor"/></symbol>
-</defs>
-<rect x=".5" y=".5" width="529" height="509" fill="#eff2e9" stroke="#c8d4c8"/>
-<rect x="1" y="1" width="528" height="508" fill="url(#grid)"/>
-<path d="M38 238H492" fill="none" stroke="#9fb4a7"/>
-<g fill="#234c3f" font-size="16" font-weight="600">
-<text x="38" y="53">Linear contraction</text><text x="38" y="277">Softmax contraction</text>
-</g>
-<g fill="#426959" font-size="13"><text x="38" y="77">Contract keys with values first.</text><text x="38" y="301">Normalize the scores across each row.</text></g>
-<g fill="none" stroke="#537467" stroke-width="1.35" marker-end="url(#point)">
-<path d="M199 142H235"/><path d="M331 142H409"/><path d="M206 365H240"/><path d="M374 365H414"/>
-</g>
-<g style="color:#3c735c">
-<use href="#q" x="54" y="112" width="51" height="68"/><use href="#v" x="137" y="112" width="17" height="68"/>
-<use href="#v" x="247" y="124" width="17" height="51"/><use href="#q" x="285" y="110" width="34" height="68"/>
-<use href="#v" x="425" y="112" width="17" height="68"/>
-<use href="#q" x="54" y="330" width="51" height="68"/><use href="#q" x="126" y="330" width="68" height="68"/>
-<use href="#v" x="425" y="330" width="17" height="68"/>
-</g>
-<use href="#q" x="254" y="330" width="68" height="68" style="color:#a15a37"/>
-<use href="#v" x="345" y="330" width="17" height="68" style="color:#3c735c"/>
-<g fill="#284f42" font-size="14" text-anchor="middle" font-family="Georgia,serif">
-<text x="78" y="205">Kᵀ</text><text x="146" y="205">v</text><text x="255" y="205">Kᵀv</text><text x="302" y="205">Q</text><text x="434" y="205">output</text>
-<text x="79" y="422">Q</text><text x="160" y="422">Kᵀ</text><text x="287" y="422">softmax</text><text x="354" y="422">v</text><text x="434" y="422">output</text>
-</g>
-<text x="38" y="476" fill="#426959" font-size="13">Same output shape. Different arithmetic complexity.</text>
-</svg>"""
-
-
 def paper_links(paper, root=""):
     path = root + paper["path"]
     return f'<a href="{path}">Abstract</a><a href="{path}paper.pdf">PDF</a><a href="{path}#citation">BibTeX</a>'
@@ -132,7 +94,7 @@ def results():
     return f"""<main id="main" class="wrap inner atlas">
 <header class="page-intro"><h1>Results</h1>
 <p>Main results by research theme, with their assumptions and theorem references.</p></header>
-<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="../foundations/">Mathematical Foundations</a></aside>
+<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
 <label>Research theme<select data-filter="theme"><option value="">All themes</option>{options}</select></label>
@@ -140,6 +102,10 @@ def results():
 <p class="muted" id="result-count" role="status">{len(PAPERS)} papers</p>
 <p class="empty" id="no-results" hidden>No papers match these filters.</p>
 {''.join(map(atlas_entry, PAPERS))}
+{(ROOT / "content/rectangular.html").read_text(encoding="utf-8")}
+<aside class="foundation-link" id="research-background">
+<span>The I/O and numerical exponent results identify their dependencies on the <a href="{SPECTRUM}">square-exponent preprint</a> and the <a href="{EXPONENTS}">rectangular exponent results</a>.</span>
+</aside>
 </main>"""
 
 
@@ -175,7 +141,8 @@ def foundation_page():
         definition, use = notes[key]
         papers = "".join(f'<a href="../results/#{p["id"]}">{p["short"]}</a>' for p in PAPERS if key in p["tools"])
         extra = f'<a href="{FOUNDATION}">Anonymous exact-softmax manuscript</a>' if key == "transcendence" else ""
-        sections.append(f'<section class="foundation-section" id="{key}"><h2>{label}</h2><p>{definition}</p><p>{use}</p><div class="tool-links">{papers}{extra}</div></section>')
+        demo = (ROOT / "content/score-differences.html").read_text(encoding="utf-8") if key == "transcendence" else ""
+        sections.append(f'<section class="foundation-section" id="{key}"><h2>{label}</h2><p>{definition}</p><p>{use}</p><div class="tool-links">{papers}{extra}</div>{demo}</section>')
     contents = "".join(f'<a href="#{key}">{label}</a>' for key, label in TOOLS.items())
     return f"""<main id="main" class="wrap inner"><header class="page-intro">
 <p class="label">Methods across the papers</p><h1>Mathematical Foundations</h1>
@@ -185,35 +152,32 @@ def foundation_page():
 
 def landscape():
     theme_blocks = []
-    questions = [
-        "Which kernels or accuracy requirements change the arithmetic exponent?",
-        "What can be reused, retained, or moved more cheaply?",
-        "How much of a product is encoded by a scalar, an index, or a decision?",
-        "What arithmetic can be shared across channels or examples?",
+    examples = [
+        ("exact-polynomial-attention", "A quadratic kernel lets queries share a summary of the keys and values."),
+        ("preprocessed-softmax-attention", "Even arbitrary cache preprocessing leaves the generic exact single-query cost at $\\Theta(Nd)$."),
+        ("exact-batched-top1", "For square batches, finding the winning indices has the matrix multiplication exponent."),
+        ("delta-rule-work-depth", "Shared keys, queries, and gates let multiple readouts share arithmetic in the delta rule."),
     ]
     heading_ids = ["theme-kernels", "theme-resources", "theme-prediction", "theme-learning"]
     legacy_ids = ["map-kernels", "map-resources", "map-prediction", "map-learning"]
-    for (key, label), question, heading, legacy in zip(THEMES.items(), questions, heading_ids, legacy_ids):
-        links = "".join(f'<li><a href="results/#{p["id"]}">{p["short"]}</a></li>' for p in PAPERS if p["theme"] == key)
-        theme_blocks.append(f'<article id="{key}" class="theme"><span id="{legacy}"></span><h3 id="{heading}">{label}</h3><p>{question}</p><ul>{links}</ul></article>')
+    for (key, label), (paper_id, finding), heading, legacy in zip(THEMES.items(), examples, heading_ids, legacy_ids):
+        paper = next(p for p in PAPERS if p["id"] == paper_id)
+        theme_blocks.append(f'<article id="{key}" class="theme"><span id="{legacy}"></span><h3 id="{heading}">{label}</h3><p>{finding}</p><a href="results/#{paper_id}">{paper["short"]}</a></article>')
     return f"""<section id="research-map" class="section"><div class="wrap">
-<div class="section-head"><div><p class="label">Research landscape</p><h2 id="map-title">Four ways to change the problem</h2></div>
-<p>Change the kernel, the resources, the output, or the structure shared across inputs.</p></div>
+<h2 id="map-title">Research directions</h2>
 <div class="themes">{''.join(theme_blocks)}</div>
-<div id="connections" class="connections" aria-labelledby="connections-title">
-<h3 class="sr-only" id="connections-title">Connections across the papers</h3>
-<div><b>Proof dependency</b><p><a href="{FOUNDATION}">Exact softmax span theorem</a> supplies a lemma used by <a href="results/#unrestricted-attention-io">Attention I/O</a>.</p></div>
-<div><b>Shared technique</b><p><a href="results/#preprocessed-softmax-attention">Preprocessing</a> and <a href="results/#exact-transformer-cache-updates">cache updates</a> use <a href="foundations/#selection">definable selection</a> to handle arbitrary fixed constants.</p></div>
-<div><b>Thematic connection</b><p><a href="results/#exact-batched-top1">Top-1</a>, <a href="results/#exact-ridge-prediction">ridge prediction</a>, and <a href="results/#deterministic-matrix-product-verification">verification</a> ask how much arithmetic survives when the requested output is small.</p></div>
-</div></div></section>"""
+<div class="inline-links research-links" id="paper-index">
+<a href="results/">Browse all results</a>
+<a href="results/#rectangular" id="rectangular">Explore rectangular exponents</a>
+<a href="foundations/#score-differences" id="score-differences">Explore score differences</a>
+</div>
+</div></section>"""
 
 
 def home():
-    rows = "".join(f'<li><div><a href="{p["path"]}">{p["title"]}</a><small>{THEMES[p["theme"]]}</small></div><div class="inline-links"><a href="results/#{p["id"]}">Result</a><a href="{p["path"]}paper.pdf">PDF</a><a href="{p["path"]}#citation">BibTeX</a></div></li>' for p in PAPERS)
     template = (ROOT / "content/home.html").read_text(encoding="utf-8")
     for key, value in {
-        "__DIAGRAM__": diagram(), "__FOUNDATION__": FOUNDATION, "__LANDSCAPE__": landscape(),
-        "__INDEX__": rows, "__SPECTRUM__": SPECTRUM, "__EXPONENTS__": EXPONENTS,
+        "__FOUNDATION__": FOUNDATION, "__LANDSCAPE__": landscape(),
     }.items():
         template = template.replace(key, value)
     return template

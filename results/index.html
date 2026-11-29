@@ -24,7 +24,7 @@
 <main id="main" class="wrap inner atlas">
 <header class="page-intro"><h1>Results</h1>
 <p>Main results by research theme, with their assumptions and theorem references.</p></header>
-<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="../foundations/">Mathematical Foundations</a></aside>
+<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
 <label>Research theme<select data-filter="theme"><option value="">All themes</option><option value="attention">Attention Kernels and Precision</option><option value="resources">Computational Resource Tradeoffs</option><option value="related-computations">Prediction and Verification</option><option value="learning">Learning and Recurrence</option></select></label>
@@ -176,6 +176,23 @@
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
 <div class="result-foot"><span>Theorems 3.1 and 4.6</span><div class="inline-links"><a href="../preprints/exact-per-example-gradient-clipping/">Abstract</a><a href="../preprints/exact-per-example-gradient-clipping/paper.pdf">PDF</a><a href="../preprints/exact-per-example-gradient-clipping/#citation">BibTeX</a></div></div>
 </article>
+<section class="topic-demo" id="rectangular">
+<h3>How width changes the exponent</h3>
+<div class="experiment">
+<div class="experiment-controls"><h3>Choose the dimensions</h3>
+<label for="rect-n">Sequence length <output id="rect-n-out">256</output></label><input id="rect-n" type="range" min="3" max="12" value="8" aria-valuetext="256">
+<label for="rect-a">Width exponent <output id="rect-a-out">0.50</output></label><input id="rect-a" type="range" min="5" max="100" value="50" aria-valuetext="0.50">
+<p class="muted">$d=\lceil N^a\rceil$</p>
+</div><div class="experiment-body">
+<dl class="dimensions"><div><dt>Queries and keys</dt><dd id="rect-input">256 × 16 each</dd></div><div><dt>Score matrix</dt><dd id="rect-score">256 × 256</dd></div><div><dt>One-channel output</dt><dd id="rect-output">256 × 1</dd></div></dl>
+<div class="softmax-exponent"><b>Exact softmax</b><span id="rect-exp">ω(1, 0.50, 1)</span></div>
+<div class="quadratic-exponent"><b>Exact quadratic Taylor attention</b><span id="rect-quad">ω(1, 0.50, 0.50)</span></div>
+<p class="muted">These are symbolic arithmetic exponents for fixed $a$ as $N$ grows. The softmax exponent is for the <a href="../#exact-softmax">exact-real benchmark</a>. <a href="#exact-polynomial-attention">Polynomial attention theorem</a></p>
+</div></div></section>
+
+<aside class="foundation-link" id="research-background">
+<span>The I/O and numerical exponent results identify their dependencies on the <a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md">square-exponent preprint</a> and the <a href="https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md">rectangular exponent results</a>.</span>
+</aside>
 </main>
 <footer class="footer"><div class="wrap footer-inner">
 <div><b>Matrix Multiplication and the Complexity of Attention</b><p>Tao Jiang and Minbo Gao · Institute of Software, Chinese Academy of Sciences</p></div>
