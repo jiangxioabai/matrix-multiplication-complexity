@@ -75,7 +75,7 @@ def paper_links(paper, root=""):
 def atlas_entry(paper):
     foundations = " · ".join(f'<a href="../foundations/#{key}">{TOOLS[key]}</a>' for key in paper["tools"])
     return f"""<article class="result" id="{paper['id']}" data-theme="{paper['theme']}">
-<p class="label">{THEMES[paper['theme']]}</p><h2>{paper['title']}</h2>
+<p class="label">{THEMES[paper['theme']]}</p><h2>{paper['title']}</h2>{f'<p class="muted">{escape(paper["byline"])}</p>' if "byline" in paper else ""}
 <p class="result-question">{paper['question']}</p>
 <div class="statement"><p class="label">Main result</p><p>{paper['theorem']}</p></div>
 <dl class="fields">

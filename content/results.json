@@ -97,6 +97,7 @@
     },
     {
       "id": "softmax-sampling-min-entropy",
+      "byline": "Tao Jiang and Minbo Gao (co-first authors, equal contribution)",
       "theme": "related-computations",
       "short": "Exact softmax sampling",
       "kind": "Matching bounds",
