@@ -157,3 +157,8 @@ When inputs share structure or outputs are aggregated, which independent product
 - The anonymous manuscript [Exact Softmax Attention Has the Rectangular Matrix-Multiplication Exponent in Extended Arithmetic Circuits](https://openreview.net/forum?id=uZLZCV3OA6) establishes a lower bound for exact attention even with a single scalar value per key. Its exp–log span theorem is used in the analysis of attention I/O.
 - The [OpenAI square-exponent preprint](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md) reports a square matrix multiplication exponent of 9/4. The attention I/O paper derives a tensor inequality from that work's spectral theory.
 - The accompanying [square and rectangular exponent results](https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md) are used where a paper specializes a symbolic bound to numerical exponents. The papers state the assumptions behind those specializations.
+
+## Lean formalization
+
+The repository includes machine-checked core lemmas for all 13 papers. See the
+[formalization overview and coverage map](./formalization/README.md).

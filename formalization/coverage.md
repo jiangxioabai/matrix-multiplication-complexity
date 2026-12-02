@@ -1,0 +1,25 @@
+# Coverage
+
+Each of the website's 13 papers has one verified core lemma in
+[`MatrixComplexityLean/Papers.lean`](./MatrixComplexityLean/Papers.lean).
+These are supporting results; the papers' full asymptotic complexity theorems
+are not claimed as formalized.
+
+| Paper | Lean theorem | Verified result |
+| --- | --- | --- |
+| Exact Polynomial Attention | `ExactPolynomialAttention.quadratic_kernel_feature_identity` | The quadratic Taylor kernel equals the inner product of its tensor feature maps. |
+| Strassen and Tensor Attention | `TensorAttention.tensor_contraction_reorder` | A finite three-way tensor contraction is preserved when the sums are regrouped. |
+| Attention Precision | `AttentionPrecision.softmaxWeight_add_const` | A common score offset leaves softmax weights unchanged. |
+| Preprocessed Softmax Attention | `PreprocessedAttention.normalizedValue_const` | A normalized weighted readout preserves constant value vectors. |
+| Transformer Cache Updates | `TransformerCacheUpdates.causalReadout_prefix_invariant` | A causal readout is unchanged by score and value changes after `t`. |
+| Attention Backpropagation | `MemoryRecomputationAttention.linear_storage_has_kernel` | A linear map into fewer scalar coordinates has a nonzero kernel direction. |
+| Attention I/O | `AttentionIO.phase_projection_card_bound` | Phase products inject into pairs of left and right matrix-entry projections. |
+| Batched Top-1 Prediction | `BatchedTop1.batched_orthant_reduction` | Entrywise `AB ≤ Z` is equivalent to every anchor winning under least-index tie breaking. |
+| Softmax Sampling | `SoftmaxSampling.minEntropy_atom_bound` | The per-token entropy condition bounds each atom by `exp(-α log V)`. |
+| Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
+| Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks` | Matrix equality is equivalent to agreement on every basis vector. |
+| Batched Delta-Rule Readouts | `DeltaRule.mixedDifference_bilinear` | A four-corner mixed difference extracts the bilinear coefficient. |
+| Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
+
+The separate circuit, border-rank, definable-selection, and exponent arguments
+remain outside the current Lean development.

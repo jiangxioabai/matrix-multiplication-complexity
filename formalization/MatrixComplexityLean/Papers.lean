@@ -1,0 +1,462 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+
+noncomputable section
+
+namespace MatrixComplexity
+
+namespace ExactPolynomialAttention
+
+def dotProduct {n : Nat} (x y : Fin n → ℝ) : ℝ :=
+  ∑ i : Fin n, x i * y i
+
+def quadraticFeature {n : Nat} (x : Fin n → ℝ) (i j : Fin n) : ℝ :=
+  x i * x j
+
+def quadraticFeatureInner {n : Nat} (x y : Fin n → ℝ) : ℝ :=
+  ∑ i : Fin n, ∑ j : Fin n,
+    quadraticFeature x i j * quadraticFeature y i j
+
+/-- The quadratic Taylor kernel has an exact degree-two tensor feature map. -/
+theorem quadratic_kernel_feature_identity {n : Nat} (x y : Fin n → ℝ) :
+    dotProduct x y ^ 2 = quadraticFeatureInner x y := by
+  classical
+  unfold dotProduct quadraticFeatureInner quadraticFeature
+  calc
+    (∑ i : Fin n, x i * y i) ^ 2 =
+        ∑ i : Fin n, ∑ j : Fin n, (x i * y i) * (x j * y j) := by
+          rw [pow_two, Fintype.sum_mul_sum]
+    _ = ∑ i : Fin n, ∑ j : Fin n, (x i * x j) * (y i * y j) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+
+end ExactPolynomialAttention
+
+namespace TensorAttention
+
+/-- Reordering a finite three-way tensor contraction preserves its value. -/
+theorem tensor_contraction_reorder {n : Nat}
+    (T : Fin n → Fin n → Fin n → ℝ)
+    (a b c : Fin n → ℝ) :
+    (∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+      ((a i * b j) * c k) * T i j k) =
+    (∑ i : Fin n, a i * (∑ j : Fin n, b j *
+      (∑ k : Fin n, c k * T i j k))) := by
+  classical
+  simp_rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro k hk
+  ring
+
+end TensorAttention
+
+namespace AttentionPrecision
+
+def softmaxWeight {n : Nat} (scores : Fin n → ℝ) (i : Fin n) : ℝ :=
+  Real.exp (scores i) / ∑ j : Fin n, Real.exp (scores j)
+
+/-- Adding one common offset to every score leaves every softmax weight fixed. -/
+theorem softmaxWeight_add_const {n : Nat} (scores : Fin n → ℝ)
+    (i : Fin n) (c : ℝ) :
+    softmaxWeight (fun j => scores j + c) i = softmaxWeight scores i := by
+  classical
+  unfold softmaxWeight
+  have hden : (∑ j : Fin n, Real.exp (scores j)) ≠ 0 := by
+    apply ne_of_gt
+    apply Finset.sum_pos
+    · intro j hj
+      exact Real.exp_pos _
+    · exact ⟨i, Finset.mem_univ i⟩
+  simp_rw [Real.exp_add]
+  rw [← Finset.sum_mul]
+  field_simp [hden, Real.exp_ne_zero c]
+
+end AttentionPrecision
+
+namespace PreprocessedAttention
+
+def normalizeWeights {n : Nat} (w : Fin n → ℝ) (i : Fin n) : ℝ :=
+  w i / (Finset.univ : Finset (Fin n)).sum w
+
+def normalizedValue {n : Nat} (w v : Fin n → ℝ) : ℝ :=
+  (Finset.univ : Finset (Fin n)).sum (fun i => normalizeWeights w i * v i)
+
+theorem normalizedWeights_sum_one {n : Nat} (w : Fin n → ℝ)
+    (hden : (∑ j : Fin n, w j) ≠ 0) :
+    (Finset.univ : Finset (Fin n)).sum (fun i => normalizeWeights w i) = 1 := by
+  unfold normalizeWeights
+  calc
+    (Finset.univ : Finset (Fin n)).sum (fun i =>
+        w i / (Finset.univ : Finset (Fin n)).sum w) =
+      ((Finset.univ : Finset (Fin n)).sum w) /
+        ((Finset.univ : Finset (Fin n)).sum w) := (Finset.sum_div _ _ _).symm
+    _ = 1 := div_self hden
+
+/-- A normalized weighted readout preserves a constant value vector. -/
+theorem normalizedValue_const {n : Nat} (w v : Fin n → ℝ) (c : ℝ)
+    (hden : (∑ j : Fin n, w j) ≠ 0)
+    (hv : ∀ i, v i = c) :
+    normalizedValue w v = c := by
+  unfold normalizedValue
+  calc
+    (Finset.univ : Finset (Fin n)).sum (fun i => normalizeWeights w i * v i) =
+        (Finset.univ : Finset (Fin n)).sum (fun i => normalizeWeights w i * c) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hv i]
+    _ = (Finset.univ : Finset (Fin n)).sum (fun i => normalizeWeights w i) * c := by
+      exact (Finset.sum_mul _ _ _).symm
+    _ = c := by
+      rw [normalizedWeights_sum_one w hden, one_mul]
+
+end PreprocessedAttention
+
+namespace TransformerCacheUpdates
+
+def causalReadout {n : Nat} (scores values : Fin n → ℝ) (t : Fin n) : ℝ :=
+  (∑ k ∈ (Finset.univ : Finset (Fin n)).filter (fun k => k ≤ t),
+    Real.exp (scores k) * values k) /
+  (∑ k ∈ (Finset.univ : Finset (Fin n)).filter (fun k => k ≤ t),
+    Real.exp (scores k))
+
+/-- A causal attention readout at `t` only depends on coordinates through `t`. -/
+theorem causalReadout_prefix_invariant {n : Nat}
+    (scores₁ scores₂ values₁ values₂ : Fin n → ℝ) (t : Fin n)
+    (hs : ∀ k, k ≤ t → scores₁ k = scores₂ k)
+    (hv : ∀ k, k ≤ t → values₁ k = values₂ k) :
+    causalReadout scores₁ values₁ t = causalReadout scores₂ values₂ t := by
+  unfold causalReadout
+  have hnum :
+      (∑ k ∈ (Finset.univ : Finset (Fin n)).filter (fun k => k ≤ t),
+        Real.exp (scores₁ k) * values₁ k) =
+      (∑ k ∈ (Finset.univ : Finset (Fin n)).filter (fun k => k ≤ t),
+        Real.exp (scores₂ k) * values₂ k) := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    have hkt : k ≤ t := (Finset.mem_filter.mp hk).2
+    rw [hs k hkt, hv k hkt]
+  have hden :
+      (∑ k ∈ (Finset.univ : Finset (Fin n)).filter (fun k => k ≤ t),
+        Real.exp (scores₁ k)) =
+      (∑ k ∈ (Finset.univ : Finset (Fin n)).filter (fun k => k ≤ t),
+        Real.exp (scores₂ k)) := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    exact congrArg Real.exp (hs k ((Finset.mem_filter.mp hk).2))
+  rw [hnum, hden]
+
+end TransformerCacheUpdates
+
+namespace MemoryRecomputationAttention
+
+/-- A linear memory map into fewer scalar coordinates must lose a nonzero
+direction. -/
+theorem linear_storage_has_kernel {n m : Nat}
+    (f : (Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (hmn : m < n) :
+    ∃ x, x ≠ 0 ∧ f x = 0 := by
+  classical
+  by_contra h
+  have hf : Function.Injective f := by
+    intro x y hxy
+    by_contra hne
+    have hdiff : x - y ≠ 0 := sub_ne_zero.mpr hne
+    have hzero : f (x - y) = 0 := by rw [map_sub, hxy, sub_self]
+    exact h ⟨x - y, hdiff, hzero⟩
+  have hdim := LinearMap.finrank_le_finrank_of_injective hf
+  have hnm : n ≤ m := by simpa only [Module.finrank_fin_fun] using hdim
+  exact not_lt_of_ge hnm hmn
+
+end MemoryRecomputationAttention
+
+namespace AttentionIO
+
+def leftProjection {m n p : Nat}
+    (S : Finset ((Fin m × Fin n) × Fin p)) : Finset (Fin m × Fin n) :=
+  S.image Prod.fst
+
+def rightProjection {m n p : Nat}
+    (S : Finset ((Fin m × Fin n) × Fin p)) : Finset (Fin n × Fin p) :=
+  S.image (fun t => (t.1.2, t.2))
+
+def phaseEncoding {m n p : Nat}
+    (t : (Fin m × Fin n) × Fin p) :
+    (Fin m × Fin n) × (Fin n × Fin p) :=
+  (t.1, (t.1.2, t.2))
+
+/-- Scalar products in a phase inject into pairs of left and right matrix
+entries. -/
+theorem phase_projection_card_bound {m n p : Nat}
+    (S : Finset ((Fin m × Fin n) × Fin p)) :
+    S.card ≤ (leftProjection S).card * (rightProjection S).card := by
+  classical
+  let L := leftProjection S
+  let R := rightProjection S
+  have hmap : Set.MapsTo phaseEncoding
+      (S : Set ((Fin m × Fin n) × Fin p))
+      ((L ×ˢ R : Finset ((Fin m × Fin n) × (Fin n × Fin p))) : Set _) := by
+    intro t ht
+    change phaseEncoding t ∈ (L ×ˢ R : Finset ((Fin m × Fin n) × (Fin n × Fin p)))
+    apply Finset.mem_product.mpr
+    constructor
+    · change t.1 ∈ S.image Prod.fst
+      exact Finset.mem_image.mpr ⟨t, ht, rfl⟩
+    · change (t.1.2, t.2) ∈ S.image (fun x => (x.1.2, x.2))
+      exact Finset.mem_image.mpr ⟨t, ht, rfl⟩
+  have hinj : Set.InjOn phaseEncoding (S : Set ((Fin m × Fin n) × Fin p)) := by
+    intro x hx y hy hxy
+    rcases x with ⟨⟨i, k⟩, j⟩
+    rcases y with ⟨⟨i', k'⟩, j'⟩
+    simp [phaseEncoding] at hxy
+    rcases hxy with ⟨hleft, hright⟩
+    rcases hleft with ⟨rfl, rfl⟩
+    rcases hright with ⟨_, rfl⟩
+    rfl
+  calc
+    S.card ≤ (L ×ˢ R).card := Finset.card_le_card_of_injOn
+      phaseEncoding hmap hinj
+    _ = L.card * R.card := Finset.card_product _ _
+    _ = (leftProjection S).card * (rightProjection S).card := rfl
+
+end AttentionIO
+
+namespace BatchedTop1
+
+abbrev BlockVector (n : Nat) := (Fin n → ℝ) × (Fin n → ℝ)
+
+def dot {n : Nat} (x y : Fin n → ℝ) : ℝ :=
+  ∑ k : Fin n, x k * y k
+
+def blockDot {n : Nat} (x y : BlockVector n) : ℝ :=
+  dot x.1 y.1 + dot x.2 y.2
+
+def matMul {m n p : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin p → ℝ) : Fin m → Fin p → ℝ :=
+  fun i j => ∑ k : Fin n, A i k * B k j
+
+def queryVector {m n : Nat}
+    (A Z : Fin m → Fin n → ℝ) (i : Fin m) : BlockVector n :=
+  (fun k => A i k, fun k => Z i k)
+
+def negativeUnit {n : Nat} (j : Fin n) : Fin n → ℝ :=
+  fun k => if k = j then -1 else 0
+
+def candidates {n : Nat} (B : Fin n → Fin n → ℝ) : Fin (n + 1) → BlockVector n :=
+  Fin.cases (0, 0) (fun j => (fun k => B k j, negativeUnit j))
+
+def queryScores {m n : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin n → ℝ)
+    (Z : Fin m → Fin n → ℝ) (i : Fin m) : Fin (n + 1) → ℝ :=
+  fun c => blockDot (queryVector A Z i) (candidates B c)
+
+def IsFirstMax {N : Nat} (scores : Fin N → ℝ) (winner : Fin N) : Prop :=
+  ∀ c, scores c ≤ scores winner ∧ (scores c = scores winner → winner ≤ c)
+
+theorem dot_negativeUnit {n : Nat} (x : Fin n → ℝ) (j : Fin n) :
+    dot x (negativeUnit j) = -x j := by
+  classical
+  unfold dot negativeUnit
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro k hk hkj
+    simp [hkj]
+  · simp
+
+theorem isFirstMax_zero_iff {n : Nat} (scores : Fin (n + 1) → ℝ) :
+    IsFirstMax scores 0 ↔ ∀ c, scores c ≤ scores 0 := by
+  constructor
+  · intro h c
+    exact (h c).1
+  · intro h c
+    refine ⟨h c, ?_⟩
+    intro _
+    change 0 ≤ c.val
+    exact Nat.zero_le _
+
+theorem anchor_score_zero {m n : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin n → ℝ)
+    (Z : Fin m → Fin n → ℝ) (i : Fin m) :
+    queryScores A B Z i 0 = 0 := by
+  simp [queryScores, candidates, queryVector, blockDot, dot]
+
+theorem challenger_score {m n : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin n → ℝ)
+    (Z : Fin m → Fin n → ℝ) (i : Fin m) (j : Fin n) :
+    queryScores A B Z i j.succ = matMul A B i j - Z i j := by
+  rw [show queryScores A B Z i j.succ =
+      dot (fun k => A i k) (fun k => B k j) +
+        dot (fun k => Z i k) (negativeUnit j) by rfl]
+  rw [dot_negativeUnit]
+  rfl
+
+theorem anchor_wins_iff_row_orthant {m n : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin n → ℝ)
+    (Z : Fin m → Fin n → ℝ) (i : Fin m) :
+    IsFirstMax (queryScores A B Z i) 0 ↔
+      ∀ j, matMul A B i j ≤ Z i j := by
+  rw [isFirstMax_zero_iff]
+  constructor
+  · intro h j
+    have hj : matMul A B i j - Z i j ≤ 0 := by
+      simpa only [challenger_score, anchor_score_zero] using h j.succ
+    exact sub_nonpos.mp hj
+  · intro h c
+    refine Fin.cases ?_ ?_ c
+    · exact le_rfl
+    · intro j
+      rw [challenger_score, anchor_score_zero]
+      exact sub_nonpos.mpr (h j)
+
+theorem batched_orthant_reduction {m n : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin n → ℝ)
+    (Z : Fin m → Fin n → ℝ) :
+    (∀ i, IsFirstMax (queryScores A B Z i) 0) ↔
+      ∀ i j, matMul A B i j ≤ Z i j := by
+  constructor
+  · intro h i j
+    exact (anchor_wins_iff_row_orthant A B Z i).mp (h i) j
+  · intro h i
+    exact (anchor_wins_iff_row_orthant A B Z i).mpr (fun j => h i j)
+
+end BatchedTop1
+
+namespace SoftmaxSampling
+
+def MinEntropyPromise {n : Nat} (p : Fin n → ℝ) (α V : ℝ) : Prop :=
+  ∀ i, 0 ≤ p i ∧ (0 < p i → α * Real.log V ≤ -Real.log (p i))
+
+/-- The min-entropy promise bounds each atom by `exp(-α log V)`. -/
+theorem minEntropy_atom_bound {n : Nat} (p : Fin n → ℝ) (α V : ℝ)
+    (hmin : MinEntropyPromise p α V) :
+    ∀ i, p i ≤ Real.exp (-α * Real.log V) := by
+  intro i
+  rcases hmin i with ⟨hnonneg, hentropy⟩
+  by_cases hz : p i = 0
+  · rw [hz]
+    exact le_of_lt (Real.exp_pos _)
+  · have hp : 0 < p i := lt_of_le_of_ne hnonneg (Ne.symm hz)
+    have hlog : Real.log (p i) ≤ -α * Real.log V := by
+      have h := neg_le_neg (hentropy hp)
+      simpa only [neg_neg, neg_mul] using h
+    have hexp : Real.exp (Real.log (p i)) ≤ Real.exp (-α * Real.log V) :=
+      Real.exp_le_exp.mpr hlog
+    rwa [Real.exp_log hp] at hexp
+
+end SoftmaxSampling
+
+namespace RidgePrediction
+
+def ridgeCoefficient {n : Nat} (x y : Fin n → ℝ) : ℝ :=
+  (∑ i : Fin n, x i * y i) / (1 + ∑ i : Fin n, x i * x i)
+
+/-- The one-feature ridge coefficient solves the regularized normal equation. -/
+theorem ridgeCoefficient_solves_normal_equation {n : Nat}
+    (x y : Fin n → ℝ) :
+    (1 + ∑ i : Fin n, x i * x i) * ridgeCoefficient x y =
+      ∑ i : Fin n, x i * y i := by
+  classical
+  have hnonneg : 0 ≤ ∑ i : Fin n, x i * x i := by
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_self_nonneg (x i)
+  have hden : (1 + ∑ i : Fin n, x i * x i) ≠ 0 := by linarith
+  unfold ridgeCoefficient
+  rw [div_eq_mul_inv]
+  calc
+    (1 + ∑ i : Fin n, x i * x i) *
+        ((∑ i : Fin n, x i * y i) * (1 + ∑ i : Fin n, x i * x i)⁻¹) =
+      (∑ i : Fin n, x i * y i) *
+        ((1 + ∑ i : Fin n, x i * x i) * (1 + ∑ i : Fin n, x i * x i)⁻¹) := by ring
+    _ = ∑ i : Fin n, x i * y i := by
+      simp [mul_inv_cancel₀ hden]
+
+end RidgePrediction
+
+namespace MatrixProductVerification
+
+def matVec {m n : Nat} (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) : Fin m → ℝ :=
+  fun i => ∑ j : Fin n, A i j * x j
+
+def basisVector {n : Nat} (j : Fin n) : Fin n → ℝ :=
+  fun k => if k = j then 1 else 0
+
+theorem matVec_basisVector {m n : Nat}
+    (A : Fin m → Fin n → ℝ) (j : Fin n) (i : Fin m) :
+    matVec A (basisVector j) i = A i j := by
+  classical
+  unfold matVec basisVector
+  rw [Finset.sum_eq_single j]
+  · simp
+  · intro k hk hkj
+    simp [hkj]
+  · simp
+
+/-- Equality of two matrices is equivalent to agreement on every basis vector. -/
+theorem matrixProduct_eq_iff_basis_checks {m n p : Nat}
+    (A : Fin m → Fin n → ℝ) (B : Fin n → Fin p → ℝ)
+    (C : Fin m → Fin p → ℝ) :
+    (∀ i j, BatchedTop1.matMul A B i j = C i j) ↔
+      (∀ j i, matVec (BatchedTop1.matMul A B) (basisVector j) i =
+        matVec C (basisVector j) i) := by
+  constructor
+  · intro h j i
+    rw [matVec_basisVector, matVec_basisVector]
+    exact h i j
+  · intro h i j
+    have hij := h j i
+    simpa only [matVec_basisVector] using hij
+
+end MatrixProductVerification
+
+namespace DeltaRule
+
+def mixedDifference (f : ℝ → ℝ → ℝ) : ℝ :=
+  f 1 1 - f 1 0 - f 0 1 + f 0 0
+
+/-- The four-corner mixed difference extracts the coefficient of `x*y` from
+an affine-bilinear expression. -/
+theorem mixedDifference_bilinear (a b c d : ℝ) :
+    mixedDifference (fun x y => a * x * y + b * x + c * y + d) = a := by
+  unfold mixedDifference
+  ring
+
+end DeltaRule
+
+namespace PerExampleGradientClipping
+
+def clipVector {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (C : ℝ) (x : E) : E :=
+  if ‖x‖ ≤ C then x else (C / ‖x‖) • x
+
+/-- Norm clipping never returns a vector longer than its threshold. -/
+theorem norm_clipVector_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (C : ℝ) (x : E) (hC : 0 ≤ C) : ‖clipVector C x‖ ≤ C := by
+  by_cases h : ‖x‖ ≤ C
+  · simp [clipVector, h]
+  · have hgt : C < ‖x‖ := lt_of_not_ge h
+    have hx : ‖x‖ ≠ 0 := ne_of_gt (lt_of_le_of_lt hC hgt)
+    have hscale : 0 ≤ C / ‖x‖ := div_nonneg hC (norm_nonneg x)
+    rw [clipVector, ite_eq_right h, norm_smul, Real.norm_eq_abs, abs_of_nonneg hscale]
+    have hmul : C / ‖x‖ * ‖x‖ = C := by
+      field_simp [hx]
+    rw [hmul]
+
+end PerExampleGradientClipping
+
+end MatrixComplexity
