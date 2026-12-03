@@ -5,6 +5,7 @@ import MatrixComplexityLean.BilinearAlgorithms
 import MatrixComplexityLean.BorderRank
 import MatrixComplexityLean.TensorRank
 import MatrixComplexityLean.DeltaRuleReduction
+import MatrixComplexityLean.DeltaNormalizedKeys
 import MatrixComplexityLean.ArithmeticCircuits
 import MatrixComplexityLean.AlgebraicBorderRank
 import MatrixComplexityLean.AsymptoticCosts
