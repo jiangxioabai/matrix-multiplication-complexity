@@ -5,6 +5,22 @@ Each of the website's 13 papers has one verified core lemma in
 These are supporting results; the papers' full asymptotic complexity theorems
 are not claimed as formalized.
 
+## Shared foundation
+
+[`MatrixComplexityLean/BilinearAlgorithms.lean`](./MatrixComplexityLean/BilinearAlgorithms.lean)
+defines finite rank-one decompositions of trilinear forms, the matrix-product
+pairing, and proves that the entrywise algorithm gives tensor rank at most
+`m * p * n`. This verifies the bilinear algorithm model and its basic cubic
+upper bound. It does not establish the papers' border-rank lower bounds or
+convert general arithmetic circuits into bilinear decompositions.
+
+An existing Lean development proves the square matrix-multiplication upper
+bound `ω ≤ 9/4` over every field and supplies exact-rank/program interfaces.
+This repository cites that upstream result without importing it into the local
+build. It does not establish the matching lower bound or the thirteen
+paper-specific reductions. Provenance and scope are in
+[`upstream.md`](./upstream.md).
+
 | Paper | Lean theorem | Verified result |
 | --- | --- | --- |
 | Exact Polynomial Attention | `ExactPolynomialAttention.quadratic_kernel_feature_identity` | The quadratic Taylor kernel equals the inner product of its tensor feature maps. |

@@ -1,1 +1,2 @@
 import MatrixComplexityLean.Papers
+import MatrixComplexityLean.BilinearAlgorithms
