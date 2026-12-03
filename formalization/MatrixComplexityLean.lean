@@ -1,4 +1,5 @@
 import MatrixComplexityLean.Papers
+import MatrixComplexityLean.BatchedTop1Verification
 import MatrixComplexityLean.ExactPolynomialAttention
 import MatrixComplexityLean.PolynomialKernelFeatures
 import MatrixComplexityLean.BilinearAlgorithms
