@@ -105,7 +105,8 @@ private theorem cardinal_outputs_le_rank {m n p r : ℕ} (hn : 0 < n)
     _ ≤ U.rank := Matrix.rank_mul_le_left U V
     _ ≤ r := by simpa using Matrix.rank_le_card_width U
 
-private theorem cardinal_leftInputs_le_rank {m n p r : ℕ} (hp : 0 < p)
+/-- When an output column exists, the left input flattening has full rank. -/
+theorem cardinal_leftInputs_le_rank {m n p r : ℕ} (hp : 0 < p)
     (D : CoefficientDecomposition
       (rectangularCoefficients (I := Fin m) (J := Fin n) (K := Fin p)) (Fin r)) :
     m * n ≤ r := by

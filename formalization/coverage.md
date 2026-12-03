@@ -177,6 +177,12 @@ along dependency paths.
 [`Code.inlineProgram_depth_le_of_reads`](./MatrixComplexityLean/ArithmeticCircuitInlining.lean)
 checks circuit composition with shared registers. The work is additive,
 and the depth of the added computation is controlled by the ports it reads.
+[`compileForm_spec`](./MatrixComplexityLean/ArithmeticCircuitLinearForms.lean)
+checks the value, work and depth of an actual weighted sum program. The
+same module compiles families of these forms with shared input wires.
+[`Program.standardRegularAt_of_divisionFree`](./MatrixComplexityLean/ArithmeticCircuitDivisionFree.lean)
+proves that the compiled division-free programs are regular on all real
+inputs. Inlining and the linear form compiler preserve that gate class.
 [`DeltaRule.rectangularBlock_mul_eq_rankProducts`](./MatrixComplexityLean/DeltaRankBlockProducts.lean)
 proves that a rank decomposition computes each output block by
 recombining the smaller products. This is the block identity used in
@@ -211,6 +217,11 @@ charges the preprocessing depth once on each path through the schedule.
 The same module converts a quadratic-logarithmic preprocessing cost and
 logarithmic depth per state transition to the rounded depth bound in
 Theorem 4.3.
+[`DeltaRule.minimumDeltaWork_growth_of_upper_circuits`](./MatrixComplexityLean/DeltaOptimalWork.lean)
+relates the minimum in the paper's all-real arithmetic model to the
+canonical finite lower bound. It derives the matching growth statement
+from circuits attaining the upper work exponent with arbitrary positive
+slack. The construction of that family is a separate proof obligation.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
