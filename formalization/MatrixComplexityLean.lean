@@ -1,5 +1,7 @@
 import MatrixComplexityLean.Papers
 import MatrixComplexityLean.BatchedTop1Verification
+import MatrixComplexityLean.SoftmaxTaggedReplication
+import MatrixComplexityLean.RidgeRectangularGram
 import MatrixComplexityLean.ExactPolynomialAttention
 import MatrixComplexityLean.PolynomialKernelFeatures
 import MatrixComplexityLean.BilinearAlgorithms
@@ -46,6 +48,7 @@ import MatrixComplexityLean.VerificationTiltLimit
 import MatrixComplexityLean.VerificationTiltedTrace
 import MatrixComplexityLean.VerificationLexMin
 import MatrixComplexityLean.VerificationDefinableSelection
+import MatrixComplexityLean.VerificationDefinableArithmetic
 import MatrixComplexityLean.VerificationTiltDerivatives
 import MatrixComplexityLean.VerificationGapSelection
 import MatrixComplexityLean.VerificationBorderLimit
