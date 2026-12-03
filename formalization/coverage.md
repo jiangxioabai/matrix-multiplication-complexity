@@ -165,6 +165,17 @@ combines the finite bound, exact rounding, and inner-exponent continuity
 to establish the asymptotic lower exponent of Theorem 3.1(ii) for the
 structured ambient recurrence. The lower bound holds independently of
 circuit depth.
+[`SumTree.compileFin_bounds`](./MatrixComplexityLean/ArithmeticCircuitDepth.lean)
+checks an actual balanced summation program. Its additional depth is at
+most `Nat.clog 2 n` for a sum of `n` terms, counting scalar arithmetic gates
+along dependency paths.
+[`Code.inlineProgram_depth_le_of_reads`](./MatrixComplexityLean/ArithmeticCircuitInlining.lean)
+checks circuit composition with shared registers. The work is additive,
+and the depth of the added computation is controlled by the ports it reads.
+[`DeltaRule.rectangularBlock_mul_eq_rankProducts`](./MatrixComplexityLean/DeltaRankBlockProducts.lean)
+proves that a rank decomposition computes each output block by
+recombining the smaller products. This is the block identity used in
+the recursive multiplication program.
 [`DeltaRule.Chunk.residualMatrix_mul_residuals`](./MatrixComplexityLean/DeltaChunkEquations.lean)
 identifies the unit lower triangular system for the residuals. The same
 module proves the masked output product and the outgoing state formula.
