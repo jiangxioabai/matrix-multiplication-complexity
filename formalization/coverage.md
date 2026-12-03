@@ -104,6 +104,11 @@ variables and pointwise eventual sign choices.
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution. The scalar gradient
 compiler and the analytic identification of its outputs remain proof obligations.
+[`exists_single_comparison_verifier`](./MatrixComplexityLean/VerificationUpperBound.lean)
+compiles any correct division-free matrix product program into a verifier
+with one comparison and `3 * m * p` extra arithmetic gates for an `m × p`
+claimed output. The same module rules out continuous exact Boolean verification
+along a claim line through a correct output and a nonzero incorrect output.
 
 ## Main theorem targets
 
