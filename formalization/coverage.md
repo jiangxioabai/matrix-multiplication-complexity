@@ -121,8 +121,14 @@ obtains such a closed rectangle at a fixed tilt direction from continuity,
 pointwise eventual signed gaps, and local rectangle regularity.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
-shared parents retain every adjoint contribution. The scalar gradient
-compiler and the analytic identification of its outputs remain proof obligations.
+shared parents retain every adjoint contribution.
+[`Source.compileReverse_values`](./MatrixComplexityLean/VerificationReverseCompiler.lean)
+proves that a generated scalar program computes the seeded reverse tape.
+It stays regular on the original program's regular domain and uses at most
+three times its nonlinear gate count. The verified total arithmetic bound
+counts one additional accumulation per input load. The paper's sharper total
+bound and the analytic identification of the generated gradient remain proof
+obligations.
 [`gradientDerivative_bijective_of_stationary_selection`](./MatrixComplexityLean/VerificationTiltDerivatives.lean)
 proves invertibility of the output derivative for a differentiable stationary
 selection at nonzero tilt scale. The same module differentiates stationarity
