@@ -53,6 +53,11 @@ absorbs the polynomial overhead in the power level. If the exact rank at
 every powered shape has a polynomial factor times `r^d`, then the base
 outer side `s` satisfies `s^ω ≤ r` for the corresponding rectangular
 rank exponent.
+[`rectangularRankExponent_le_realCoefficientBorderRank`](./MatrixComplexityLean/VerificationRealBorderExponent.lean)
+proves Proposition 4.2 in the exact rank exponent convention. It reindexes
+the tensor powers as ordinary matrix products and applies the power bound
+directly to the real coefficient closure. The same module gives the
+integer ceiling on the nonlinear gate count from a factor-six rank certificate.
 
 [`MatrixComplexityLean/CoefficientRankIndex.lean`](./MatrixComplexityLean/CoefficientRankIndex.lean)
 reindexes a finite rank decomposition and pads it with zero terms to the
