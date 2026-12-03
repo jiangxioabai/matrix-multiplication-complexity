@@ -1,6 +1,6 @@
 # Lean formalization
 
-This Lean project verifies one central mathematical component from each of the
+This Lean project verifies supporting mathematical results for all
 13 papers indexed on the [research website](https://jiangxioabai.github.io/matrix-multiplication-complexity/).
 The per-paper theorem statements and proofs are primarily in
 [Papers.lean](./MatrixComplexityLean/Papers.lean), grouped by paper namespace.
@@ -16,15 +16,19 @@ The topological-closure border-rank interface is in
 Coefficient flattenings, their rank bound, and the resulting exact-rank and
 topological border-rank lower bounds are in
 [TensorRank.lean](./MatrixComplexityLean/TensorRank.lean).
-The full coverage map is in [coverage.md](./coverage.md).
+[ArithmeticCircuits.lean](./MatrixComplexityLean/ArithmeticCircuits.lean) and
+[ArithmeticCircuitDivision.lean](./MatrixComplexityLean/ArithmeticCircuitDivision.lean)
+relate gate counts to exact tensor rank.
+[AlgebraicBorderRank.lean](./MatrixComplexityLean/AlgebraicBorderRank.lean)
+relates real topological closure to polynomial vanishing over the complex
+numbers.
+[AsymptoticCosts.lean](./MatrixComplexityLean/AsymptoticCosts.lean) transfers
+exponents across reductions that satisfy the stated overhead bounds.
 
-The selected lemmas cover exact kernel identities, normalized attention,
-causality, finite-dimensional storage, verification reductions, coefficient
-extractions, and a finite bilinear-algorithm model. The shared tensor module
-proves a quadratic flattening lower bound for matrix-multiplication rank and
-topological border rank. The papers' asymptotic lower bounds, paper-specific
-circuit reductions, definable selection, and exponent arguments remain outside
-this development.
+The [coverage table](./coverage.md) lists the results for each paper and the
+remaining obligations. The [upstream notes](./upstream.md) record the matrix
+multiplication exponent and rank theorems relevant to the reductions. The
+development is working toward the complete asymptotic proofs.
 
 ## Build
 

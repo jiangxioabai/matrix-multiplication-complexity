@@ -6,6 +6,7 @@ import MatrixComplexityLean.BorderRank
 import MatrixComplexityLean.TensorRank
 import MatrixComplexityLean.DeltaRuleReduction
 import MatrixComplexityLean.DeltaNormalizedKeys
+import MatrixComplexityLean.DeltaAnalyticBridge
 import MatrixComplexityLean.ArithmeticCircuits
 import MatrixComplexityLean.ArithmeticCircuitDivision
 import MatrixComplexityLean.AlgebraicBorderRank
