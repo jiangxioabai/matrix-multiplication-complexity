@@ -97,7 +97,7 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 | Softmax Sampling | `SoftmaxSampling.minEntropy_expectedTrials_eq_rpow` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; Mathlib's geometric measure formalizes repeated independent retries, giving expected proposal count `n^(1−α)` under the min-entropy cap `n^(-α)`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
 | Matrix Product Verification | [`ArithmeticDecisionTree.exists_frozen_arithmetic_path`](./MatrixComplexityLean/VerificationArithmeticPaths.lean), [`Program.fderiv_equalityPotential_apply`](./MatrixComplexityLean/VerificationReverseGradient.lean), [`MatrixProductVerification.uniform_limit_of_tilted_minima`](./MatrixComplexityLean/VerificationTiltLimit.lean) | A finite exact arithmetic decision tree yields a regular accepting path whose comparison residuals characterize the product graph in a compact output neighborhood. The path retains the tree's nonlinear and comparison cost bounds. The compiled reverse circuit gives the actual Fréchet derivative of the residual potential. Smooth strip selection remains a proof obligation. |
-| Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.ambientBDR_rectangularExponent_gate_lowerBound`](./MatrixComplexityLean/DeltaAmbientRestriction.lean), [`DeltaRule.batchedCoefficientPowers`](./MatrixComplexityLean/DeltaBlockBatching.lean) | Mixed derivatives of the normalized readouts recover independent products for every round. Correctness on the padded fixed-gate, fixed-norm stream gives the finite gate bound `h * (s^ω - 1) ≤ 2 * nonlinearCount`, with `ω` the exact rank exponent of shape `(N, ceil(N^a), N)` and `s^a ≤ p`. The dimensions can include extra state coordinates, value channels and trailing tokens. The asymptotic size choices and matching work–depth upper bound remain proof obligations. |
+| Batched Delta-Rule Readouts | [`DeltaRule.ambientBDR_rectangularExponent_gate_lowerBound`](./MatrixComplexityLean/DeltaAmbientRestriction.lean), [`DeltaRule.batchedDeltaWork_lowerBound`](./MatrixComplexityLean/DeltaLowerExponent.lean), [`DeltaRule.poweredOuterRankExponent_eq_longFirst`](./MatrixComplexityLean/DeltaRankSymmetry.lean) | Correctness on the padded fixed-gate, fixed-norm stream gives the finite bound `h * (s^ω - 1) ≤ 2 * nonlinearCount`. With `N` time steps and state dimensions, and `N^(b+o(1))` channels, the rounded parameters give lower work exponent `1-b+ω(1,b,b)` for the structured stream. Transport to canonical finite indices and the matching work–depth upper bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
 [`DeltaRule.exists_rectangularDecomposition_of_batchedCoefficientPowers`](./MatrixComplexityLean/DeltaRankGrowth.lean)
@@ -149,6 +149,11 @@ exponent slack.
 identifies the exponent at weights `(b,1,b)` with the exponent at the
 paper's weights `(1,b,b)`. The proof rotates the three finite coefficient
 factors without changing the number of rank terms.
+[`DeltaRule.batchedDeltaWork_lowerBound`](./MatrixComplexityLean/DeltaLowerExponent.lean)
+combines the finite bound, exact rounding, and inner-exponent continuity
+to establish the asymptotic lower exponent of Theorem 3.1(ii) for the
+structured ambient recurrence. The lower bound holds independently of
+circuit depth.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
