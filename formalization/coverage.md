@@ -192,6 +192,11 @@ proves recursive inversion by splitting both diagonal blocks, with scalar
 base case `1`. [`DeltaRule.paddedLowerInverse_spec`](./MatrixComplexityLean/DeltaChunkPadding.lean)
 extends the construction to arbitrary widths by adjoining an identity
 block and taking the leading submatrix of the inverse.
+[`DeltaRule.Chunk.evaluateSchedule_correct`](./MatrixComplexityLean/DeltaChunkSchedule.lean)
+identifies each scheduled boundary state with the corresponding prefix of
+the recurrence over individual tokens. The same module checks every
+scheduled readout, coverage of all token indices for positive widths, and
+the terminal state after the last chunk, including a short final chunk.
 [`DeltaRule.chunkProductRankAtMost`](./MatrixComplexityLean/DeltaChunkShapes.lean)
 checks that every product shape in the chunk fits the common rectangular
 rank budget for `(m, d, m)`, using a cyclic rotation for the outgoing state.
