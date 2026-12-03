@@ -31,6 +31,8 @@ import MatrixComplexityLean.DeltaUpperCosts
 import MatrixComplexityLean.DeltaScheduleDepth
 import MatrixComplexityLean.DeltaChunkEquations
 import MatrixComplexityLean.DeltaChunkInverse
+import MatrixComplexityLean.DeltaBlockTriangularInverse
+import MatrixComplexityLean.DeltaChunkPadding
 import MatrixComplexityLean.DeltaChunkShapes
 import MatrixComplexityLean.DeltaRankBlockProducts
 import MatrixComplexityLean.ArithmeticCircuits

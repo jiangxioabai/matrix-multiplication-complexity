@@ -187,6 +187,11 @@ module proves the masked output product and the outgoing state formula.
 [`DeltaRule.Chunk.residuals_eq_inverse`](./MatrixComplexityLean/DeltaChunkInverse.lean)
 solves the residual system using its determinant-one inverse and checks
 the two-sided block inverse identity used in the recursive construction.
+[`DeltaRule.powerTwoLowerInverse_spec`](./MatrixComplexityLean/DeltaBlockTriangularInverse.lean)
+proves recursive inversion by splitting both diagonal blocks, with scalar
+base case `1`. [`DeltaRule.paddedLowerInverse_spec`](./MatrixComplexityLean/DeltaChunkPadding.lean)
+extends the construction to arbitrary widths by adjoining an identity
+block and taking the leading submatrix of the inverse.
 [`DeltaRule.chunkProductRankAtMost`](./MatrixComplexityLean/DeltaChunkShapes.lean)
 checks that every product shape in the chunk fits the common rectangular
 rank budget for `(m, d, m)`, using a cyclic rotation for the outgoing state.
