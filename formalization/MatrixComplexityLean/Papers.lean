@@ -510,6 +510,27 @@ theorem rejectionSampling_expectedTrials_eq_n_mul_cap {n : Nat}
       rw [hqval]
       field_simp [ne_of_gt hden]
 
+/-- Under the min-entropy promise on an alphabet of size `n`, the expected
+number of uniform rejection proposals is `n^(1 - α)`. -/
+theorem minEntropy_expectedTrials_eq_rpow {n : Nat} (p : Fin n → ℝ) (α : ℝ)
+    (hn : 0 < n) (hmin : MinEntropyPromise p α (n : ℝ))
+    (hsum : (∑ i : Fin n, p i) = 1) :
+    ∃ q : unitInterval,
+      (q : ℝ) = rejectionSuccessMass p ((n : ℝ) ^ (-α)) ∧
+      ∫ k : ℕ, ((k + 1 : ℕ) : ℝ) ∂ProbabilityTheory.geometricMeasure q =
+        (n : ℝ) ^ (1 - α) := by
+  have hnReal : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
+  have hcap : 0 < (n : ℝ) ^ (-α) := Real.rpow_pos_of_pos hnReal _
+  have hexpected := rejectionSampling_expectedTrials_eq_n_mul_cap
+    p ((n : ℝ) ^ (-α)) hn hcap (fun i => (hmin i).1)
+    (minEntropy_atom_bound_rpow p α (n : ℝ) hnReal hmin) hsum
+  rcases hexpected with ⟨q, hq, hcount⟩
+  refine ⟨q, hq, ?_⟩
+  calc
+    ∫ k : ℕ, ((k + 1 : ℕ) : ℝ)
+        ∂ProbabilityTheory.geometricMeasure q = (n : ℝ) * (n : ℝ) ^ (-α) := hcount
+    _ = (n : ℝ) ^ (1 - α) := rejectionTrialScale_eq_rpow hnReal
+
 end SoftmaxSampling
 
 namespace RidgePrediction
