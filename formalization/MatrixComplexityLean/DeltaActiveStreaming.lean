@@ -79,6 +79,19 @@ private theorem prefixRounds_length {h s u : ℕ} (hu : u ≤ h) :
 theorem activeSchedule_length (h s : ℕ) : (activeSchedule h s).length = s * (2 * h + 1) :=
   prefixRounds_length le_rfl
 
+/-- The active schedule through `u` completed rounds, including the loads. -/
+def activeCompletedPrefix (h s u : ℕ) : List (RestrictedToken h s) := prefixRounds h s u
+
+theorem activeCompletedPrefix_zero (h s : ℕ) :
+    activeCompletedPrefix h s 0 = (List.finRange s).map .load := by
+  simp [activeCompletedPrefix, prefixRounds]
+
+theorem activeCompletedPrefix_succ {h s u : ℕ} (hu : u < h) :
+    activeCompletedPrefix h s (u + 1) = activeCompletedPrefix h s u ++
+      (List.finRange s).map (.source ⟨u, hu⟩) ++ (List.finRange s).map (.readout ⟨u, hu⟩) := by
+  unfold activeCompletedPrefix
+  rw [prefixRounds, dite_eq_left hu]
+
 /-- The active stream prefix through the indicated token, including its update. -/
 def activeTokenPrefix : RestrictedToken h s → List (RestrictedToken h s)
   | .load j => ((List.finRange s).take (j.val + 1)).map .load
