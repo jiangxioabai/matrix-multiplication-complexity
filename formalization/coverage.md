@@ -128,6 +128,12 @@ active prefix readouts. The circuit restriction uses
 [`Program.substituteInputs`](./MatrixComplexityLean/DeltaInputSubstitution.lean)
 to substitute constants or active input coordinates while preserving the
 nonlinear gate count and regularity.
+[`DeltaRule.restrictionSizes_fit`](./MatrixComplexityLean/DeltaRestrictionSizes.lean)
+checks the paper's rounded time, state, and channel budgets. The same
+module proves lower exponents `b` for the active side and `1-b` for the
+number of complete rounds, and shows that any fixed inner exponent
+strictly below `1/b` fits. Its finite-to-asymptotic transfer absorbs the
+one lost rank term per round.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
