@@ -2,6 +2,7 @@ import MatrixComplexityLean.Papers
 import MatrixComplexityLean.BatchedTop1Verification
 import MatrixComplexityLean.SoftmaxTaggedReplication
 import MatrixComplexityLean.RidgeRectangularGram
+import MatrixComplexityLean.RidgeRectangularPrediction
 import MatrixComplexityLean.ExactPolynomialAttention
 import MatrixComplexityLean.PolynomialKernelFeatures
 import MatrixComplexityLean.BilinearAlgorithms
