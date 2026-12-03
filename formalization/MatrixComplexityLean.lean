@@ -1,5 +1,6 @@
 import MatrixComplexityLean.Papers
 import MatrixComplexityLean.ExactPolynomialAttention
+import MatrixComplexityLean.PolynomialKernelFeatures
 import MatrixComplexityLean.BilinearAlgorithms
 import MatrixComplexityLean.BorderRank
 import MatrixComplexityLean.TensorRank
