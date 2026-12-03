@@ -48,7 +48,7 @@ paper-specific reductions. Provenance and scope are in
 | Attention Backpropagation | `MemoryRecomputationAttention.linear_storage_has_kernel` | A linear map into fewer scalar coordinates has a nonzero kernel direction. |
 | Attention I/O | `AttentionIO.phase_projection_card_bound` | Phase products inject into pairs of left and right matrix-entry projections. |
 | Batched Top-1 Prediction | `BatchedTop1.batched_orthant_reduction` | Entrywise `AB ≤ Z` is equivalent to every anchor winning under least-index tie breaking. |
-| Softmax Sampling | `SoftmaxSampling.rejectionConditionalLaw` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; the min-entropy cap is `V^(-α)`, with one-trial success mass `1/(V·cap)`. The conditional OV lower bound and expected-trial analysis remain unformalized. |
+| Softmax Sampling | `SoftmaxSampling.rejectionSampling_expectedTrials_eq_n_mul_cap` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; the min-entropy cap is `V^(-α)`, with one-trial success mass `1/(n·cap)`. Mathlib's geometric measure formalizes repeated independent retries and gives expected proposal count `n·cap`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
 | Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks` | Matrix equality is equivalent to agreement on every basis vector. |
 | Batched Delta-Rule Readouts | `DeltaRule.mixedDifference_bilinear` | A four-corner mixed difference extracts the bilinear coefficient. |

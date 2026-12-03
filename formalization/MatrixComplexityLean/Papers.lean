@@ -4,7 +4,9 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Probability.Distributions.Geometric
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Data.Finset.Card
@@ -427,6 +429,86 @@ theorem rejectionTrialScale_eq_rpow {α V : ℝ} (hV : 0 < V) :
     V * V ^ (-α) = V ^ (1 : ℝ) * V ^ (-α) := by simp
     _ = V ^ ((1 : ℝ) + (-α)) := (Real.rpow_add hV _ _).symm
     _ = V ^ (1 - α) := by congr 1
+
+/-- If independent trials have success probability `p`, Mathlib's geometric measure
+counts failures before the first success, so the expected number of trials is `1 / p`. -/
+theorem geometricExpectedTrials_eq_inverse_probability (p : unitInterval) (hp : p ≠ 0) :
+    ∫ k : ℕ, ((k + 1 : ℕ) : ℝ) ∂ProbabilityTheory.geometricMeasure p =
+      (p : ℝ)⁻¹ := by
+  rw [ProbabilityTheory.integral_geometricMeasure hp]
+  have hpReal : (p : ℝ) ≠ 0 := by
+    intro h
+    apply hp
+    exact Subtype.ext h
+  have hpPos : 0 < (p : ℝ) := lt_of_le_of_ne p.2.1 (Ne.symm hpReal)
+  have hratio : ‖1 - (p : ℝ)‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr p.2.2)]
+    linarith
+  have hseries :
+      ∑' k : ℕ, ((k + 1 : ℕ) : ℝ) * (1 - (p : ℝ)) ^ k = 1 / (p : ℝ) ^ 2 := by
+    simpa [Nat.choose_one_right] using
+      (tsum_choose_mul_geometric_of_norm_lt_one (k := 1) (r := 1 - (p : ℝ)) hratio)
+  calc
+    ∑' k : ℕ, ((1 - (p : ℝ)) ^ k * (p : ℝ)) • ((k + 1 : ℕ) : ℝ) =
+        (p : ℝ) * ∑' k : ℕ, ((k + 1 : ℕ) : ℝ) * (1 - (p : ℝ)) ^ k := by
+      rw [← tsum_mul_left]
+      apply tsum_congr
+      intro k
+      simp only [smul_eq_mul]
+      ring
+    _ = (p : ℝ) * (1 / (p : ℝ) ^ 2) := by rw [hseries]
+    _ = (p : ℝ)⁻¹ := by field_simp [hpReal]
+
+/-- In uniform rejection sampling, each trial succeeds with mass `1 / (n * cap)`.
+Repeated independent trials therefore need `n * cap` proposals in expectation. -/
+theorem rejectionSampling_expectedTrials_eq_n_mul_cap {n : Nat}
+    (p : Fin n → ℝ) (cap : ℝ) (hn : 0 < n) (hcap : 0 < cap)
+    (hprob : ∀ i, 0 ≤ p i) (hupper : ∀ i, p i ≤ cap)
+    (hsum : (∑ i : Fin n, p i) = 1) :
+    ∃ q : unitInterval,
+      (q : ℝ) = rejectionSuccessMass p cap ∧
+      ∫ k : ℕ, ((k + 1 : ℕ) : ℝ) ∂ProbabilityTheory.geometricMeasure q =
+        (n : ℝ) * cap := by
+  have hden : 0 < (n : ℝ) * cap := mul_pos (Nat.cast_pos.mpr hn) hcap
+  have hacceptanceValid : ∀ i, 0 ≤ p i / cap ∧ p i / cap ≤ 1 := by
+    intro i
+    exact ⟨div_nonneg (hprob i) (le_of_lt hcap),
+      rejectionAcceptanceProbability_le_one p cap hcap hupper i⟩
+  have hupper' : ∀ i, p i ≤ cap := by
+    intro i
+    have hi := (div_le_iff₀ hcap).mp (hacceptanceValid i).2
+    simpa using hi
+  have hsumcap : (1 : ℝ) ≤ (n : ℝ) * cap := by
+    calc
+      1 = ∑ i : Fin n, p i := hsum.symm
+      _ ≤ ∑ i : Fin n, cap := Finset.sum_le_sum (fun i _ => hupper' i)
+      _ = (n : ℝ) * cap := by simp
+  have hsuccess := rejectionSuccessMass_eq_one_div p cap hsum
+  have hsuccess_pos : 0 < rejectionSuccessMass p cap := by
+    rw [hsuccess]
+    exact div_pos one_pos hden
+  have hsuccess_le : rejectionSuccessMass p cap ≤ 1 := by
+    rw [hsuccess, div_le_iff₀ hden]
+    nlinarith
+  let q : unitInterval :=
+    ⟨rejectionSuccessMass p cap, hsuccess_pos.le, hsuccess_le⟩
+  have hqval : (q : ℝ) = 1 / ((n : ℝ) * cap) := by
+    dsimp [q]
+    exact hsuccess
+  have hqne : q ≠ 0 := by
+    intro h
+    have hv : (q : ℝ) = 0 := congrArg Subtype.val h
+    rw [hqval] at hv
+    have : 0 < 1 / ((n : ℝ) * cap) := div_pos one_pos hden
+    linarith
+  refine ⟨q, rfl, ?_⟩
+  calc
+    ∫ k : ℕ, ((k + 1 : ℕ) : ℝ)
+        ∂ProbabilityTheory.geometricMeasure q = (q : ℝ)⁻¹ :=
+      geometricExpectedTrials_eq_inverse_probability q hqne
+    _ = (n : ℝ) * cap := by
+      rw [hqval]
+      field_simp [ne_of_gt hden]
 
 end SoftmaxSampling
 
