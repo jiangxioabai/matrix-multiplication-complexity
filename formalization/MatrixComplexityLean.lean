@@ -1,3 +1,4 @@
 import MatrixComplexityLean.Papers
 import MatrixComplexityLean.BilinearAlgorithms
 import MatrixComplexityLean.BorderRank
+import MatrixComplexityLean.TensorRank

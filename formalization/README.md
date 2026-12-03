@@ -9,14 +9,18 @@ decomposition are in
 [BilinearAlgorithms.lean](./MatrixComplexityLean/BilinearAlgorithms.lean).
 The topological-closure border-rank interface is in
 [BorderRank.lean](./MatrixComplexityLean/BorderRank.lean).
+Coefficient flattenings, their rank bound, and the resulting exact-rank and
+topological border-rank lower bounds are in
+[TensorRank.lean](./MatrixComplexityLean/TensorRank.lean).
 The full coverage map is in [coverage.md](./coverage.md).
 
 The selected lemmas cover exact kernel identities, normalized attention,
 causality, finite-dimensional storage, verification reductions, coefficient
-extractions, and a finite bilinear-algorithm model. They do not yet prove every
-asymptotic arithmetic-complexity theorem: border-rank lower bounds,
-paper-specific reductions, definable selection, and exponent arguments remain
-outside this development.
+extractions, and a finite bilinear-algorithm model. The shared tensor module
+proves a quadratic flattening lower bound for matrix-multiplication rank and
+topological border rank. The papers' asymptotic lower bounds, paper-specific
+circuit reductions, definable selection, and exponent arguments remain outside
+this development.
 
 ## Build
 

@@ -18,9 +18,18 @@ convert general arithmetic circuits into bilinear decompositions.
 [`MatrixComplexityLean/BorderRank.lean`](./MatrixComplexityLean/BorderRank.lean)
 defines border rank as membership in the topological closure of the rank-bounded
 set and proves that exact rank bounds imply the corresponding closure bound.
-For matrix multiplication this gives the same cubic upper bound. This file does
-not connect topological closure to the Zariski-closure convention used for
-algebraic border rank, and it proves no border-rank lower bound.
+It also proves that any continuous scalar invariant vanishing on the rank-`r`
+set vanishes on its topological closure. The closure convention is topological;
+this interface does not identify it with Zariski border rank.
+
+[`MatrixComplexityLean/TensorRank.lean`](./MatrixComplexityLean/TensorRank.lean)
+defines a coefficient flattening and proves that its matrix rank is bounded by
+the number of rank-one terms. For matrix multiplication, a selected flattening
+minor is an identity matrix. Its determinant gives exact tensor rank at least
+`m * n` and, by continuity, topological border rank at least `m * n` when
+`p > 0` over a Hausdorff topological field. This quadratic flattening bound
+does not prove the papers' asymptotic border-rank lower bounds. General
+arithmetic circuits are still not converted into bilinear decompositions.
 
 An existing Lean development proves the square matrix-multiplication upper
 bound `ω ≤ 9/4` over every field and supplies exact-rank/program interfaces.
