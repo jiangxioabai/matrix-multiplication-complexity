@@ -237,6 +237,40 @@ theorem phase_projection_card_bound {m n p : Nat}
     _ = L.card * R.card := Finset.card_product _ _
     _ = (leftProjection S).card * (rightProjection S).card := rfl
 
+/-- The scalar products assigned to one memory phase. -/
+def phaseProducts {m n p T : Nat}
+    (phaseOf : ((Fin m × Fin n) × Fin p) → Fin T) (t : Fin T) :
+    Finset ((Fin m × Fin n) × Fin p) :=
+  Finset.univ.filter (fun x => phaseOf x = t)
+
+/-- If every phase can access at most `S` entries from each input matrix, then
+covering all `m*n*p` scalar products requires `m*n*p ≤ T*S²` phases capacity.
+This is the finite phase-counting form of the matrix-multiplication I/O lower
+bound. -/
+theorem phase_count_lower_bound {m n p T S : Nat}
+    (phaseOf : ((Fin m × Fin n) × Fin p) → Fin T)
+    (hleft : ∀ t, (leftProjection (phaseProducts phaseOf t)).card ≤ S)
+    (hright : ∀ t, (rightProjection (phaseProducts phaseOf t)).card ≤ S) :
+    m * n * p ≤ T * (S * S) := by
+  classical
+  have hpartition : Fintype.card ((Fin m × Fin n) × Fin p) =
+      ∑ t : Fin T, (phaseProducts phaseOf t).card := by
+    simpa [phaseProducts] using
+      (Finset.card_eq_sum_card_fiberwise (f := phaseOf)
+        (s := Finset.univ) (t := Finset.univ)
+        (fun _ _ => Finset.mem_univ _))
+  calc
+    m * n * p = Fintype.card ((Fin m × Fin n) × Fin p) := by simp [Nat.mul_assoc]
+    _ = ∑ t : Fin T, (phaseProducts phaseOf t).card := hpartition
+    _ ≤ ∑ t : Fin T, S * S := Finset.sum_le_sum fun t _ => by
+      calc
+        (phaseProducts phaseOf t).card ≤
+            (leftProjection (phaseProducts phaseOf t)).card *
+              (rightProjection (phaseProducts phaseOf t)).card :=
+          phase_projection_card_bound (phaseProducts phaseOf t)
+        _ ≤ S * S := Nat.mul_le_mul (hleft t) (hright t)
+    _ = T * (S * S) := by simp
+
 end AttentionIO
 
 namespace BatchedTop1

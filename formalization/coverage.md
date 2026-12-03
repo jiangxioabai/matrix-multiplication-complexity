@@ -46,7 +46,7 @@ paper-specific reductions. Provenance and scope are in
 | Preprocessed Softmax Attention | `PreprocessedAttention.normalizedValue_const` | A normalized weighted readout preserves constant value vectors. |
 | Transformer Cache Updates | `TransformerCacheUpdates.causalReadout_prefix_invariant` | A causal readout is unchanged by score and value changes after `t`. |
 | Attention Backpropagation | `MemoryRecomputationAttention.linear_storage_has_kernel` | A linear map into fewer scalar coordinates has a nonzero kernel direction. |
-| Attention I/O | `AttentionIO.phase_projection_card_bound` | Phase products inject into pairs of left and right matrix-entry projections. |
+| Attention I/O | `AttentionIO.phase_count_lower_bound` | If each of `T` phases accesses at most `S` entries from each input matrix, covering all `mnp` scalar products requires `mnp ≤ T·S²` phase capacity. |
 | Batched Top-1 Prediction | `BatchedTop1.batched_orthant_reduction` | Entrywise `AB ≤ Z` is equivalent to every anchor winning under least-index tie breaking. |
 | Softmax Sampling | `SoftmaxSampling.minEntropy_expectedTrials_eq_rpow` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; Mathlib's geometric measure formalizes repeated independent retries, giving expected proposal count `n^(1−α)` under the min-entropy cap `n^(-α)`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
