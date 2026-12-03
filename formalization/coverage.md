@@ -58,7 +58,7 @@ results are currently recorded as source references in
 
 | Paper | Lean theorem | Verified result |
 | --- | --- | --- |
-| Exact Polynomial Attention | [`ExactPolynomialAttention.selectorReadout_productPairing`](./MatrixComplexityLean/PolynomialAttentionReduction.lean) | One value derivative recovers the denominator and numerator under nonzero weights at the anchor and a nonzero denominator. Set-indicator labels and a kernel of degree at most `k+2` yield the mixed derivative pairing of independent matrix products. The circuit simulation and asymptotic sum inequality remain proof obligations. |
+| Exact Polynomial Attention | [`ExactPolynomialAttention.exists_kernel_change_weights`](./MatrixComplexityLean/KernelInterpolation.lean), [`ExactPolynomialAttention.selectorReadout_productPairing`](./MatrixComplexityLean/PolynomialAttentionReduction.lean) | A value derivative recovers the numerator and denominator when the anchor weight and denominator are nonzero. Interpolation replaces the kernel with a fixed linear combination of scaled readouts. Set-indicator labels and a kernel of degree at most `k+2` yield the mixed derivative pairing of independent matrix products. Circuit simulation and the asymptotic sum inequality remain proof obligations. |
 | Strassen and Tensor Attention | `TensorAttention.tensor_contraction_reorder` | A finite three-way tensor contraction is preserved when the sums are regrouped. |
 | Attention Precision | `AttentionPrecision.softmaxWeight_add_const` | A common score offset leaves softmax weights unchanged. |
 | Preprocessed Softmax Attention | `PreprocessedAttention.normalizedValue_const` | A normalized weighted readout preserves constant value vectors. |

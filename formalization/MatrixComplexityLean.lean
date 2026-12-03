@@ -9,4 +9,5 @@ import MatrixComplexityLean.DeltaNormalizedKeys
 import MatrixComplexityLean.ArithmeticCircuits
 import MatrixComplexityLean.AlgebraicBorderRank
 import MatrixComplexityLean.AsymptoticCosts
+import MatrixComplexityLean.KernelInterpolation
 import MatrixComplexityLean.PolynomialAttentionReduction
