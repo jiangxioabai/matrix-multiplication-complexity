@@ -9,10 +9,18 @@ are not claimed as formalized.
 
 [`MatrixComplexityLean/BilinearAlgorithms.lean`](./MatrixComplexityLean/BilinearAlgorithms.lean)
 defines finite rank-one decompositions of trilinear forms, the matrix-product
-pairing, proves linearity in each input, and shows the entrywise algorithm gives
-tensor rank at most `m * p * n`. This verifies the bilinear algorithm model and
-its basic cubic upper bound. It does not establish the papers' border-rank lower
-bounds or convert general arithmetic circuits into bilinear decompositions.
+pairing, proves linearity in each input, and identifies the pairing with
+`∑ i j, (A * B) i j * C i j`. The entrywise algorithm gives tensor rank at most
+`m * p * n`. This verifies the bilinear algorithm model and its basic cubic
+upper bound. It does not establish the papers' border-rank lower bounds or
+convert general arithmetic circuits into bilinear decompositions.
+
+[`MatrixComplexityLean/BorderRank.lean`](./MatrixComplexityLean/BorderRank.lean)
+defines border rank as membership in the topological closure of the rank-bounded
+set and proves that exact rank bounds imply the corresponding closure bound.
+For matrix multiplication this gives the same cubic upper bound. This file does
+not connect topological closure to the Zariski-closure convention used for
+algebraic border rank, and it proves no border-rank lower bound.
 
 An existing Lean development proves the square matrix-multiplication upper
 bound `ω ≤ 9/4` over every field and supplies exact-rank/program interfaces.

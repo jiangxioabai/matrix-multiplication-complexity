@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Fintype.Prod
@@ -21,7 +22,7 @@ namespace BilinearAlgorithms
 
 variable {K : Type*} [CommSemiring K]
 
-abbrev Mat (m n : ℕ) (K : Type*) := Fin m → Fin n → K
+abbrev Mat (m n : ℕ) (K : Type*) := Matrix (Fin m) (Fin n) K
 
 /-- The linear form that reads one matrix entry. -/
 def entryForm {m n : ℕ} (i : Fin m) (j : Fin n) :
@@ -44,6 +45,13 @@ theorem matrixProductPairing_expanded {m n p : ℕ}
     matrixProductPairing A B C =
       ∑ i : Fin m, ∑ j : Fin p, ∑ k : Fin n, A i k * B k j * C i j := by
   simp [matrixProductPairing, Fintype.sum_prod_type]
+
+/-- The pairing is the Frobenius pairing of `A * B` with the output tensor. -/
+theorem matrixProductPairing_eq_matrix_mul_pairing {m n p : ℕ}
+    (A : Mat m n K) (B : Mat n p K) (C : Mat m p K) :
+    matrixProductPairing A B C = ∑ i, ∑ j, (A * B) i j * C i j := by
+  rw [matrixProductPairing_expanded]
+  simp only [Matrix.mul_apply, Finset.sum_mul]
 
 @[simp] theorem matrixProductPairing_add_left {m n p : ℕ}
     (A A' : Mat m n K) (B : Mat n p K) (C : Mat m p K) :

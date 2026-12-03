@@ -7,6 +7,8 @@ The per-paper theorem statements and proofs are in
 The shared finite bilinear-algorithm model and entrywise matrix-product
 decomposition are in
 [BilinearAlgorithms.lean](./MatrixComplexityLean/BilinearAlgorithms.lean).
+The topological-closure border-rank interface is in
+[BorderRank.lean](./MatrixComplexityLean/BorderRank.lean).
 The full coverage map is in [coverage.md](./coverage.md).
 
 The selected lemmas cover exact kernel identities, normalized attention,
