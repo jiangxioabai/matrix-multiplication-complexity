@@ -22,6 +22,11 @@ products, with at most two products per multiplication gate. A correct
 matrix multiplication program over an infinite integral domain therefore
 gives a tensor rank bound of twice its number of multiplication gates.
 
+[`MatrixComplexityLean/ArithmeticCircuitDivision.lean`](./MatrixComplexityLean/ArithmeticCircuitDivision.lean)
+proves the corresponding rank bound with division. It counts each
+multiplication or division gate once and assumes a regular base point and
+symbolic correctness after clearing denominators in two scaling variables.
+
 [`MatrixComplexityLean/BorderRank.lean`](./MatrixComplexityLean/BorderRank.lean)
 defines border rank as membership in the topological closure of the rank-bounded
 set and proves that exact rank bounds imply the corresponding closure bound.
@@ -72,6 +77,6 @@ results are currently recorded as source references in
 | Batched Delta-Rule Readouts | [`DeltaRule.recover_independent_products`](./MatrixComplexityLean/DeltaRuleReduction.lean), [`DeltaRule.normalizedKeyTransition_first_order_expansion`](./MatrixComplexityLean/DeltaNormalizedKeys.lean) | Linear source reparameterization and consecutive mixed readout differences recover the independent products in the restricted recurrence. The normalized keys have fixed norm and an explicit quadratic remainder after the linear transition term. The analytic composition of these steps, circuit overhead, and the asymptotic bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
-The conversions for circuits with division and analytic gates, the
-paper-specific definable-selection arguments, and most exponent arguments
-remain proof obligations.
+The passage from open-domain correctness to symbolic correctness, the
+simulation of analytic gates, the paper-specific definable-selection
+arguments, and most exponent arguments remain proof obligations.
