@@ -191,6 +191,10 @@ the signed-gap rectangles and pointwise convergence at their corners.
 [`nonempty_signedGapRectangle_of_stabilization`](./MatrixComplexityLean/VerificationSignedRectangle.lean)
 obtains such a closed rectangle at a fixed tilt direction from continuity,
 pointwise eventual signed gaps, and local rectangle regularity.
+[`coordinateSlice_derivatives_of_contDiffAt_two`](./MatrixComplexityLean/VerificationSmoothRectangles.lean)
+derives the rectangle regularity and differentiability hypotheses directly
+from local `C²` regularity of the selected map along the two varying input
+coordinates.
 [`nonempty_signedGapRectangle_of_finite_interval_fibers`](./MatrixComplexityLean/VerificationIntervalGapRectangle.lean)
 derives pointwise stabilization when every signed-gap fiber is a finite
 union of intervals or points. This uses the one-variable interval lemma
