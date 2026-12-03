@@ -119,6 +119,11 @@ proves invertibility of the output derivative for a differentiable stationary
 selection at nonzero tilt scale. The same module differentiates stationarity
 twice to relate the mixed derivative of the selected graph to the gradient
 Hessian.
+[`coefficientRankAtMost_mixedDerivative_of_standardRegularAt`](./MatrixComplexityLean/VerificationAnalyticRank.lean)
+proves a mixed-derivative coefficient rank bound of twice the nonlinear
+gate count for a real straight-line program. The proof includes multiplication,
+division, exponential, and logarithm gates on their regular domains. It
+also identifies the mixed-slice derivative with the iterated Fréchet derivative.
 [`exists_single_comparison_verifier`](./MatrixComplexityLean/VerificationUpperBound.lean)
 compiles any correct division-free matrix product program into a verifier
 with one comparison and `3 * m * p` extra arithmetic gates for an `m × p`
