@@ -184,6 +184,16 @@ minimizers remains a proof obligation.
 extracts a uniform positive strip from a finite cylindrical decomposition
 above an open base cell. The statement assumes the given sections and
 bands are compatible with the zero-tilt boundary.
+[`AcceptingTrace.uniform_limit_of_tilted_potential`](./MatrixComplexityLean/VerificationTiltedTrace.lean)
+proves convergence of the tilted minimizers to the product graph uniformly on
+compact input and tilt sets. The same module proves a uniform interior margin
+when the product graph lies inside the output ball.
+[`existsUnique_lex_minimizer`](./MatrixComplexityLean/VerificationLexMin.lean)
+proves existence and uniqueness of the lexicographically least minimizer of a
+continuous potential on a nonempty compact finite-dimensional fiber.
+[`definable_lexMinimizerRelation`](./MatrixComplexityLean/VerificationDefinableSelection.lean)
+proves definability of the corresponding relation from definable order,
+feasibility and potential. Smoothness of the selection remains a proof obligation.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution.
