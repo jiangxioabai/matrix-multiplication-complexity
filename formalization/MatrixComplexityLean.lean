@@ -10,6 +10,7 @@ import MatrixComplexityLean.DeltaAnalyticBridge
 import MatrixComplexityLean.DeltaBilinearReduction
 import MatrixComplexityLean.DeltaAmortizedRank
 import MatrixComplexityLean.DeltaBlockBatching
+import MatrixComplexityLean.DeltaRankGrowth
 import MatrixComplexityLean.ArithmeticCircuits
 import MatrixComplexityLean.ArithmeticCircuitDivision
 import MatrixComplexityLean.ArithmeticCircuitOpenDomain

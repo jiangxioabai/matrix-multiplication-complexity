@@ -96,6 +96,11 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 | Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.mixedReadout_sharedProducts_lowerBound`](./MatrixComplexityLean/DeltaBilinearReduction.lean), [`DeltaRule.batchedCoefficientPowers`](./MatrixComplexityLean/DeltaBlockBatching.lean), [`DeltaRule.amortized_rank_lowerBound_of_recurrence`](./MatrixComplexityLean/DeltaAmortizedRank.lean) | Mixed derivatives of the actual normalized readouts recover independent products for every round, with norm-valid perturbed keys. A shared product bank has at least `h * s * p` terms. An exact coefficient decomposition with `r` terms and `r ≤ q * h` yields `r * q^k` terms for the powered dimensions after `k + 1` levels. The circuit-to-bank step and the connection to an exponent lower bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
+[`DeltaRule.exists_rectangularDecomposition_of_batchedCoefficientPowers`](./MatrixComplexityLean/DeltaRankGrowth.lean)
+extends the powered shape bound to every `N > 1`. Under `s > 1`, `q > 0`,
+`α ≥ 0` and `s^α ≤ p`, the resulting exact decomposition of shape
+`(N, ceil(N^α), N)` has at most `r * N^(log q / log s)` terms.
+
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
 a nonempty open set. This step requires continuous gap functions in the base
