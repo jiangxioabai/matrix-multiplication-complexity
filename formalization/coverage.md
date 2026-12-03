@@ -100,6 +100,10 @@ For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComp
 uses the Baire property to make a pointwise eventual signed gap uniform on
 a nonempty open set. This step requires continuous gap functions in the base
 variables and pointwise eventual sign choices.
+[`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
+proves the seeded reverse chain rule on a scalar tape. Repeated loads and
+shared parents retain every adjoint contribution. The scalar gradient
+compiler and the analytic identification of its outputs remain proof obligations.
 
 ## Main theorem targets
 
