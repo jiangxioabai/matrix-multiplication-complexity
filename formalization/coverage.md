@@ -149,6 +149,10 @@ proves a mixed-derivative coefficient rank bound of twice the nonlinear
 gate count for a real straight-line program. The proof includes multiplication,
 division, exponential, and logarithm gates on their regular domains. It
 also identifies the mixed-slice derivative with the iterated Fréchet derivative.
+[`Program.isOpen_standardRegularAt`](./MatrixComplexityLean/VerificationGateRegularity.lean)
+proves that nonzero division denominators and positive logarithm inputs
+persist in a neighborhood at every regular point. The same module proves
+smoothness of every register on that domain.
 [`exists_single_comparison_verifier`](./MatrixComplexityLean/VerificationUpperBound.lean)
 compiles any correct division-free matrix product program into a verifier
 with one comparison and `3 * m * p` extra arithmetic gates for an `m × p`
