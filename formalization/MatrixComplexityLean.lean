@@ -9,6 +9,7 @@ import MatrixComplexityLean.DeltaNormalizedKeys
 import MatrixComplexityLean.DeltaAnalyticBridge
 import MatrixComplexityLean.DeltaBilinearReduction
 import MatrixComplexityLean.DeltaAmortizedRank
+import MatrixComplexityLean.DeltaBlockBatching
 import MatrixComplexityLean.ArithmeticCircuits
 import MatrixComplexityLean.ArithmeticCircuitDivision
 import MatrixComplexityLean.ArithmeticCircuitOpenDomain
