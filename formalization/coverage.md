@@ -254,6 +254,13 @@ feasibility and potential. Smoothness of the selection remains a proof obligatio
 proves that the frozen circuit potential is definable from the definable
 arithmetic primitives. The exponential model uses definability of `exp` and
 the fact that `log` on the positive reals is its inverse.
+[`exists_definable_lex_minimizer`](./MatrixComplexityLean/VerificationDefinableMinimizers.lean)
+constructs the lexicographic selection as a function and proves definability
+of its graph on the parameter domain. The same module checks definability
+of the linear tilt of the circuit potential.
+[`claimGradient_eq_smul_of_tilted_minimum`](./MatrixComplexityLean/VerificationStationaryGradient.lean)
+identifies the reverse program's claim-coordinate output with `t • v` at
+every interior minimum of the tilted potential on the regular domain.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution.
