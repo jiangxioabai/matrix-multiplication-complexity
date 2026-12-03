@@ -100,6 +100,11 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 extends the powered shape bound to every `N > 1`. Under `s > 1`, `q > 0`,
 `α ≥ 0` and `s^α ≤ p`, the resulting exact decomposition of shape
 `(N, ceil(N^α), N)` has at most `r * N^(log q / log s)` terms.
+[`DeltaRule.mixedReadout_amortizedLowerBound_of_powerBounds`](./MatrixComplexityLean/DeltaBlockRankConnection.lean)
+evaluates the actual readout's shared factors on matrix units to supply the
+coefficient decomposition. A single-product rank lower bound of
+`base^(k + 1)` at every powered shape then gives the shared term lower bound
+`h * (base - 1)`.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
