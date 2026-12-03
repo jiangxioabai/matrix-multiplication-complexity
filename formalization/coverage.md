@@ -195,6 +195,10 @@ compiles any correct division-free matrix product program into a verifier
 with one comparison and `3 * m * p` extra arithmetic gates for an `m × p`
 claimed output. The same module rules out continuous exact Boolean verification
 along a claim line through a correct output and a nonzero incorrect output.
+[`exists_arithmeticDecisionTree_verifier`](./MatrixComplexityLean/VerificationTreeUpperBound.lean)
+translates the one-comparison verifier into the same arithmetic decision
+tree model as the frozen-path lower bound. It counts exactly one comparison
+and `3 * m * p` additional arithmetic gates.
 [`verification_growth_of_finite_bounds`](./MatrixComplexityLean/VerificationAsymptotic.lean)
 absorbs the quadratic overhead and the factor-six lower-bound constant
 into the claimed verification exponent. The same module derives the
