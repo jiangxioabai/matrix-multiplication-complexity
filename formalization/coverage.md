@@ -1,7 +1,8 @@
 # Coverage
 
-Each of the website's 13 papers has one verified core lemma in
-[`MatrixComplexityLean/Papers.lean`](./MatrixComplexityLean/Papers.lean).
+Each of the website's 13 papers has at least one verified supporting lemma in
+[`MatrixComplexityLean/Papers.lean`](./MatrixComplexityLean/Papers.lean) or the
+modules linked below.
 These are supporting results; the papers' full asymptotic complexity theorems
 are not claimed as formalized.
 
@@ -34,6 +35,12 @@ it then sends coefficientwise border rank to the complex Zariski rank bound
 by testing polynomial vanishing on complex tensors and using continuity on
 the real rank locus.
 
+[`MatrixComplexityLean/AsymptoticCosts.lean`](./MatrixComplexityLean/AsymptoticCosts.lean)
+proves that eventual upper exponent bounds extend to every positive input size.
+It transfers matching upper and lower exponents across two cost reductions when
+the forward overhead exponent is at most the target exponent and the reverse
+overhead exponent is strictly smaller.
+
 [`MatrixComplexityLean/TensorRank.lean`](./MatrixComplexityLean/TensorRank.lean)
 defines a coefficient flattening and proves that its matrix rank is bounded by
 the number of rank-one terms. For matrix multiplication, a selected flattening
@@ -51,7 +58,7 @@ results are currently recorded as source references in
 
 | Paper | Lean theorem | Verified result |
 | --- | --- | --- |
-| Exact Polynomial Attention | [`PolynomialKernelFeatures.polynomial_attention_feature_factorization`](./MatrixComplexityLean/PolynomialKernelFeatures.lean) | Every degree-`d` dot-product kernel has an exact tensor-power feature map, and its weighted batch numerator is the contraction with weighted key features; degree two specializes to the weighted Gram-matrix factorization. |
+| Exact Polynomial Attention | [`ExactPolynomialAttention.selectorReadout_productPairing`](./MatrixComplexityLean/PolynomialAttentionReduction.lean) | One value derivative recovers the denominator and numerator under nonzero weights at the anchor and a nonzero denominator. Set-indicator labels and a kernel of degree at most `k+2` yield the mixed derivative pairing of independent matrix products. The circuit simulation and asymptotic sum inequality remain proof obligations. |
 | Strassen and Tensor Attention | `TensorAttention.tensor_contraction_reorder` | A finite three-way tensor contraction is preserved when the sums are regrouped. |
 | Attention Precision | `AttentionPrecision.softmaxWeight_add_const` | A common score offset leaves softmax weights unchanged. |
 | Preprocessed Softmax Attention | `PreprocessedAttention.normalizedValue_const` | A normalized weighted readout preserves constant value vectors. |
