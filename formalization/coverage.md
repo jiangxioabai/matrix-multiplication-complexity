@@ -154,6 +154,12 @@ combines the finite bound, exact rounding, and inner-exponent continuity
 to establish the asymptotic lower exponent of Theorem 3.1(ii) for the
 structured ambient recurrence. The lower bound holds independently of
 circuit depth.
+[`DeltaRule.batchedDeltaWork_admissible_of_chunkBound`](./MatrixComplexityLean/DeltaUpperCosts.lean)
+proves that the proposed finite chunk costs and quadratic overhead give the
+matching upper work exponent. The module also solves the work and depth
+recurrences for rank blocks and triangular inversion. Constructing the
+division-free circuit that realizes those finite recurrences remains a
+proof obligation.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on

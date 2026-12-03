@@ -22,6 +22,7 @@ import MatrixComplexityLean.DeltaInnerBlocking
 import MatrixComplexityLean.DeltaExponentMonotonicity
 import MatrixComplexityLean.DeltaRankSymmetry
 import MatrixComplexityLean.DeltaLowerExponent
+import MatrixComplexityLean.DeltaUpperCosts
 import MatrixComplexityLean.ArithmeticCircuits
 import MatrixComplexityLean.ArithmeticCircuitDivision
 import MatrixComplexityLean.ArithmeticCircuitOpenDomain
