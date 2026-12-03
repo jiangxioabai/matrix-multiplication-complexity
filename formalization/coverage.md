@@ -145,6 +145,10 @@ rank exponent by at most `δ`. The module proves the input and output
 flattening lower bounds on this exponent and checks that taking the
 infimum of exact power bounds agrees with the definition using positive
 exponent slack.
+[`DeltaRule.poweredOuterRankExponent_eq_longFirst`](./MatrixComplexityLean/DeltaRankSymmetry.lean)
+identifies the exponent at weights `(b,1,b)` with the exponent at the
+paper's weights `(1,b,b)`. The proof rotates the three finite coefficient
+factors without changing the number of rank terms.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
