@@ -183,10 +183,17 @@ same module compiles families of these forms with shared input wires.
 [`Program.standardRegularAt_of_divisionFree`](./MatrixComplexityLean/ArithmeticCircuitDivisionFree.lean)
 proves that the compiled division-free programs are regular on all real
 inputs. Inlining and the linear form compiler preserve that gate class.
+[`Program.exists_arithmeticProgram`](./MatrixComplexityLean/DivisionFreeProgramConversion.lean)
+converts a division-free scalar program into the bilinear algorithms
+circuit representation while preserving all selected output values and
+its arithmetic work bound.
 [`DeltaRule.rectangularBlock_mul_eq_rankProducts`](./MatrixComplexityLean/DeltaRankBlockProducts.lean)
 proves that a rank decomposition computes each output block by
 recombining the smaller products. This is the block identity used in
 the recursive multiplication program.
+[`DeltaRule.rankProductAtDepth_correct`](./MatrixComplexityLean/DeltaRecursiveRankProduct.lean)
+iterates the block identity at every tensor-power depth, including the
+scalar base case.
 [`DeltaRule.Chunk.residualMatrix_mul_residuals`](./MatrixComplexityLean/DeltaChunkEquations.lean)
 identifies the unit lower triangular system for the residuals. The same
 module proves the masked output product and the outgoing state formula.
