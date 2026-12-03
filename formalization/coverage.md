@@ -188,6 +188,11 @@ matching upper work exponent. The module also solves the work and depth
 recurrences for rank blocks and triangular inversion. Constructing the
 division-free circuit that realizes those finite recurrences remains a
 proof obligation.
+[`DeltaRule.scheduledDepth_le`](./MatrixComplexityLean/DeltaScheduleDepth.lean)
+charges the preprocessing depth once on each path through the schedule.
+The same module converts a quadratic-logarithmic preprocessing cost and
+logarithmic depth per state transition to the rounded depth bound in
+Theorem 4.3.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
@@ -237,8 +242,11 @@ additional accumulation per input load.
 [`Source.compileWiredReverse_spec`](./MatrixComplexityLean/VerificationReverseInputWiring.lean)
 checks the reverse program that reuses the existing adjoint wire when each
 input is loaded at most once. Its arithmetic cost is at most five times the
-original cost plus three gates per equality test. Removing repeated input
-loads before applying this construction remains a proof obligation.
+original cost plus three gates per equality test.
+[`Source.exists_exactReverse`](./MatrixComplexityLean/VerificationInputNormalization.lean)
+extends that bound to arbitrary programs by reusing the input registers
+and remapping the equality test operands. It preserves their values and
+directional derivatives, so it also preserves the original reverse output.
 [`coefficientRankAtMost_equalityGradient_mixedDerivative`](./MatrixComplexityLean/VerificationReverseGradient.lean)
 combines the analytic derivative identity with the generated reverse
 program. The mixed derivative tensor for any selected gradient output
