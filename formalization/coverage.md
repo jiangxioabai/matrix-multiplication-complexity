@@ -279,10 +279,17 @@ of the linear tilt of the circuit potential.
 [`definable_coordinateDeriv`](./MatrixComplexityLean/VerificationDefinableDerivative.lean)
 expresses coordinate differentiation by a first-order limit formula.
 The resulting function agrees with the coordinate derivative wherever that
-derivative exists. The proof alone does not give a strip of differentiability.
+derivative exists. Constructing a strip of differentiability remains a
+separate proof obligation.
 [`claimGradient_eq_smul_of_tilted_minimum`](./MatrixComplexityLean/VerificationStationaryGradient.lean)
 identifies the reverse program's claim-coordinate output with `t • v` at
 every interior minimum of the tilted potential on the regular domain.
+[`coefficientRankAtMost_smooth_selection_hessian`](./MatrixComplexityLean/VerificationTiltedRank.lean)
+proves the mixed rank bound for a smooth stationary selection at a nonzero
+tilt scale. Varying the tilt direction makes the output derivative block
+invertible, so applying its inverse preserves the bound `6 * nonlinearCount`.
+The module also proves continuity of the mixed coefficient map within a
+`C²` selection region.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution.
