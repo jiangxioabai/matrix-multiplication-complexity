@@ -31,11 +31,11 @@ minor is an identity matrix. Its determinant gives exact tensor rank at least
 does not prove the papers' asymptotic border-rank lower bounds. General
 arithmetic circuits are still not converted into bilinear decompositions.
 
-An existing Lean development proves the square matrix-multiplication upper
-bound `ω ≤ 9/4` over every field and supplies exact-rank/program interfaces.
-This repository cites that upstream result without importing it into the local
-build. It does not establish the matching lower bound or the thirteen
-paper-specific reductions. Provenance and scope are in
+The upstream OpenAI Lean development proves the exact square and rectangular
+matrix multiplication exponents for formally correct division-free programs
+over every field. It also proves rank bounds that can be applied to the
+paper-specific reductions once their tensor models are connected. These
+results are currently recorded as source references in
 [`upstream.md`](./upstream.md).
 
 | Paper | Lean theorem | Verified result |
@@ -51,7 +51,7 @@ paper-specific reductions. Provenance and scope are in
 | Softmax Sampling | `SoftmaxSampling.minEntropy_expectedTrials_eq_rpow` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; Mathlib's geometric measure formalizes repeated independent retries, giving expected proposal count `n^(1−α)` under the min-entropy cap `n^(-α)`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
 | Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks` | Matrix equality is equivalent to agreement on every basis vector. |
-| Batched Delta-Rule Readouts | `DeltaRule.mixedDifference_bilinear` | A four-corner mixed difference extracts the bilinear coefficient. |
+| Batched Delta-Rule Readouts | [`DeltaRule.recover_independent_products`](./MatrixComplexityLean/DeltaRuleReduction.lean) | The restricted state recurrence tracks the four square-free coefficients. Linear source reparameterization and consecutive mixed readout differences recover the independent matrix products. Analytic key normalization, circuit overhead, and the asymptotic bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
 The separate circuit, border-rank, definable-selection, and exponent arguments

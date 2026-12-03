@@ -4,3 +4,4 @@ import MatrixComplexityLean.PolynomialKernelFeatures
 import MatrixComplexityLean.BilinearAlgorithms
 import MatrixComplexityLean.BorderRank
 import MatrixComplexityLean.TensorRank
+import MatrixComplexityLean.DeltaRuleReduction

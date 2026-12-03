@@ -1,5 +1,30 @@
 # Reused Lean developments
 
+## Exact square and rectangular exponents
+
+The [OpenAI math repository at `3344da59991ed94f9ba711217b29c1d760badfa6`](https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6)
+provides proofs of `OAI.LinearAlgebra.SpectralBooks.square_exponent`,
+`dual_exponent`, and `rectangular_exponent` in its
+[ExactExponent module](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean).
+These theorems give `ω = 9/4`, dual exponent `1/2`, and the rectangular
+formula for formally correct division-free programs over every field. For
+positive weights sorted as `x ≥ y ≥ z`, the formula is
+`x + y + max(0, (x + y) * z − x * y)^2 / (4 * x * y * z)`.
+
+The [rectangular consequences module](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Rectangle/Consequences.lean)
+also provides asymptotic rank and border-rank bounds for weighted rectangular
+matrix multiplication. Its rank model and its hypotheses on the weights
+must be matched when applying these bounds to a paper's reduction.
+
+These are source references. The local Lake build currently checks this
+repository's definitions and reductions, and the upstream theorems have not
+been imported into that build. The upstream source uses Lean 4.34.1 and the
+same Mathlib revision as this repository. Its
+[comparator manifest](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.json)
+maps the specifications to the proof module named above.
+
+## Earlier all-fields upper bound
+
 The focused
 [`matrix-multiplication-all-fields`](https://github.com/selanavot/matrix-multiplication-all-fields)
 Lean project includes a formal proof of the all-fields matrix-multiplication
