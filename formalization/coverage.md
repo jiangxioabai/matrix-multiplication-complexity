@@ -116,6 +116,9 @@ rank bound for a bilinear limit of selected maps with bounded mixed rank.
 It uses two mean value arguments on each rectangle and exact mixed
 differentiation of the bilinear target. Its hypotheses include existence of
 the signed-gap rectangles and pointwise convergence at their corners.
+[`nonempty_signedGapRectangle_of_stabilization`](./MatrixComplexityLean/VerificationSignedRectangle.lean)
+obtains such a closed rectangle at a fixed tilt direction from continuity,
+pointwise eventual signed gaps, and local rectangle regularity.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution. The scalar gradient
