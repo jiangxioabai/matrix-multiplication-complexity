@@ -136,6 +136,12 @@ the signed-gap rectangles and pointwise convergence at their corners.
 [`nonempty_signedGapRectangle_of_stabilization`](./MatrixComplexityLean/VerificationSignedRectangle.lean)
 obtains such a closed rectangle at a fixed tilt direction from continuity,
 pointwise eventual signed gaps, and local rectangle regularity.
+[`nonempty_signedGapRectangle_of_finite_interval_fibers`](./MatrixComplexityLean/VerificationIntervalGapRectangle.lean)
+derives pointwise stabilization when every signed-gap fiber is a finite
+union of intervals or points. This uses the one-variable interval lemma
+in [`VerificationSignStabilization.lean`](./MatrixComplexityLean/VerificationSignStabilization.lean).
+Establishing these finite decompositions for the selected verifier
+minimizers remains a proof obligation.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution.
