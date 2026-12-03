@@ -97,7 +97,7 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 | Softmax Sampling | `SoftmaxSampling.minEntropy_expectedTrials_eq_rpow` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; Mathlib's geometric measure formalizes repeated independent retries, giving expected proposal count `n^(1−α)` under the min-entropy cap `n^(-α)`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
 | Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks`, [`SignDecisionTree.exists_frozen_trace`](./MatrixComplexityLean/VerificationDecisionTree.lean), [`MatrixProductVerification.uniform_limit_of_tilted_minima`](./MatrixComplexityLean/VerificationTiltLimit.lean) | Matrix equality is equivalent to agreement on every basis vector. A finite sign decision tree yields a frozen accepting trace and a compact output neighborhood where its equality residuals characterize the product graph. On compact sets, minimizers of small bounded tilts approach the unique zero of the residual potential uniformly. The count of gates on a full verifier path and the smooth strip selection remain proof obligations. |
-| Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.restrictedReadouts_nonlinearCount_lowerBound`](./MatrixComplexityLean/DeltaProgramReadouts.lean), [`DeltaRule.batchedCoefficientPowers`](./MatrixComplexityLean/DeltaBlockBatching.lean) | Mixed derivatives of the actual normalized readouts recover independent products for every round. A regular scalar program correct on the normalized curves has at least `h * s * p / 2` nonlinear gates. Batching an exact decomposition with `r` terms and `r ≤ q * h` gives `r * q^k` terms for the powered shapes. The active stream correctness and the asymptotic work bounds remain proof obligations. |
+| Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.activeBDR_rectangularExponent_gate_lowerBound`](./MatrixComplexityLean/DeltaExactRankExponent.lean), [`DeltaRule.batchedCoefficientPowers`](./MatrixComplexityLean/DeltaBlockBatching.lean) | Mixed derivatives of the actual normalized readouts recover independent products for every round. Correctness on the active fixed-gate, fixed-norm stream gives the finite gate bound `h * (s^ω - 1) ≤ 2 * nonlinearCount`, with `ω` the exact rank exponent of shape `(N, ceil(N^a), N)` and `s^a ≤ p`. Padding to the original input sizes and the complete asymptotic work and depth bounds remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
 [`DeltaRule.exists_rectangularDecomposition_of_batchedCoefficientPowers`](./MatrixComplexityLean/DeltaRankGrowth.lean)
@@ -115,6 +115,13 @@ on the two-parameter normalized key curves. It gives an exact rectangular
 decomposition at every larger outer size from the program's finite
 nonlinear gate budget. Its hypotheses include regularity at the base point
 and correctness on those curves.
+[`DeltaRule.computesActiveBDROn_satisfies_restriction`](./MatrixComplexityLean/DeltaActiveStreaming.lean)
+proves that correctness on the active fixed-norm, fixed-gate domain suffices
+for those hypotheses. The proof starts from the zero state and uses the
+ordinary Delta update at every active token.
+[`DeltaRule.poweredOuterRankExponent_eq`](./MatrixComplexityLean/DeltaExactRankExponent.lean)
+changes the size parameter from weights `(1, 1/b, 1)` to `(b, 1, b)`,
+including the effects of the ceilings in both directions.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
