@@ -290,6 +290,10 @@ tilt scale. Varying the tilt direction makes the output derivative block
 invertible, so applying its inverse preserves the bound `6 * nonlinearCount`.
 The module also proves continuity of the mixed coefficient map within a
 `C²` selection region.
+[`coefficientRankAtMost_tiltedMinimizer_hessian`](./MatrixComplexityLean/VerificationTiltedMinimizerRank.lean)
+combines stationarity and invertibility for the selected interior minimum
+itself. Its hypotheses are local minimality and regularity, `C²` dependence
+on the input, and differentiability with respect to the full tilt vector.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution.
