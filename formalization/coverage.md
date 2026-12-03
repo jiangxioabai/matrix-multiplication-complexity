@@ -43,6 +43,12 @@ it then sends coefficientwise border rank to the complex Zariski rank bound
 by testing polynomial vanishing on complex tensors and using continuity on
 the real rank locus.
 
+[`coefficientTensorPower_rankAtMost_of_mem_closure`](./MatrixComplexityLean/CoefficientBorderTensorProducts.lean)
+proves that every `d`-fold power of a real coefficient tensor of border
+rank at most `r` has an exact decomposition with at most `(d+1)^D * r^d`
+terms, where `D` is the tensor's original number of coefficients. The
+proof uses the closed span of monomials indexed by coordinate multiplicities.
+
 [`MatrixComplexityLean/CoefficientRankIndex.lean`](./MatrixComplexityLean/CoefficientRankIndex.lean)
 reindexes a finite rank decomposition and pads it with zero terms to the
 specified rank bound. The optional [OpenAI Lean adapter](./upstream/RealBorderBridge.lean)
