@@ -5,3 +5,5 @@ import MatrixComplexityLean.BilinearAlgorithms
 import MatrixComplexityLean.BorderRank
 import MatrixComplexityLean.TensorRank
 import MatrixComplexityLean.DeltaRuleReduction
+import MatrixComplexityLean.ArithmeticCircuits
+import MatrixComplexityLean.AlgebraicBorderRank

@@ -12,24 +12,35 @@ defines finite rank-one decompositions of trilinear forms, the matrix-product
 pairing, proves linearity in each input, and identifies the pairing with
 `∑ i j, (A * B) i j * C i j`. The entrywise algorithm gives tensor rank at most
 `m * p * n`. This verifies the bilinear algorithm model and its basic cubic
-upper bound. It does not establish the papers' border-rank lower bounds or
-convert general arithmetic circuits into bilinear decompositions.
+upper bound.
+
+[`MatrixComplexityLean/ArithmeticCircuits.lean`](./MatrixComplexityLean/ArithmeticCircuits.lean)
+models shared registers in a division-free arithmetic program. The bilinear
+coefficient of each register lies in the linear span of one shared bank of
+products, with at most two products per multiplication gate. A correct
+matrix multiplication program over an infinite integral domain therefore
+gives a tensor rank bound of twice its number of multiplication gates.
 
 [`MatrixComplexityLean/BorderRank.lean`](./MatrixComplexityLean/BorderRank.lean)
 defines border rank as membership in the topological closure of the rank-bounded
 set and proves that exact rank bounds imply the corresponding closure bound.
 It also proves that any continuous scalar invariant vanishing on the rank-`r`
 set vanishes on its topological closure. The closure convention is topological;
-this interface does not identify it with Zariski border rank.
+this interface uses pointwise convergence of trilinear forms.
+
+[`MatrixComplexityLean/AlgebraicBorderRank.lean`](./MatrixComplexityLean/AlgebraicBorderRank.lean)
+transfers this closure bound to the finite coefficient tensor. Over the reals,
+it then sends coefficientwise border rank to the complex Zariski rank bound
+by testing polynomial vanishing on complex tensors and using continuity on
+the real rank locus.
 
 [`MatrixComplexityLean/TensorRank.lean`](./MatrixComplexityLean/TensorRank.lean)
 defines a coefficient flattening and proves that its matrix rank is bounded by
 the number of rank-one terms. For matrix multiplication, a selected flattening
 minor is an identity matrix. Its determinant gives exact tensor rank at least
 `m * n` and, by continuity, topological border rank at least `m * n` when
-`p > 0` over a Hausdorff topological field. This quadratic flattening bound
-does not prove the papers' asymptotic border-rank lower bounds. General
-arithmetic circuits are still not converted into bilinear decompositions.
+`p > 0` over a Hausdorff topological field. The papers' asymptotic border-rank
+bounds require additional arguments.
 
 The upstream OpenAI Lean development proves the exact square and rectangular
 matrix multiplication exponents for formally correct division-free programs
@@ -54,5 +65,6 @@ results are currently recorded as source references in
 | Batched Delta-Rule Readouts | [`DeltaRule.recover_independent_products`](./MatrixComplexityLean/DeltaRuleReduction.lean) | The restricted state recurrence tracks the four square-free coefficients. Linear source reparameterization and consecutive mixed readout differences recover the independent matrix products. Analytic key normalization, circuit overhead, and the asymptotic bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
-The separate circuit, border-rank, definable-selection, and exponent arguments
-remain outside the current Lean development.
+The conversions for circuits with division and analytic gates, the
+paper-specific definable-selection arguments, and most exponent arguments
+remain proof obligations.
