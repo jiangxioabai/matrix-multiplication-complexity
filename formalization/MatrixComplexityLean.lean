@@ -32,5 +32,6 @@ import MatrixComplexityLean.VerificationReverseCompiler
 import MatrixComplexityLean.VerificationUpperBound
 import MatrixComplexityLean.AsymptoticCosts
 import MatrixComplexityLean.AsymptoticGrowth
+import MatrixComplexityLean.VerificationAsymptotic
 import MatrixComplexityLean.KernelInterpolation
 import MatrixComplexityLean.PolynomialAttentionReduction

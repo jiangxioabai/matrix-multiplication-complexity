@@ -154,6 +154,12 @@ compiles any correct division-free matrix product program into a verifier
 with one comparison and `3 * m * p` extra arithmetic gates for an `m × p`
 claimed output. The same module rules out continuous exact Boolean verification
 along a claim line through a correct output and a nonzero incorrect output.
+[`verification_growth_of_finite_bounds`](./MatrixComplexityLean/VerificationAsymptotic.lean)
+absorbs the quadratic overhead and the factor-six lower-bound constant
+into the claimed verification exponent. The same module derives the
+integer ceiling on the gate count from the finite rank inequalities.
+Those inequalities and admissibility of the multiplication exponent are
+explicit hypotheses.
 
 ## Main theorem targets
 
