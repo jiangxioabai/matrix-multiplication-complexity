@@ -55,6 +55,10 @@ proves that eventual upper exponent bounds extend to every positive input size.
 It transfers matching upper and lower exponents across two cost reductions when
 the forward overhead exponent is at most the target exponent and the reverse
 overhead exponent is strictly smaller.
+[`AsymptoticGrowth.lean`](./MatrixComplexityLean/AsymptoticGrowth.lean)
+absorbs fixed multiplicative constants into any positive exponent slack.
+Matching lower and upper exponent bounds then yield a checked expression
+`N^(γ + o(1))` for the eventual cost.
 
 [`MatrixComplexityLean/TensorRank.lean`](./MatrixComplexityLean/TensorRank.lean)
 defines a coefficient flattening and proves that its matrix rank is bounded by
