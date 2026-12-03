@@ -110,6 +110,12 @@ For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComp
 uses the Baire property to make a pointwise eventual signed gap uniform on
 a nonempty open set. This step requires continuous gap functions in the base
 variables and pointwise eventual sign choices.
+[`mem_rankClosure_of_selected_mixed_derivatives`](./MatrixComplexityLean/VerificationBorderLimit.lean)
+proves that fixed signed-gap rectangles force the coefficientwise border
+rank bound for a bilinear limit of selected maps with bounded mixed rank.
+It uses two mean value arguments on each rectangle and exact mixed
+differentiation of the bilinear target. Its hypotheses include existence of
+the signed-gap rectangles and pointwise convergence at their corners.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution. The scalar gradient
