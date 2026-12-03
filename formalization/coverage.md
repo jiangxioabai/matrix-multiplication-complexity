@@ -154,6 +154,12 @@ combines the finite bound, exact rounding, and inner-exponent continuity
 to establish the asymptotic lower exponent of Theorem 3.1(ii) for the
 structured ambient recurrence. The lower bound holds independently of
 circuit depth.
+[`DeltaRule.Chunk.residualMatrix_mul_residuals`](./MatrixComplexityLean/DeltaChunkEquations.lean)
+identifies the unit lower triangular system for the residuals. The same
+module proves the masked output product and the outgoing state formula.
+[`DeltaRule.Chunk.residuals_eq_inverse`](./MatrixComplexityLean/DeltaChunkInverse.lean)
+solves the residual system using its determinant-one inverse and checks
+the two-sided block inverse identity used in the recursive construction.
 [`DeltaRule.batchedDeltaWork_admissible_of_chunkBound`](./MatrixComplexityLean/DeltaUpperCosts.lean)
 proves that the proposed finite chunk costs and quadratic overhead give the
 matching upper work exponent. The module also solves the work and depth
