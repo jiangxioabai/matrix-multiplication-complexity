@@ -139,6 +139,12 @@ multiplies an exact coefficient decomposition by the rank of a length-`q`
 inner product. This allows up to `q` times the original inner dimension
 with unchanged outer dimensions and at most `q` times the rank budget.
 The same module gives the entrywise decomposition for every shape.
+[`DeltaRule.rectangularRankExponent_add_inner`](./MatrixComplexityLean/DeltaExponentMonotonicity.lean)
+shows that increasing the inner size exponent by `δ` increases the
+rank exponent by at most `δ`. The module proves the input and output
+flattening lower bounds on this exponent and checks that taking the
+infimum of exact power bounds agrees with the definition using positive
+exponent slack.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
