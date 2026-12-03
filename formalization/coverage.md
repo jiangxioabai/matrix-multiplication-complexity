@@ -200,9 +200,13 @@ shared parents retain every adjoint contribution.
 [`Source.compileReverse_values`](./MatrixComplexityLean/VerificationReverseCompiler.lean)
 proves that a generated scalar program computes the seeded reverse tape.
 It stays regular on the original program's regular domain and uses at most
-three times its nonlinear gate count. The verified total arithmetic bound
-counts one additional accumulation per input load. The paper's sharper total
-bound remains a proof obligation.
+three times its nonlinear gate count. The general compiler counts one
+additional accumulation per input load.
+[`Source.compileWiredReverse_spec`](./MatrixComplexityLean/VerificationReverseInputWiring.lean)
+checks the reverse program that reuses the existing adjoint wire when each
+input is loaded at most once. Its arithmetic cost is at most five times the
+original cost plus three gates per equality test. Removing repeated input
+loads before applying this construction remains a proof obligation.
 [`coefficientRankAtMost_equalityGradient_mixedDerivative`](./MatrixComplexityLean/VerificationReverseGradient.lean)
 combines the analytic derivative identity with the generated reverse
 program. The mixed derivative tensor for any selected gradient output
