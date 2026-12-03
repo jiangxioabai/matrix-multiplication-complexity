@@ -96,7 +96,7 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 | Batched Top-1 Prediction | `BatchedTop1.batched_orthant_reduction` | Entrywise `AB ≤ Z` is equivalent to every anchor winning under least-index tie breaking. |
 | Softmax Sampling | `SoftmaxSampling.minEntropy_expectedTrials_eq_rpow` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; Mathlib's geometric measure formalizes repeated independent retries, giving expected proposal count `n^(1−α)` under the min-entropy cap `n^(-α)`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
-| Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks`, [`SignDecisionTree.exists_frozen_trace`](./MatrixComplexityLean/VerificationDecisionTree.lean), [`MatrixProductVerification.uniform_limit_of_tilted_minima`](./MatrixComplexityLean/VerificationTiltLimit.lean) | Matrix equality is equivalent to agreement on every basis vector. A finite sign decision tree yields a frozen accepting trace and a compact output neighborhood where its equality residuals characterize the product graph. On compact sets, minimizers of small bounded tilts approach the unique zero of the residual potential uniformly. The count of gates on a full verifier path and the smooth strip selection remain proof obligations. |
+| Matrix Product Verification | [`ArithmeticDecisionTree.exists_frozen_arithmetic_path`](./MatrixComplexityLean/VerificationArithmeticPaths.lean), [`Program.fderiv_equalityPotential_apply`](./MatrixComplexityLean/VerificationReverseGradient.lean), [`MatrixProductVerification.uniform_limit_of_tilted_minima`](./MatrixComplexityLean/VerificationTiltLimit.lean) | A finite exact arithmetic decision tree yields a regular accepting path whose comparison residuals characterize the product graph in a compact output neighborhood. The path retains the tree's nonlinear and comparison cost bounds. The compiled reverse circuit gives the actual Fréchet derivative of the residual potential. Smooth strip selection remains a proof obligation. |
 | Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.ambientBDR_rectangularExponent_gate_lowerBound`](./MatrixComplexityLean/DeltaAmbientRestriction.lean), [`DeltaRule.batchedCoefficientPowers`](./MatrixComplexityLean/DeltaBlockBatching.lean) | Mixed derivatives of the normalized readouts recover independent products for every round. Correctness on the padded fixed-gate, fixed-norm stream gives the finite gate bound `h * (s^ω - 1) ≤ 2 * nonlinearCount`, with `ω` the exact rank exponent of shape `(N, ceil(N^a), N)` and `s^a ≤ p`. The dimensions can include extra state coordinates, value channels and trailing tokens. The asymptotic size choices and matching work–depth upper bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
@@ -156,8 +156,11 @@ proves that a generated scalar program computes the seeded reverse tape.
 It stays regular on the original program's regular domain and uses at most
 three times its nonlinear gate count. The verified total arithmetic bound
 counts one additional accumulation per input load. The paper's sharper total
-bound and the analytic identification of the generated gradient remain proof
-obligations.
+bound remains a proof obligation.
+[`coefficientRankAtMost_equalityGradient_mixedDerivative`](./MatrixComplexityLean/VerificationReverseGradient.lean)
+combines the analytic derivative identity with the generated reverse
+program. The mixed derivative tensor for any selected gradient output
+coordinates has rank at most six times the path's nonlinear gate count.
 [`gradientDerivative_bijective_of_stationary_selection`](./MatrixComplexityLean/VerificationTiltDerivatives.lean)
 proves invertibility of the output derivative for a differentiable stationary
 selection at nonzero tilt scale. The same module differentiates stationarity
