@@ -9,10 +9,10 @@ are not claimed as formalized.
 
 [`MatrixComplexityLean/BilinearAlgorithms.lean`](./MatrixComplexityLean/BilinearAlgorithms.lean)
 defines finite rank-one decompositions of trilinear forms, the matrix-product
-pairing, and proves that the entrywise algorithm gives tensor rank at most
-`m * p * n`. This verifies the bilinear algorithm model and its basic cubic
-upper bound. It does not establish the papers' border-rank lower bounds or
-convert general arithmetic circuits into bilinear decompositions.
+pairing, proves linearity in each input, and shows the entrywise algorithm gives
+tensor rank at most `m * p * n`. This verifies the bilinear algorithm model and
+its basic cubic upper bound. It does not establish the papers' border-rank lower
+bounds or convert general arithmetic circuits into bilinear decompositions.
 
 An existing Lean development proves the square matrix-multiplication upper
 bound `ω ≤ 9/4` over every field and supplies exact-rank/program interfaces.

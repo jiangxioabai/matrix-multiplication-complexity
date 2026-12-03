@@ -45,6 +45,41 @@ theorem matrixProductPairing_expanded {m n p : ℕ}
       ∑ i : Fin m, ∑ j : Fin p, ∑ k : Fin n, A i k * B k j * C i j := by
   simp [matrixProductPairing, Fintype.sum_prod_type]
 
+@[simp] theorem matrixProductPairing_add_left {m n p : ℕ}
+    (A A' : Mat m n K) (B : Mat n p K) (C : Mat m p K) :
+    matrixProductPairing (A + A') B C =
+      matrixProductPairing A B C + matrixProductPairing A' B C := by
+  simp [matrixProductPairing, add_mul, Finset.sum_add_distrib]
+
+@[simp] theorem matrixProductPairing_add_right {m n p : ℕ}
+    (A : Mat m n K) (B B' : Mat n p K) (C : Mat m p K) :
+    matrixProductPairing A (B + B') C =
+      matrixProductPairing A B C + matrixProductPairing A B' C := by
+  simp [matrixProductPairing, mul_add, add_mul, Finset.sum_add_distrib]
+
+@[simp] theorem matrixProductPairing_add_output {m n p : ℕ}
+    (A : Mat m n K) (B : Mat n p K) (C C' : Mat m p K) :
+    matrixProductPairing A B (C + C') =
+      matrixProductPairing A B C + matrixProductPairing A B C' := by
+  simp [matrixProductPairing, mul_add, Finset.sum_add_distrib]
+
+theorem matrixProductPairing_smul_left {m n p : ℕ} (a : K)
+    (A : Mat m n K) (B : Mat n p K) (C : Mat m p K) :
+    matrixProductPairing (a • A) B C = a • matrixProductPairing A B C := by
+  simp [matrixProductPairing, smul_eq_mul, ← Finset.mul_sum, mul_assoc]
+
+theorem matrixProductPairing_smul_right {m n p : ℕ} (a : K)
+    (A : Mat m n K) (B : Mat n p K) (C : Mat m p K) :
+    matrixProductPairing A (a • B) C = a • matrixProductPairing A B C := by
+  simp [matrixProductPairing, smul_eq_mul, ← Finset.mul_sum,
+    mul_left_comm, mul_comm]
+
+theorem matrixProductPairing_smul_output {m n p : ℕ} (a : K)
+    (A : Mat m n K) (B : Mat n p K) (C : Mat m p K) :
+    matrixProductPairing A B (a • C) = a • matrixProductPairing A B C := by
+  simp [matrixProductPairing, smul_eq_mul, ← Finset.mul_sum,
+    mul_left_comm, mul_comm]
+
 /-- A decomposition of a trilinear map into a finite set of rank-one terms. -/
 structure Decomposition {m n p : ℕ}
     (T : Mat m n K → Mat n p K → Mat m p K → K)
