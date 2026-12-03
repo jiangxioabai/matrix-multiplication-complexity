@@ -210,7 +210,8 @@ Theorem 4.3.
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
 a nonempty open set. This step requires continuous gap functions in the base
-variables and pointwise eventual sign choices.
+variables and pointwise eventual sign choices. The tail version only
+requires continuity for tilt values in the chosen positive-side tails.
 [`mem_rankClosure_of_selected_mixed_derivatives`](./MatrixComplexityLean/VerificationBorderLimit.lean)
 proves that fixed signed-gap rectangles force the coefficientwise border
 rank bound for a bilinear limit of selected maps with bounded mixed rank.

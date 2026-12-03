@@ -66,7 +66,7 @@ noncomputable def signedGapSign (positive : Bool) : ℝ := if positive then 1 el
 /-- A positive fixed signed gap can be obtained on a coordinate rectangle when each point
 eventually keeps one signed coefficient gap. The hypotheses give continuity of the mixed
 coefficients on the open domain and eventual regularity on its closed coordinate rectangles. -/
-theorem nonempty_signedGapRectangle_of_stabilization
+theorem nonempty_signedGapRectangle_of_stabilization_on_tails
     [Finite I] [Finite J] [Finite L] [TopologicalSpace V]
     [BaireSpace ((I → ℝ) × ((J → ℝ) × V))]
     (error : (I → ℝ) → (J → ℝ) → V → T → L → ℝ)
@@ -74,7 +74,7 @@ theorem nonempty_signedGapRectangle_of_stabilization
     {P : Set ((I → ℝ) × ((J → ℝ) × V))} (hP : IsOpen P) (hPne : P.Nonempty)
     (hPbox : P ⊆ X ×ˢ (Y ×ˢ W)) (tails : ℕ → Set T) (htails : ∀ n, tails n ∈ l)
     (ε : ℝ) (hε : 0 < ε)
-    (hcontinuous : ∀ e t, Continuous fun p : P =>
+    (hcontinuous : ∀ e n, ∀ t ∈ tails n, Continuous fun p : P =>
       mixedError error p.val.1 p.val.2.1 p.val.2.2 t e)
     (hstable : ∀ p : P, ∃ (e : I × (J × L)) (s : Bool) (n : ℕ),
       ∀ t ∈ tails n, ε ≤ signedGapSign s *
@@ -91,8 +91,8 @@ theorem nonempty_signedGapRectangle_of_stabilization
   let _ : Nonempty P := ⟨⟨p, hp⟩⟩
   let gap (es : (I × (J × L)) × Bool) (t : T) (p : P) : ℝ :=
     signedGapSign es.2 * mixedError error p.val.1 p.val.2.1 p.val.2.2 t es.1
-  obtain ⟨⟨e, s⟩, n, U, hU, hUne, hbound⟩ := exists_open_uniform_signed_gap tails gap ε
-    (fun es t => continuous_const.mul (hcontinuous es.1 t)) (by
+  obtain ⟨⟨e, s⟩, n, U, hU, hUne, hbound⟩ := exists_open_uniform_signed_gap_on_tails tails gap ε
+    (fun es n t ht => continuous_const.mul (hcontinuous es.1 n t ht)) (by
       intro p
       obtain ⟨e, s, n, hs⟩ := hstable p
       exact ⟨(e, s), n, hs⟩)
@@ -136,5 +136,31 @@ theorem nonempty_signedGapRectangle_of_stabilization
   change ε ≤ signedGapSign s * mixedError error q.val.1 q.val.2.1 q.val.2.2 t e at hgap
   rw [hval] at hgap
   exact hgap
+
+/-- The signed gap rectangle principle with continuity for every parameter.
+The tail version also applies when smoothness is only known close to the
+boundary of the parameter domain. -/
+theorem nonempty_signedGapRectangle_of_stabilization
+    [Finite I] [Finite J] [Finite L] [TopologicalSpace V]
+    [BaireSpace ((I → ℝ) × ((J → ℝ) × V))]
+    (error : (I → ℝ) → (J → ℝ) → V → T → L → ℝ)
+    (X : Set (I → ℝ)) (Y : Set (J → ℝ)) (W : Set V) {l : Filter T}
+    {P : Set ((I → ℝ) × ((J → ℝ) × V))} (hP : IsOpen P) (hPne : P.Nonempty)
+    (hPbox : P ⊆ X ×ˢ (Y ×ˢ W)) (tails : ℕ → Set T) (htails : ∀ n, tails n ∈ l)
+    (ε : ℝ) (hε : 0 < ε)
+    (hcontinuous : ∀ e t, Continuous fun p : P =>
+      mixedError error p.val.1 p.val.2.1 p.val.2.2 t e)
+    (hstable : ∀ p : P, ∃ (e : I × (J × L)) (s : Bool) (n : ℕ),
+      ∀ t ∈ tails n, ε ≤ signedGapSign s *
+        mixedError error p.val.1 p.val.2.1 p.val.2.2 t e)
+    (hregular : ∀ (e : I × (J × L)) (s : Bool) (x : I → ℝ) (y : J → ℝ) (v : V)
+      (a b c d : ℝ), a < b → c < d →
+      (∀ u ∈ Icc a b, ∀ w ∈ Icc c d,
+        (Function.update x e.1 u, Function.update y e.2.1 w, v) ∈ P) →
+      ∀ᶠ t in l, RectangleRegular
+        (fun u w => signedGapSign s * coordinateSlice error e x y v t u w) a b c d) :
+    Nonempty (SignedGapRectangle error X Y W l) :=
+  nonempty_signedGapRectangle_of_stabilization_on_tails error X Y W hP hPne hPbox
+    tails htails ε hε (fun e _ t _ => hcontinuous e t) hstable hregular
 
 end MatrixComplexity.MatrixProductVerification
