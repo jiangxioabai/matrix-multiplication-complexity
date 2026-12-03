@@ -26,6 +26,9 @@ gives a tensor rank bound of twice its number of multiplication gates.
 proves the corresponding rank bound with division. It counts each
 multiplication or division gate once and assumes a regular base point and
 symbolic correctness after clearing denominators in two scaling variables.
+[`MatrixComplexityLean/ArithmeticCircuitOpenDomain.lean`](./MatrixComplexityLean/ArithmeticCircuitOpenDomain.lean)
+derives that symbolic correctness over the reals from correct pointwise
+evaluation with nonzero denominators on a nonempty open set.
 
 [`MatrixComplexityLean/BorderRank.lean`](./MatrixComplexityLean/BorderRank.lean)
 defines border rank as membership in the topological closure of the rank-bounded
@@ -39,6 +42,13 @@ transfers this closure bound to the finite coefficient tensor. Over the reals,
 it then sends coefficientwise border rank to the complex Zariski rank bound
 by testing polynomial vanishing on complex tensors and using continuity on
 the real rank locus.
+
+[`MatrixComplexityLean/CoefficientRankIndex.lean`](./MatrixComplexityLean/CoefficientRankIndex.lean)
+reindexes a finite rank decomposition and pads it with zero terms to the
+specified rank bound. The optional [OpenAI Lean adapter](./upstream/RealBorderBridge.lean)
+uses this result to pass from real coefficientwise border rank to the
+upstream complex geometric border rank, including for the rectangular
+matrix-product tensor with its coordinate order made explicit.
 
 [`MatrixComplexityLean/AsymptoticCosts.lean`](./MatrixComplexityLean/AsymptoticCosts.lean)
 proves that eventual upper exponent bounds extend to every positive input size.
@@ -54,12 +64,19 @@ minor is an identity matrix. Its determinant gives exact tensor rank at least
 `p > 0` over a Hausdorff topological field. The papers' asymptotic border-rank
 bounds require additional arguments.
 
+[`MatrixComplexityLean/CircuitLowerBounds.lean`](./MatrixComplexityLean/CircuitLowerBounds.lean)
+combines the circuit rank bounds with the flattening. The arithmetic gate
+count of a correct division-free circuit, or the multiplication and division
+count of a regular, symbolically correct circuit, is at least half the
+dimension of the left input when there is at least one output column.
+
 The upstream OpenAI Lean development proves the exact square and rectangular
 matrix multiplication exponents for formally correct division-free programs
 over every field. It also proves rank bounds that can be applied to the
-paper-specific reductions once their tensor models are connected. These
-results are currently recorded as source references in
-[`upstream.md`](./upstream.md).
+paper-specific reductions once their tensor models are connected. The adapter
+connects the border-rank definitions. Deriving the papers' exponent statements
+from the upstream cost and rank theorems remains a separate proof obligation.
+The pinned revision and adapter verification command are in [`upstream.md`](./upstream.md).
 
 | Paper | Lean theorem | Verified result |
 | --- | --- | --- |
@@ -73,10 +90,9 @@ results are currently recorded as source references in
 | Batched Top-1 Prediction | `BatchedTop1.batched_orthant_reduction` | Entrywise `AB ≤ Z` is equivalent to every anchor winning under least-index tie breaking. |
 | Softmax Sampling | `SoftmaxSampling.minEntropy_expectedTrials_eq_rpow` | A uniform rejection proposal with a valid atom cap has the exact target law conditioned on acceptance; Mathlib's geometric measure formalizes repeated independent retries, giving expected proposal count `n^(1−α)` under the min-entropy cap `n^(-α)`. The conditional OV lower bound remains unformalized. |
 | Ridge Prediction | `RidgePrediction.ridgeCoefficient_solves_normal_equation` | The one-feature ridge coefficient solves the regularized normal equation. |
-| Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks` | Matrix equality is equivalent to agreement on every basis vector. |
-| Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean) | Starting from the loaded state in the active dimensions, mixed derivatives of the actual normalized readouts recover each independent matrix product for the first and every later round. The perturbed keys satisfy the norm constraint. Input padding, circuit overhead, and the asymptotic bound remain proof obligations. |
+| Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks`, [`MatrixProductVerification.exists_frozen_trace_product_neighborhood`](./MatrixComplexityLean/VerificationSignTrace.lean), [`MatrixProductVerification.uniform_limit_of_tilted_minima`](./MatrixComplexityLean/VerificationTiltLimit.lean) | Matrix equality is equivalent to agreement on every basis vector. A finite sound cover by accepting signed traces yields an open patch and a compact output neighborhood where the residuals characterize the product graph. On compact sets, minimizers of small bounded tilts approach the unique zero of the residual potential uniformly. The extraction of those traces and the smooth strip selection remain proof obligations. |
+| Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.mixedReadout_sharedProducts_lowerBound`](./MatrixComplexityLean/DeltaBilinearReduction.lean), [`DeltaRule.amortized_rank_lowerBound_of_recurrence`](./MatrixComplexityLean/DeltaAmortizedRank.lean) | Mixed derivatives of the actual normalized readouts recover each independent matrix product for every round, with norm-valid perturbed keys. Linear encoding and decoding of a finite readout transfer a shared product bank to the independent products, giving at least `h * s * p` terms. The amortized inequality follows from a block recurrence and power lower bound. Extraction of the bank from the circuit, the block recurrence, and its power lower bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
-The passage from open-domain correctness to symbolic correctness, the
-simulation of analytic gates, the paper-specific definable-selection
+The simulation of analytic gates, the paper-specific definable-selection
 arguments, and most exponent arguments remain proof obligations.
