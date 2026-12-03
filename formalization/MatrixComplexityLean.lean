@@ -17,6 +17,7 @@ import MatrixComplexityLean.AlgebraicBorderRank
 import MatrixComplexityLean.CoefficientRankIndex
 import MatrixComplexityLean.VerificationSignTrace
 import MatrixComplexityLean.VerificationTiltLimit
+import MatrixComplexityLean.VerificationGapSelection
 import MatrixComplexityLean.AsymptoticCosts
 import MatrixComplexityLean.KernelInterpolation
 import MatrixComplexityLean.PolynomialAttentionReduction

@@ -96,6 +96,11 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 | Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.mixedReadout_sharedProducts_lowerBound`](./MatrixComplexityLean/DeltaBilinearReduction.lean), [`DeltaRule.amortized_rank_lowerBound_of_recurrence`](./MatrixComplexityLean/DeltaAmortizedRank.lean) | Mixed derivatives of the actual normalized readouts recover each independent matrix product for every round, with norm-valid perturbed keys. Linear encoding and decoding of a finite readout transfer a shared product bank to the independent products, giving at least `h * s * p` terms. The amortized inequality follows from a block recurrence and power lower bound. Extraction of the bank from the circuit, the block recurrence, and its power lower bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
 
+For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
+uses the Baire property to make a pointwise eventual signed gap uniform on
+a nonempty open set. This step requires continuous gap functions in the base
+variables and pointwise eventual sign choices.
+
 ## Main theorem targets
 
 | Main result to verify | Source |
