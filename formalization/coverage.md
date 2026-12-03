@@ -48,6 +48,11 @@ proves that every `d`-fold power of a real coefficient tensor of border
 rank at most `r` has an exact decomposition with at most `(d+1)^D * r^d`
 terms, where `D` is the tensor's original number of coefficients. The
 proof uses the closed span of monomials indexed by coordinate multiplicities.
+[`DeltaRule.rectangularRankExponent_powerLowerBound`](./MatrixComplexityLean/RectangularRankPowerLimit.lean)
+absorbs the polynomial overhead in the power level. If the exact rank at
+every powered shape has a polynomial factor times `r^d`, then the base
+outer side `s` satisfies `s^ω ≤ r` for the corresponding rectangular
+rank exponent.
 
 [`MatrixComplexityLean/CoefficientRankIndex.lean`](./MatrixComplexityLean/CoefficientRankIndex.lean)
 reindexes a finite rank decomposition and pads it with zero terms to the
