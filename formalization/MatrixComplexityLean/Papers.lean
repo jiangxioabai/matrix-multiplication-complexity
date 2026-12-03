@@ -3,6 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -357,6 +358,75 @@ theorem minEntropy_atom_bound {n : Nat} (p : Fin n → ℝ) (α V : ℝ)
     have hexp : Real.exp (Real.log (p i)) ≤ Real.exp (-α * Real.log V) :=
       Real.exp_le_exp.mpr hlog
     rwa [Real.exp_log hp] at hexp
+
+/-- The one-trial joint mass of proposing token `i` uniformly and accepting it
+with probability `p i / cap`. -/
+def rejectionAcceptedMass {n : Nat} (p : Fin n → ℝ) (cap : ℝ) (i : Fin n) : ℝ :=
+  p i / ((n : ℝ) * cap)
+
+/-- Total probability that one uniform rejection-sampling proposal is accepted. -/
+def rejectionSuccessMass {n : Nat} (p : Fin n → ℝ) (cap : ℝ) : ℝ :=
+  ∑ i : Fin n, rejectionAcceptedMass p cap i
+
+theorem rejectionSuccessMass_eq_one_div {n : Nat} (p : Fin n → ℝ) (cap : ℝ)
+    (hsum : (∑ i : Fin n, p i) = 1) :
+    rejectionSuccessMass p cap = 1 / ((n : ℝ) * cap) := by
+  unfold rejectionSuccessMass rejectionAcceptedMass
+  calc
+    (∑ i : Fin n, p i / ((n : ℝ) * cap)) =
+        (∑ i : Fin n, p i) / ((n : ℝ) * cap) := (Finset.sum_div _ _ _).symm
+    _ = 1 / ((n : ℝ) * cap) := by rw [hsum]
+
+/-- Conditioning on acceptance gives exactly the target probability vector. -/
+theorem rejectionConditionalLaw {n : Nat} (p : Fin n → ℝ) (cap : ℝ)
+    (hcap : 0 < cap) (hn : 0 < n)
+    (hsum : (∑ i : Fin n, p i) = 1) :
+    ∀ i, rejectionAcceptedMass p cap i / rejectionSuccessMass p cap = p i := by
+  have hden : (n : ℝ) * cap ≠ 0 :=
+    ne_of_gt (mul_pos (Nat.cast_pos.mpr hn) hcap)
+  rw [rejectionSuccessMass_eq_one_div p cap hsum]
+  intro i
+  unfold rejectionAcceptedMass
+  field_simp [hden]
+
+/-- The cap condition makes every rejection-sampling acceptance probability
+valid, since it lies in `[0,1]`. -/
+theorem rejectionAcceptanceProbability_le_one {n : Nat} (p : Fin n → ℝ)
+    (cap : ℝ) (hcap : 0 < cap) (hupper : ∀ i, p i ≤ cap) :
+    ∀ i, p i / cap ≤ 1 := by
+  intro i
+  calc
+    p i / cap ≤ cap / cap :=
+      div_le_div_of_nonneg_right (hupper i) (le_of_lt hcap)
+    _ = 1 := div_self (ne_of_gt hcap)
+
+/-- The min-entropy atom bound is the usual inverse-power cap. -/
+theorem minEntropy_atom_bound_rpow {n : Nat} (p : Fin n → ℝ) (α V : ℝ)
+    (hV : 0 < V) (hmin : MinEntropyPromise p α V) :
+    ∀ i, p i ≤ V ^ (-α) := by
+  intro i
+  calc
+    p i ≤ Real.exp (-α * Real.log V) := minEntropy_atom_bound p α V hmin i
+    _ = Real.exp (Real.log V * -α) := by congr 1; ring
+    _ = V ^ (-α) := by rw [Real.rpow_def_of_pos hV]
+
+/-- The min-entropy cap gives valid acceptance probabilities for every token. -/
+theorem minEntropy_rejectionAcceptanceProbability_le_one {n : Nat}
+    (p : Fin n → ℝ) (α V : ℝ) (hV : 0 < V)
+    (hmin : MinEntropyPromise p α V) :
+    ∀ i, p i / V ^ (-α) ≤ 1 := by
+  exact rejectionAcceptanceProbability_le_one p (V ^ (-α))
+    (Real.rpow_pos_of_pos hV _)
+    (minEntropy_atom_bound_rpow p α V hV hmin)
+
+/-- With inverse-power cap `V^(-α)`, the reciprocal success-mass scale is
+`V^(1-α)`, the exponent appearing in the sampling upper bound. -/
+theorem rejectionTrialScale_eq_rpow {α V : ℝ} (hV : 0 < V) :
+    V * V ^ (-α) = V ^ (1 - α) := by
+  calc
+    V * V ^ (-α) = V ^ (1 : ℝ) * V ^ (-α) := by simp
+    _ = V ^ ((1 : ℝ) + (-α)) := (Real.rpow_add hV _ _).symm
+    _ = V ^ (1 - α) := by congr 1
 
 end SoftmaxSampling
 
