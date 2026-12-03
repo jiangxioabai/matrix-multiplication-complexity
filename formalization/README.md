@@ -2,8 +2,10 @@
 
 This Lean project verifies one central mathematical component from each of the
 13 papers indexed on the [research website](https://jiangxioabai.github.io/matrix-multiplication-complexity/).
-The per-paper theorem statements and proofs are in
+The per-paper theorem statements and proofs are primarily in
 [Papers.lean](./MatrixComplexityLean/Papers.lean), grouped by paper namespace.
+The expanded quadratic-attention Gram factorization is in
+[ExactPolynomialAttention.lean](./MatrixComplexityLean/ExactPolynomialAttention.lean).
 The shared finite bilinear-algorithm model and entrywise matrix-product
 decomposition are in
 [BilinearAlgorithms.lean](./MatrixComplexityLean/BilinearAlgorithms.lean).

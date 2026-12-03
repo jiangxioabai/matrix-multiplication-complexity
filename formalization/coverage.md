@@ -40,7 +40,7 @@ paper-specific reductions. Provenance and scope are in
 
 | Paper | Lean theorem | Verified result |
 | --- | --- | --- |
-| Exact Polynomial Attention | `ExactPolynomialAttention.quadratic_kernel_feature_identity` | The quadratic Taylor kernel equals the inner product of its tensor feature maps. |
+| Exact Polynomial Attention | [`ExactPolynomialAttention.quadratic_attention_gram_factorization`](./MatrixComplexityLean/ExactPolynomialAttention.lean) | A batch-weighted quadratic-kernel readout is exactly a quadratic form in the weighted key Gram matrix, exposing the rectangular matrix product used by the quadratic-attention algorithm. |
 | Strassen and Tensor Attention | `TensorAttention.tensor_contraction_reorder` | A finite three-way tensor contraction is preserved when the sums are regrouped. |
 | Attention Precision | `AttentionPrecision.softmaxWeight_add_const` | A common score offset leaves softmax weights unchanged. |
 | Preprocessed Softmax Attention | `PreprocessedAttention.normalizedValue_const` | A normalized weighted readout preserves constant value vectors. |
