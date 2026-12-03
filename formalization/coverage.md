@@ -182,6 +182,9 @@ module proves the masked output product and the outgoing state formula.
 [`DeltaRule.Chunk.residuals_eq_inverse`](./MatrixComplexityLean/DeltaChunkInverse.lean)
 solves the residual system using its determinant-one inverse and checks
 the two-sided block inverse identity used in the recursive construction.
+[`DeltaRule.chunkProductRankAtMost`](./MatrixComplexityLean/DeltaChunkShapes.lean)
+checks that every product shape in the chunk fits the common rectangular
+rank budget for `(m, d, m)`, using a cyclic rotation for the outgoing state.
 [`DeltaRule.batchedDeltaWork_admissible_of_chunkBound`](./MatrixComplexityLean/DeltaUpperCosts.lean)
 proves that the proposed finite chunk costs and quadratic overhead give the
 matching upper work exponent. The module also solves the work and depth
