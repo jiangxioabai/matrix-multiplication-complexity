@@ -159,6 +159,10 @@ union of intervals or points. This uses the one-variable interval lemma
 in [`VerificationSignStabilization.lean`](./MatrixComplexityLean/VerificationSignStabilization.lean).
 Establishing these finite decompositions for the selected verifier
 minimizers remains a proof obligation.
+[`exists_open_uniform_firstBand`](./MatrixComplexityLean/VerificationCylindricalStrip.lean)
+extracts a uniform positive strip from a finite cylindrical decomposition
+above an open base cell. The statement assumes the given sections and
+bands are compatible with the zero-tilt boundary.
 [`Tape.dot_reverse_seed`](./MatrixComplexityLean/VerificationReverseChain.lean)
 proves the seeded reverse chain rule on a scalar tape. Repeated loads and
 shared parents retain every adjoint contribution.
