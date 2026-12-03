@@ -134,6 +134,11 @@ module proves lower exponents `b` for the active side and `1-b` for the
 number of complete rounds, and shows that any fixed inner exponent
 strictly below `1/b` fits. Its finite-to-asymptotic transfer absorbs the
 one lost rank term per round.
+[`DeltaRule.enlargeInnerCoefficients`](./MatrixComplexityLean/DeltaInnerBlocking.lean)
+multiplies an exact coefficient decomposition by the rank of a length-`q`
+inner product. This allows up to `q` times the original inner dimension
+with unchanged outer dimensions and at most `q` times the rank budget.
+The same module gives the entrywise decomposition for every shape.
 
 For matrix product verification, [`exists_open_uniform_signed_gap`](./MatrixComplexityLean/VerificationGapSelection.lean)
 uses the Baire property to make a pointwise eventual signed gap uniform on
