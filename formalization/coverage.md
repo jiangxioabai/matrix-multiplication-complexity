@@ -78,6 +78,8 @@ connects the border-rank definitions. Deriving the papers' exponent statements
 from the upstream cost and rank theorems remains a separate proof obligation.
 The pinned revision and adapter verification command are in [`upstream.md`](./upstream.md).
 
+## Paper results
+
 | Paper | Lean theorem | Verified result |
 | --- | --- | --- |
 | Exact Polynomial Attention | [`ExactPolynomialAttention.exists_kernel_change_weights`](./MatrixComplexityLean/KernelInterpolation.lean), [`ExactPolynomialAttention.selectorReadout_productPairing`](./MatrixComplexityLean/PolynomialAttentionReduction.lean) | A value derivative recovers the numerator and denominator when the anchor weight and denominator are nonzero. Interpolation replaces the kernel with a fixed linear combination of scaled readouts. Set-indicator labels and a kernel of degree at most `k+2` yield the mixed derivative pairing of independent matrix products. Circuit simulation and the asymptotic sum inequality remain proof obligations. |
@@ -93,6 +95,24 @@ The pinned revision and adapter verification command are in [`upstream.md`](./up
 | Matrix Product Verification | `MatrixProductVerification.matrixProduct_eq_iff_basis_checks`, [`MatrixProductVerification.exists_frozen_trace_product_neighborhood`](./MatrixComplexityLean/VerificationSignTrace.lean), [`MatrixProductVerification.uniform_limit_of_tilted_minima`](./MatrixComplexityLean/VerificationTiltLimit.lean) | Matrix equality is equivalent to agreement on every basis vector. A finite sound cover by accepting signed traces yields an open patch and a compact output neighborhood where the residuals characterize the product graph. On compact sets, minimizers of small bounded tilts approach the unique zero of the residual potential uniformly. The extraction of those traces and the smooth strip selection remain proof obligations. |
 | Batched Delta-Rule Readouts | [`DeltaRule.analyticReadoutInOrder_recovers_product`](./MatrixComplexityLean/DeltaAnalyticBridge.lean), [`DeltaRule.mixedReadout_sharedProducts_lowerBound`](./MatrixComplexityLean/DeltaBilinearReduction.lean), [`DeltaRule.amortized_rank_lowerBound_of_recurrence`](./MatrixComplexityLean/DeltaAmortizedRank.lean) | Mixed derivatives of the actual normalized readouts recover each independent matrix product for every round, with norm-valid perturbed keys. Linear encoding and decoding of a finite readout transfer a shared product bank to the independent products, giving at least `h * s * p` terms. The amortized inequality follows from a block recurrence and power lower bound. Extraction of the bank from the circuit, the block recurrence, and its power lower bound remain proof obligations. |
 | Per-Example Gradient Clipping | `PerExampleGradientClipping.norm_clipVector_le` | Norm clipping never returns a vector longer than its threshold. |
+
+## Main theorem targets
+
+| Main result to verify | Source |
+| --- | --- |
+| Polynomial attention quadratic exponent, degree-dependent lower bound, and matching evaluation bounds where stated | [Theorems 4.1, 5.3 and 6.1 and Corollary 6.3](../preprints/exact-polynomial-attention/paper.pdf) |
+| Strassen attention square exponent and tensor attention circuit bounds | [Theorems 3.1, 3.2, 4.5 and 5.1 and Corollary 3.3](../preprints/strassen-and-tensor-attention/paper.pdf) |
+| Approximate attention precision regimes and finite border-size bound | [Theorems 3.1–3.3, 4.1 and 4.2](../preprints/arbitrarily-accurate-softmax-attention/paper.pdf) |
+| Generic-key preprocessed attention lower bound and online variants | [Theorems 2.2, 6.1 and 6.2](../preprints/preprocessed-softmax-attention/paper.pdf) |
+| Transformer cache update reduction and update exponents | [Theorems 1.1 and 1.2](../preprints/exact-transformer-cache-updates/paper.pdf) |
+| Attention backpropagation memory–recomputation exponent | [Theorem 2.2](../preprints/memory-recomputation-attention/paper.pdf) |
+| Square and rectangular I/O bounds for attention and matrix multiplication | [Theorems 2.4–2.6](../preprints/unrestricted-attention-io/paper.pdf) |
+| Batched Top-1 circuit lower bounds, width dependence, and comparison count | [Theorems 4.1, 5.1 and 5.3](../preprints/exact-batched-top1/paper.pdf) |
+| Min-entropy sampling upper bound and conditional lower bound | [Theorem 2.2](../preprints/softmax-sampling-min-entropy/paper.pdf) |
+| Ridge prediction exponent and equivalences at square width | [Theorem 6.2 and Corollary 6.5](../preprints/exact-ridge-prediction/paper.pdf) |
+| Deterministic verification border-rank bound and arithmetic exponent | [Theorems 3.1 and 4.1](../preprints/deterministic-matrix-product-verification/paper.pdf) |
+| Batched Delta Rule work bound and depth tradeoff | [Theorem 3.1](../preprints/delta-rule-work-depth/paper.pdf) |
+| Per-example gradient clipping work exponents and reduction for the lower bound | [Theorems 3.1 and 4.6](../preprints/exact-per-example-gradient-clipping/paper.pdf) |
 
 The simulation of analytic gates, the paper-specific definable-selection
 arguments, and most exponent arguments remain proof obligations.
