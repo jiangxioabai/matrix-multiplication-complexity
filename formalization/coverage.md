@@ -258,6 +258,10 @@ the fact that `log` on the positive reals is its inverse.
 constructs the lexicographic selection as a function and proves definability
 of its graph on the parameter domain. The same module checks definability
 of the linear tilt of the circuit potential.
+[`definable_coordinateDeriv`](./MatrixComplexityLean/VerificationDefinableDerivative.lean)
+expresses coordinate differentiation by a first-order limit formula.
+The resulting function agrees with the coordinate derivative wherever that
+derivative exists. The proof alone does not give a strip of differentiability.
 [`claimGradient_eq_smul_of_tilted_minimum`](./MatrixComplexityLean/VerificationStationaryGradient.lean)
 identifies the reverse program's claim-coordinate output with `t • v` at
 every interior minimum of the tilted potential on the regular domain.
