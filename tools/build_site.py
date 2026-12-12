@@ -35,6 +35,9 @@ def page(title, slug, body, scripts=""):
         ("", "Overview"), ("results/", "Results"), ("foundations/", "Foundations")
     ]
     base = "../" if slug else ""
+    credit = """<div class="wrap footer-credit">
+  <p>The organization and presentation of this overview were inspired by <a href="https://liuchliuch.github.io/countinglib/#research">CountingLib</a>.</p>
+</div>""" if not slug else ""
     nav = ""
     for url, label in links:
         current = ' aria-current="page"' if slug == url else ""
@@ -66,7 +69,7 @@ def page(title, slug, body, scripts=""):
 <footer class="footer"><div class="wrap footer-inner">
 <div><b>{name}</b><p>Tao Jiang and Minbo Gao · Institute of Software, Chinese Academy of Sciences</p></div>
 <a href="{REPO}">Source and paper index</a>
-</div></footer>
+</div>{credit}</footer>
 </body></html>"""
 
 

@@ -124,6 +124,7 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
 .paper-list small{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}
 .inline-links{font-size:.9rem;white-space:nowrap}
 .footer{padding:2rem 0;border-top:1px solid var(--rule);background:#edeae2;font-size:.9rem}
+.footer-credit{margin-top:1.2rem;padding-top:.7rem;border-top:1px solid var(--rule);font-size:.8rem}
 .footer p{color:var(--muted);margin:.25rem 0 0}
 .inner{padding-block:clamp(2.8rem,6vw,5.7rem)}
 .page-intro{max-width:62rem;margin-bottom:2.5rem}
