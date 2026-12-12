@@ -45,7 +45,7 @@ def page(title, slug, body, scripts=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Exact and approximate arithmetic complexity of attention, learning, prediction, and verification.">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#faf8f3">
 <title>{title} · {name}</title>
 <link rel="canonical" href="{SITE + slug}">
 <link rel="icon" href="{base}assets/matrix-mark.svg" type="image/svg+xml">
@@ -59,8 +59,8 @@ def page(title, slug, body, scripts=""):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-inner">
-<a class="brand" href="{base or './'}"><img src="{base}assets/matrix-mark.svg" alt=""> <span>Matrix Multiplication<br><small>&amp; the Complexity of Attention</small></span></a>
-<nav aria-label="Primary navigation">{nav}<a class="github" href="{REPO}">GitHub</a></nav>
+<a class="brand" href="{base or './'}"><img src="{base}assets/matrix-mark.svg" alt=""> <span>Matrix Complexity</span></a>
+<nav aria-label="Primary navigation">{nav}<a class="github" href="{REPO}">GitHub ↗</a></nav>
 </div></header>
 {body}
 <footer class="footer"><div class="wrap footer-inner">
@@ -81,17 +81,18 @@ def paper_links(paper, root=""):
 def atlas_entry(paper):
     foundations = " · ".join(f'<a href="../foundations/#{key}">{TOOLS[key]}</a>' for key in paper["tools"])
     return f"""<article class="result" id="{paper['id']}" data-theme="{paper['theme']}">
-<p class="label">{THEMES[paper['theme']]}</p><h2>{paper['title']}</h2>{f'<p class="muted">{escape(paper["byline"])}</p>' if "byline" in paper else ""}
-<p class="result-question">{paper['question']}</p>
-<div class="statement"><p class="label">Main result</p><p>{paper['theorem']}</p></div>
+<p class="label">{THEMES[paper['theme']]}</p><h2><a href="../{paper['path']}">{paper['title']}</a></h2>{f'<p class="muted">{escape(paper["byline"])}</p>' if "byline" in paper else ""}
+<p class="result-question">{escape(paper['question'])}</p>
+<div class="statement"><p class="label">Main result</p><p>{escape(paper['theorem'])}</p></div>
+<details class="proof-details"><summary>Assumptions, proof and related work</summary>
 <dl class="fields">
-<div><dt>Model and scope</dt><dd><strong>{paper['model']}.</strong> {paper['scope']}</dd></div>
-<div><dt>Benchmark or prior work</dt><dd>{paper['baseline']}</dd></div>
-<div><dt>Proof ingredients</dt><dd>{paper['proof']}</dd></div>
-{f"<div><dt>Open question</dt><dd>{paper['open']}</dd></div>" if 'open' in paper else ""}
+<div><dt>Model and scope</dt><dd><strong>{escape(paper['model'])}.</strong> {escape(paper['scope'])}</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>{escape(paper['baseline'])}</dd></div>
+<div><dt>Proof ingredients</dt><dd>{escape(paper['proof'])}</dd></div>
+{f"<div><dt>Open question</dt><dd>{escape(paper['open'])}</dd></div>" if 'open' in paper else ""}
 </dl>
-<p class="result-methods"><strong>Related foundations</strong> {foundations}</p>
-<div class="result-foot"><span>{paper['reference']}</span><div class="inline-links">{paper_links(paper, '../')}</div></div>
+<p class="result-methods"><strong>Related foundations</strong> {foundations}</p></details>
+<div class="result-foot"><span>{escape(paper['reference'])}</span><div class="inline-links">{paper_links(paper, '../')}</div></div>
 </article>"""
 
 
@@ -159,19 +160,19 @@ def foundation_page():
 
 def landscape():
     theme_blocks = []
-    examples = [
-        ("exact-polynomial-attention", "A quadratic kernel lets queries share a summary of the keys and values."),
-        ("preprocessed-softmax-attention", "Even arbitrary cache preprocessing leaves the generic exact single-query cost at $\\Theta(Nd)$."),
-        ("exact-batched-top1", "For square batches, finding the winning indices has the matrix multiplication exponent."),
-        ("delta-rule-work-depth", "Shared keys, queries, and gates let multiple readouts share arithmetic in the delta rule."),
-    ]
     heading_ids = ["theme-kernels", "theme-resources", "theme-prediction", "theme-learning"]
     legacy_ids = ["map-kernels", "map-resources", "map-prediction", "map-learning"]
-    for (key, label), (paper_id, finding), heading, legacy in zip(THEMES.items(), examples, heading_ids, legacy_ids):
-        paper = next(p for p in PAPERS if p["id"] == paper_id)
-        theme_blocks.append(f'<article id="{key}" class="theme"><span id="{legacy}"></span><h3 id="{heading}">{label}</h3><p>{finding}</p><a href="results/#{paper_id}">{paper["short"]}</a></article>')
+    for (key, label), heading, legacy in zip(THEMES.items(), heading_ids, legacy_ids):
+        rows = []
+        for paper in PAPERS:
+            if paper["theme"] != key:
+                continue
+            rows.append(f'<li><a href="{paper["path"]}">{paper["title"]}</a>'
+                        f'<div class="inline-links">{paper_links(paper)}</div></li>')
+        theme_blocks.append(f'<article id="{key}" class="theme"><span id="{legacy}"></span>'
+                            f'<h3 id="{heading}">{label}</h3><ul class="paper-list">{"".join(rows)}</ul></article>')
     return f"""<section id="research-map" class="section"><div class="wrap">
-<h2 id="map-title">Research directions</h2>
+<h2 id="map-title">Research papers</h2>
 <div class="themes">{''.join(theme_blocks)}</div>
 <div class="inline-links research-links" id="paper-index">
 <a href="results/">Browse all results</a>

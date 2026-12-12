@@ -1,19 +1,25 @@
 <main id="main">
 <section class="hero"><div class="wrap hero-layout">
-  <div>
-    <h1>When Is Matrix Multiplication <em>Unavoidable?</em></h1>
-    <p class="lede">Explore how attention, prediction and learning inherit the cost of matrix multiplication, even when the product itself is never returned.</p>
-    <div class="hero-links"><a class="primary" href="#exponents">Compare exponents ↓</a><a href="results/">Browse the papers →</a></div>
-    <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a><sup>*</sup> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a><sup>*</sup> <small>* Equal contribution</small></p>
+  <div class="hero-copy">
+    <h1>When is matrix<br>multiplication<br><em>unavoidable?</em></h1>
+    <p class="lede">A visual guide to the arithmetic cost of attention, prediction and learning through the lens of matrix multiplication.</p>
+    <div class="hero-links"><a class="primary" href="#studies">Explore the studies <span>↓</span></a><a href="results/">View all papers ↗</a></div>
+    <p class="byline">By <a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a> <small>Equal contribution</small></p>
   </div>
-  <a class="sculpture" href="#tensor-rank" aria-label="Explore tensor rank">
-    <canvas id="tensor-art" width="1240" height="1040" aria-hidden="true"></canvas>
-    <span>Explore tensor rank ↘</span>
-  </a>
+  <figure class="sculpture">
+    <canvas id="knot" width="1440" height="1200" role="img" aria-label="A trefoil knot drawn as a continuous mesh with three overlapping loops"></canvas>
+    <figcaption><span>Trefoil knot · (2, 3)</span><button type="button" id="rotate-knot" aria-label="Rotate trefoil knot">↻ Rotate</button></figcaption>
+  </figure>
 </div></section>
-<nav class="lab-nav" aria-label="Interactive demonstrations"><div class="wrap">
-<a href="#exponents">Exponent curves</a><a href="#tensor-rank">Tensor rank</a><a href="#contraction">Attention costs</a><a href="#cache-experiment">Cache updates</a><a href="#research-map">Research directions</a>
-</div></nav>
+<nav class="lab-nav wrap" id="studies" aria-label="Interactive studies">
+  <div class="study-heading"><h2>Interactive studies</h2><a href="#research-map">Research papers ↓</a></div>
+  <div class="study-grid">
+    <a href="#exponents"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Exponent curves</span></a>
+    <a href="#tensor-rank"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Tensor rank</span></a>
+    <a href="#contraction"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Attention costs</span></a>
+    <a href="#cache-experiment"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Cache updates</span></a>
+  </div>
+</nav>
 <section class="section" id="exponents"><div class="wrap">
   <h2>How width changes the cost</h2>
   <p class="section-copy">For $N$ queries of width $d=\lceil N^a\rceil$, compare the powers of $N$ in three arithmetic costs. A lower curve means slower growth as $N$ increases.</p>

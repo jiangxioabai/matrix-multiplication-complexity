@@ -11,12 +11,12 @@
 }
 :root {
   color-scheme: light dark;
-  --paper: #fdfcf8;
-  --text: #182347;
-  --muted: #505b75;
-  --accent: #3249a8;
-  --rule: #d6daea;
-  --panel: #eff2fc;
+  --paper: #faf8f3;
+  --text: #202020;
+  --muted: #55534f;
+  --accent: #9b321c;
+  --rule: #d9d6cc;
+  --panel: #f2f0e9;
   --button-text: #fffefa;
   font: 100%/1.6 "DM Sans", system-ui, sans-serif;
 }

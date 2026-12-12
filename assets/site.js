@@ -198,62 +198,106 @@ if (byId("score-family")) listen(["score-family", "score-x", "score-shift"], ren
 if (byId("rect-n")) listen(["rect-n", "rect-a"], renderRectangular);
 if (byId("cache-n")) listen(["cache-n", "cache-edit"], renderCache);
 
-// Exploded tensor slices, projected onto a common pair of oblique axes.
-function drawTensorArt(canvas) {
-  const ctx = canvas.getContext("2d");
-  ctx.scale(2, 2);
-  function line(x, y, endX, endY, color) {
-    ctx.strokeStyle = color;
+// Sweep a tube around the trefoil, then paint its mesh from back to front.
+function drawKnot(angle) {
+  const ctx = byId("knot").getContext("2d");
+  const {sin, cos, PI} = Math;
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,720,600);
+  const path = t => {
+    const x = sin(t) + 2*sin(2*t);
+    const y = cos(t) - 2*cos(2*t);
+    const z = -sin(3*t);
+    return [x*cos(angle)-z*sin(angle),y,x*sin(angle)+z*cos(angle)];
+  };
+  const rings = 210, sides = 40;
+  const mesh = [];
+  for (let i = 0; i < rings; i++) {
+    const t = 2*PI*i/rings;
+    const center = path(t);
+    const tangent = path(t+.001).map((v,k) => v-center[k]);
+    const [a,b,c] = tangent.map(v => v/Math.hypot(...tangent));
+    const d = Math.hypot(a,b);
+    const ring = [];
+    for (let j = 0; j < sides; j++) {
+      const u = 2*PI*j/sides;
+      const x = center[0] + .59*(-b*cos(u)-a*c*sin(u))/d;
+      const y = center[1] + .59*(a*cos(u)-b*c*sin(u))/d;
+      ring.push([x*cos(.24)-y*sin(.24),x*sin(.24)+y*cos(.24),center[2]+.59*d*sin(u)]);
+    }
+    mesh.push(ring);
+  }
+  const points = mesh.flat();
+  const bounds = [0,1].map(k => {
+    const coords = points.map(p => p[k]);
+    const low = Math.min(...coords), high = Math.max(...coords);
+    return {mid:(low+high)/2, span:high-low};
+  });
+  const scale = Math.min(694/bounds[0].span,580/bounds[1].span);
+  const faces = [];
+  mesh.forEach((ring,i) => {
+    const next = mesh[(i+1)%rings];
+    ring.forEach((point,j) => {
+      const k = (j+1)%sides;
+      const vertices = [point,next[j],next[k],ring[k]];
+      faces.push({vertices,depth:vertices.reduce((sum,v)=>sum+v[2],0)/4,red:i<70});
+    });
+  });
+  ctx.lineWidth = 1.25;
+  ctx.lineJoin = "round";
+  for (const {vertices,red,depth} of faces.sort((a,b)=>a.depth-b.depth)) {
     ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(endX, endY);
+    for (const [x,y] of vertices) ctx.lineTo(360+(x-bounds[0].mid)*scale,300+(y-bounds[1].mid)*scale);
+    ctx.closePath();
+    ctx.fillStyle = red ? (depth>0 ? "#ff784f" : "#f85b36") : (depth>0 ? "#fffaf0" : "#e5e2da");
+    ctx.strokeStyle = red ? "#8e220e" : "#252421";
+    ctx.fill();
     ctx.stroke();
   }
-  for (let x = 15; x < 610; x += 18) {
-    for (let y = 10; y < 510; y += 18) {
-      ctx.fillStyle = "rgba(197,208,255,.22)";
-      ctx.fillRect(x, y, 1.3, 1.3);
+}
+
+function drawStudyPreview(canvas,index) {
+  const ctx = canvas.getContext("2d");
+  ctx.scale(2,2);
+  ctx.strokeStyle = "#272623";
+  ctx.lineWidth = 1.25;
+  if (index === 0) {
+    for (let i=0;i<10;i++) {
+      ctx.beginPath();
+      for (let x=0;x<=190;x++) {
+        const v = x/190;
+        ctx.lineTo(55+x,110-90*v**(.4+i*.35));
+      }
+      ctx.stroke();
     }
-  }
-  const project = (i, j, z) => [310 + (i - j) * 21, 272 + (i + j) * 9 - z * 59];
-  ctx.setLineDash([4, 6]);
-  for (const [i, j] of [[0,0],[12,0],[0,12],[12,12]]) {
-    line(...project(i,j,0), ...project(i,j,4), "#96a8ff");
-  }
-  ctx.setLineDash([]);
-  for (let z = 0; z <= 4; z++) {
-    const middle = z === 2;
-    const gradient = ctx.createLinearGradient(75,0,545,0);
-    gradient.addColorStop(0, middle ? "#f16b41" : "#354bb4");
-    gradient.addColorStop(1, middle ? "#ffb087" : "#809cff");
-    for (let i = 0; i < 12; i++) {
-      for (let j = 0; j < 12; j++) {
-        const [x,y] = project(i,j,z);
+  } else if (index === 1) {
+    for (let layer=0;layer<4;layer++) {
+      const y = 74-layer*18;
+      ctx.beginPath();
+      ctx.moveTo(150,y);
+      ctx.lineTo(222,y+19);
+      ctx.lineTo(150,y+39);
+      ctx.lineTo(78,y+19);
+      ctx.closePath();
+      ctx.fillStyle = layer===2 ? "#252421" : "#f6c7b1";
+      ctx.fill();
+      ctx.stroke();
+    }
+  } else if (index === 2) {
+    for (let i=0;i<13;i++) {
+      for (let j=0;j<7;j++) {
         ctx.beginPath();
-        ctx.moveTo(x,y);
-        ctx.lineTo(x+20,y+8.5);
-        ctx.lineTo(x,y+17);
-        ctx.lineTo(x-20,y+8.5);
-        ctx.closePath();
-        const bright = i === j || i + j === 11;
-        ctx.fillStyle = bright ? (middle ? "#fff2c8" : "#dce5ff") : gradient;
-        ctx.globalAlpha = bright ? .96 : .72 + .19 * Math.cos(i*.8+j*.6+z);
+        ctx.arc(60+i*15,20+j*15,2+4*Math.abs(Math.cos(i*.38-j*.56)),0,2*Math.PI);
+        ctx.fillStyle = "#262624";
         ctx.fill();
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = middle ? "#ffd5ae" : "#b5c6ff";
-        ctx.lineWidth = .55;
-        ctx.stroke();
       }
     }
-    for (const side of [-1,1]) {
-      const [x,y] = project(12,12,z);
-      ctx.fillStyle = middle ? "#db5b34" : "#4c5ea9";
-      ctx.beginPath();
-      ctx.moveTo(x,y);
-      ctx.lineTo(x+side*252,y-108);
-      ctx.lineTo(x+side*252,y-103);
-      ctx.lineTo(x,y+5);
-      ctx.fill();
+  } else {
+    for (let i=0;i<8;i++) {
+      for (let j=0;j<=i;j++) {
+        ctx.fillStyle = j===2 || i===2 ? "#292822" : "#29282255";
+        ctx.fillRect(70+j*20,14+i*13,17,10);
+      }
     }
   }
 }
@@ -347,7 +391,13 @@ function selectTensorTerms(selected) {
 }
 
 if (byId("growth-plot")) {
-  drawTensorArt(byId("tensor-art"));
+  let angle = .25;
+  drawKnot(angle);
+  byId("rotate-knot").addEventListener("click", () => {
+    angle += Math.PI / 6;
+    drawKnot(angle);
+  });
+  document.querySelectorAll(".study-grid canvas").forEach(drawStudyPreview);
   listen(["growth-width"],renderGrowth);
   new ResizeObserver(renderGrowth).observe(byId("growth-plot"));
   for (const button of document.querySelectorAll("[data-term]")) {

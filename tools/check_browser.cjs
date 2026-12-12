@@ -18,11 +18,24 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
   for (const path of paths) {
     await page.goto(root+path);
     await page.evaluate(() => document.fonts.ready);
-    if (path === "results/" || path.startsWith("preprints/")) {
+    if (!path || path === "results/" || path.startsWith("preprints/")) {
       const links = page.locator("a.lean-link");
-      assert.equal(await links.count(), path === "results/" ? papers.length : 1, path);
+      assert.equal(await links.count(), path.startsWith("preprints/") ? 1 : papers.length, path);
       for (const link of await links.all()) {
         assert.match(await link.getAttribute("href"), /\/formalization\/MatrixComplexityLean\/\w+\.lean#L\d+$/);
+      }
+    }
+    if (path === "results/") {
+      for (const paper of papers) {
+        const statement = page.locator("#" + paper.id + " .statement p:last-child");
+        const source = await statement.evaluate(element => {
+          const copy = element.cloneNode(true);
+          for (const math of copy.querySelectorAll(".katex")) {
+            math.replaceWith("$" + math.querySelector("annotation").textContent + "$");
+          }
+          return copy.textContent;
+        });
+        assert.equal(source, paper.theorem, paper.id);
       }
     }
     const title = await page.locator("h1").count();
@@ -34,6 +47,11 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
   }
   if(name !== "tablet"){
     await page.goto(root);
+    const knot = page.locator("#knot");
+    const original = await knot.evaluate(canvas => canvas.toDataURL());
+    await page.locator("#rotate-knot").click();
+    assert.ok(await knot.evaluate(canvas => canvas.toDataURL()) !== original);
+    assert.equal(await page.locator(".study-grid a").count(),4);
     assert.equal(await page.locator("#poly-exp").innerText(),"1.563");
     await page.locator("#growth-width").press("End");
     assert.deepEqual(await page.locator(".curve-key output").allTextContents(),["3.000","2.250","2.250"]);
