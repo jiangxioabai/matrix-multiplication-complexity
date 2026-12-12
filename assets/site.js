@@ -266,52 +266,6 @@ function setupStudies() {
   select();
 }
 
-function drawStudyPreview(canvas,index) {
-  const ctx = canvas.getContext("2d");
-  ctx.scale(2,2);
-  ctx.strokeStyle = "#272623";
-  ctx.lineWidth = 1.25;
-  if (index === 0) {
-    for (let i=0;i<10;i++) {
-      ctx.beginPath();
-      for (let x=0;x<=190;x++) {
-        const v = x/190;
-        ctx.lineTo(55+x,110-90*v**(.4+i*.35));
-      }
-      ctx.stroke();
-    }
-  } else if (index === 1) {
-    for (let layer=0;layer<4;layer++) {
-      const y = 74-layer*18;
-      ctx.beginPath();
-      ctx.moveTo(150,y);
-      ctx.lineTo(222,y+19);
-      ctx.lineTo(150,y+39);
-      ctx.lineTo(78,y+19);
-      ctx.closePath();
-      ctx.fillStyle = layer===2 ? "#252421" : "#f6c7b1";
-      ctx.fill();
-      ctx.stroke();
-    }
-  } else if (index === 2) {
-    for (let i=0;i<13;i++) {
-      for (let j=0;j<7;j++) {
-        ctx.beginPath();
-        ctx.arc(60+i*15,20+j*15,2+4*Math.abs(Math.cos(i*.38-j*.56)),0,2*Math.PI);
-        ctx.fillStyle = "#262624";
-        ctx.fill();
-      }
-    }
-  } else {
-    for (let i=0;i<8;i++) {
-      for (let j=0;j<=i;j++) {
-        ctx.fillStyle = j===2 || i===2 ? "#292822" : "#29282255";
-        ctx.fillRect(70+j*20,14+i*13,17,10);
-      }
-    }
-  }
-}
-
 function growthExponents(a) {
   const softmax = a <= .5 ? 2 : 2 + (2*a-1)**2 / (4*a);
   return [2+a, softmax, 1+a+a*a/4];
@@ -409,7 +363,6 @@ if (byId("growth-plot")) {
     drawProduct(...examples[entry]);
   });
   setupStudies();
-  document.querySelectorAll(".study-grid canvas").forEach(drawStudyPreview);
   listen(["growth-width"],renderGrowth);
   new ResizeObserver(renderGrowth).observe(byId("growth-plot"));
   for (const button of document.querySelectorAll("[data-term]")) {

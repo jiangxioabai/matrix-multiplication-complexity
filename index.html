@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://jiangxioabai.github.io/matrix-multiplication-complexity/">
 <link rel="icon" href="assets/matrix-mark.svg?v=957e727adfbe" type="image/svg+xml">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/site.css?v=0c66b30d268b">
+<link rel="stylesheet" href="assets/site.css?v=e3ecbdbadf42">
 <script defer src="assets/vendor/katex/katex.min.js"></script>
 <script defer src="assets/vendor/katex/auto-render.min.js"></script>
-<script defer src="assets/site.js?v=4d17e02d7958"></script>
+<script defer src="assets/site.js?v=ec2ea8fa61bc"></script>
 
 </head>
 <body>
@@ -37,10 +37,31 @@
 <nav class="lab-nav wrap" id="studies" aria-label="Interactive studies">
   <div class="study-heading"><h2>Interactive studies</h2><a href="#research-map">Research papers ↓</a></div>
   <div class="study-grid">
-    <a href="#exponents"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Exponent curves</span></a>
-    <a href="#tensor-rank"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Tensor rank</span></a>
-    <a href="#contraction"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Attention costs</span></a>
-    <a href="#cache-experiment"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Cache updates</span></a>
+    <a href="#exponents"><svg viewBox="0 0 100 90" aria-hidden="true">
+      <path stroke="#bfb6aa" stroke-dasharray="2 4" d="M12 22H90M12 47H90M12 72H90M51 10V77"/>
+      <path d="M12 72Q55 68 88 16M12 72Q29 25 88 16M12 72L88 16"/>
+      <path class="hot" stroke-width="3" d="M12 72C56 71 67 66 88 16"/>
+      <circle class="spot" cx="69" cy="48" r="4"/>
+    </svg><small aria-hidden="true">01</small><span>Exponent curves</span></a>
+    <a href="#tensor-rank"><svg viewBox="0 0 100 90" aria-hidden="true">
+      <g transform="translate(50 46) matrix(1 .47 -1 .47 0 0)">
+        <rect width="36" height="36" fill="#fffaf1"/>
+        <rect class="spot" x="24" y="24" width="12" height="12"/>
+        <path d="M12 0V36M24 0V36M0 12H36M0 24H36"/></g><g transform="translate(50 27) matrix(1 .47 -1 .47 0 0)">
+        <rect width="36" height="36" fill="#fffaf1"/>
+        <rect class="spot" x="12" y="12" width="12" height="12"/>
+        <path d="M12 0V36M24 0V36M0 12H36M0 24H36"/></g><g transform="translate(50 8) matrix(1 .47 -1 .47 0 0)">
+        <rect width="36" height="36" fill="#fffaf1"/>
+        <rect class="spot" x="0" y="0" width="12" height="12"/>
+        <path d="M12 0V36M24 0V36M0 12H36M0 24H36"/></g>
+    </svg><small aria-hidden="true">02</small><span>Tensor rank</span></a>
+    <a href="#contraction"><svg viewBox="0 0 100 90" aria-hidden="true">
+      <path d="M16 14L84 45 16 76M16 45L84 14M16 45L84 76M16 14H84M16 76H84" stroke="#92897f"/>
+      <path class="hot" stroke-width="2.5" d="M16 14L84 76M16 45H84M16 76L84 14"/><circle cx="16" cy="14" r="6" fill="#ff602c"/><circle cx="16" cy="45" r="6" fill="#ff602c"/><circle cx="16" cy="76" r="6" fill="#ff602c"/><circle cx="84" cy="14" r="6" fill="#fffaf1"/><circle cx="84" cy="45" r="6" fill="#fffaf1"/><circle cx="84" cy="76" r="6" fill="#fffaf1"/>
+    </svg><small aria-hidden="true">03</small><span>Attention costs</span></a>
+    <a href="#cache-experiment"><svg viewBox="0 0 100 90" aria-hidden="true">
+      <rect x="16" y="11" width="11" height="11" fill="#fffaf1"/><rect x="16" y="25" width="11" height="11" fill="#ff602c"/><rect x="30" y="25" width="11" height="11" fill="#ff602c"/><rect x="16" y="39" width="11" height="11" fill="#fffaf1"/><rect x="30" y="39" width="11" height="11" fill="#ff602c"/><rect x="44" y="39" width="11" height="11" fill="#fffaf1"/><rect x="16" y="53" width="11" height="11" fill="#fffaf1"/><rect x="30" y="53" width="11" height="11" fill="#ff602c"/><rect x="44" y="53" width="11" height="11" fill="#fffaf1"/><rect x="58" y="53" width="11" height="11" fill="#fffaf1"/><rect x="16" y="67" width="11" height="11" fill="#fffaf1"/><rect x="30" y="67" width="11" height="11" fill="#ff602c"/><rect x="44" y="67" width="11" height="11" fill="#fffaf1"/><rect x="58" y="67" width="11" height="11" fill="#fffaf1"/><rect x="72" y="67" width="11" height="11" fill="#fffaf1"/><path class="hot" stroke-width="2.5" d="M56 15Q80 15 80 40L74 34M80 40L86 34"/>
+    </svg><small aria-hidden="true">04</small><span>Cache updates</span></a>
   </div>
 </nav>
 <div class="reader">

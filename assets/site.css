@@ -231,18 +231,18 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
 .study-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:1.25rem}
 .study-heading h2{font-size:clamp(1.9rem,3vw,2.75rem);letter-spacing:-.045em}
 .study-heading a{font-size:.9rem;color:var(--ink)}
-.study-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
-.study-grid a{display:block;text-decoration:none;color:var(--ink);background:#d7dcf6;border-radius:8px;overflow:hidden}
-.study-grid a:nth-child(2){background:#f6c7b1}
-.study-grid a:nth-child(3){background:#e3daf3}
-.study-grid a:nth-child(4){background:#f2dfa7}
-.study-grid canvas{width:100%;display:block;margin:.6rem 0}
-.study-grid span{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem 1.05rem;font-size:clamp(.9rem,1.2vw,1.1rem);font-weight:700}
-.study-grid span:after{content:"↘";font-size:1.25rem}
-.study-grid a:hover span{text-decoration:underline}
+.study-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.study-grid a{display:grid;grid-template-columns:1fr 38%;align-items:center;padding:.65rem 4% .65rem 7%;color:var(--ink);text-decoration:none;border:1px solid #ccc5ba;border-radius:5px}
+.study-grid a:hover{background:#fffefa;border-color:#91887a}
+.study-grid a[aria-current]{background:#fff0e5;border-color:#df5424;box-shadow:inset 0 -2px #df5424}
+.study-grid small{align-self:end;font: .77rem/1.8 monospace;color:var(--accent)}
+.study-grid span{align-self:start;font:500 clamp(1.1rem,1.55vw,1.45rem)/1.1 var(--serif);letter-spacing:-.03em}
+.study-grid svg{grid-area:1/2/3/3;width:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.study-grid .hot{stroke:#ec4914}
+.study-grid .spot{fill:#ff602c}
 @media(prefers-reduced-motion:no-preference){
- .study-grid canvas{transition:transform .3s ease}
- .study-grid a:hover canvas{transform:scale(1.065)}
+ .study-grid svg{transition:transform .25s ease}
+ .study-grid a:hover svg{transform:translateY(-3px)}
 }
 #research-map .themes{display:block}
 #research-map .theme{display:grid;grid-template-columns:1fr 3fr;gap:2rem;padding:2rem 0;border-top:1px solid var(--rule);background:transparent}
@@ -259,7 +259,7 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
  .hero h1{font-size:6.6vw}
  .top nav{gap:1rem}
  .study-grid{gap:.7rem}
- .study-grid span{padding:.5rem .7rem}
+ .study-grid span{font-size:1.04rem}
 }
 @media(max-width:760px){
  .wrap{width:calc(100% - 36px)}
@@ -271,7 +271,7 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
  .top nav{width:100%;justify-content:space-between;gap:.35rem;font-size:.82rem}
  .top nav .github{padding:.3rem .6rem}
  .study-grid{grid-template-columns:repeat(2,1fr)}
- .study-grid span{font-size:.8rem}
+
  .study-heading a{font-size:.78rem}
  .study-heading h2{font-size:1.56rem}
  #research-map .theme{display:block}
@@ -294,12 +294,6 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
  .page-intro>p:last-child{margin:0;max-width:54ch}
 }
 .lab-nav{padding-bottom:0}
-.study-grid{gap:.65rem}
-.study-grid a{display:flex;align-items:center;padding:.65rem .35rem;border-radius:5px;border:2px solid transparent}
-.study-grid a[aria-current]{border-color:var(--ink)}
-.study-grid canvas{width:37%;margin:.35rem 0}
-.study-grid span{padding:0;line-height:1.15;font-size:clamp(.83rem,1.15vw,1rem)}
-.study-grid span:after{display:none}
 .reader{padding:1.4rem 0 3rem}
 .reader .section{padding:0;border:0;background:none}
 .reader .section>.wrap{box-sizing:border-box;border:1px solid var(--rule);background:#fffefa;border-radius:6px;padding:clamp(1.1rem,3vw,2.65rem)}
@@ -311,7 +305,9 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
 .reader .curve-key output{font-size:2.1rem}
 @media(max-width:760px){
  .study-grid{gap:.45rem}
- .study-grid span{font-size:.8rem}
+ .study-grid small{font-size:.65rem}
+ .study-grid span{max-width:8ch}
+
  .reader{padding:1rem 0 2rem}
  .reader .curve-layout{gap:1rem}
  .reader .curve-key output{font-size:1.55rem}
