@@ -1,4 +1,5 @@
 """Build the checked-in GitHub Pages documents using only the Python standard library."""
+import hashlib
 import json
 import re
 from html import escape
@@ -193,6 +194,21 @@ def main():
     write("index.html", page("When Is Matrix Multiplication Unavoidable?", "", home()))
     write("results/index.html", page("Results", "results/", results()))
     write("foundations/index.html", page("Mathematical Foundations", "foundations/", foundation_page()))
+    # Give changed assets a fresh URL even when the previous release is cached.
+    versions = {}
+    for name in ("site.css", "pages.css", "site.js", "matrix-mark.svg"):
+        asset = ROOT / "assets" / name
+        versions[name] = hashlib.sha256(asset.read_text(encoding="utf-8").encode()).hexdigest()[:12]
+    def versioned(match):
+        return f'assets/{match[1]}?v={versions[match[1]]}'
+
+    for folder in ("", "results/", "foundations/", *(p["path"] for p in PAPERS)):
+        path = ROOT / folder / "index.html"
+        html = path.read_text(encoding="utf-8")
+        updated = re.sub(r'assets/(site\.css|pages\.css|site\.js|matrix-mark\.svg)(?:\?v=[\da-f]+)?(?=")',
+                         versioned, html)
+        if updated != html:
+            write(path, updated)
     urls = ("", "results/", "foundations/", *(paper["path"] for paper in PAPERS))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE + url}</loc></url>\n" for url in urls) + "</urlset>\n")
