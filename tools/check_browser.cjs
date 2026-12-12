@@ -8,7 +8,8 @@ fs.mkdirSync(screenshotDir, { recursive: true });
 (async () => {
 const browser = await chromium.launch({channel: process.env.SITE_CHROME || "chrome", headless:true});
 const root = process.env.SITE_URL || "http://127.0.0.1:8765/";
-const paths = ["", "results/", "foundations/", ...require("../content/results.json").papers.map(p=>"preprints/"+p.id+"/")];
+const papers = require("../content/results.json").papers;
+const paths = ["", "results/", "foundations/", ...papers.map(p=>"preprints/"+p.id+"/")];
 const errors = [];
 for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["mobile",390,844]]) {
   const page = await browser.newPage({ viewport:{ width,height } });
@@ -17,6 +18,13 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
   for (const path of paths) {
     await page.goto(root+path);
     await page.evaluate(() => document.fonts.ready);
+    if (path === "results/" || path.startsWith("preprints/")) {
+      const links = page.locator("a.lean-link");
+      assert.equal(await links.count(), path === "results/" ? papers.length : 1, path);
+      for (const link of await links.all()) {
+        assert.match(await link.getAttribute("href"), /\/formalization\/MatrixComplexityLean\/\w+\.lean#L\d+$/);
+      }
+    }
     const title = await page.locator("h1").count();
     assert.equal(title,1,path);
     assert.equal(await page.locator(".katex-error").count(),0,path);
@@ -72,7 +80,7 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.equal(await page.locator("#filters select").count(),1);
     assert.equal(await page.locator("header nav a[href*=foundations]").count(),0);
     assert.ok(await page.locator("main a[href*=foundations]").count() >= 12);
-    assert.equal(await page.locator(".result:visible").count(),12);
+    assert.equal(await page.locator(".result:visible").count(),papers.length);
     await page.locator("[data-filter=theme]").selectOption("resources");
     assert.equal(await page.locator(".result:visible").count(),4);
     await page.locator("#result-search").fill("Two-level I/O");
@@ -81,7 +89,7 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.equal(await page.locator("#no-results").isVisible(),true);
     await page.locator("#result-search").fill("");
     await page.locator("[data-filter=theme]").selectOption("");
-    assert.equal(await page.locator(".result:visible").count(),12);
+    assert.equal(await page.locator(".result:visible").count(),papers.length);
     await page.locator("#result-search").fill("ridge");
     assert.equal(await page.locator(".result:visible").count(),1);
     await page.goto(root+"preprints/exact-ridge-prediction/");

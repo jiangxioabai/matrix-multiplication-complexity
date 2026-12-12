@@ -23,7 +23,9 @@ class Links(HTMLParser):
                 self.links.append(value)
 
 
-pages = sorted(path for path in ROOT.rglob("*.html") if "content" not in path.relative_to(ROOT).parts)
+pages = [ROOT / "index.html"]
+for section in ("results", "foundations", "preprints"):
+    pages.extend(sorted((ROOT / section).rglob("*.html")))
 parsed = {page: Links(page.read_text(encoding="utf-8")) for page in pages}
 errors = []
 count = 0

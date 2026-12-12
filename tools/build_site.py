@@ -17,6 +17,8 @@ TOOLS = DATA["tools"]
 for paper in PAPERS:
     source = (ROOT / "preprints" / paper["id"] / "index.html").read_text(encoding="utf-8")
     paper["title"] = re.search(r"<title>(.*?)</title>", source)[1]
+    lean = re.search(r'<a class="lean-link" href="([^"]+)">', source)
+    paper["lean"] = lean[1] if lean else None
     paper["path"] = f'preprints/{paper["id"]}/'
 
 
@@ -69,7 +71,10 @@ def page(title, slug, body, scripts=""):
 
 def paper_links(paper, root=""):
     path = root + paper["path"]
-    return f'<a href="{path}">Abstract</a><a href="{path}paper.pdf">PDF</a><a href="{path}#citation">BibTeX</a>'
+    links = f'<a href="{path}">Abstract</a><a href="{path}paper.pdf">PDF</a><a href="{path}#citation">BibTeX</a>'
+    if paper["lean"]:
+        links += f'<a class="lean-link" href="{escape(paper["lean"])}">Lean lemmas</a>'
+    return links
 
 
 def atlas_entry(paper):
@@ -93,7 +98,8 @@ def results():
     options = "".join(f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in THEMES.items())
     return f"""<main id="main" class="wrap inner atlas">
 <header class="page-intro"><h1>Results</h1>
-<p>Main results by research theme, with their assumptions and theorem references.</p></header>
+<p>Main results by research theme, with their assumptions and theorem references.
+See <a href="{REPO}/blob/main/formalization/coverage.md">Lean coverage</a> for the supporting lemmas verified so far.</p></header>
 <aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>

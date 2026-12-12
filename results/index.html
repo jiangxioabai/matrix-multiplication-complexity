@@ -23,7 +23,8 @@
 </div></header>
 <main id="main" class="wrap inner atlas">
 <header class="page-intro"><h1>Results</h1>
-<p>Main results by research theme, with their assumptions and theorem references.</p></header>
+<p>Main results by research theme, with their assumptions and theorem references.
+See <a href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/main/formalization/coverage.md">Lean coverage</a> for the supporting lemmas verified so far.</p></header>
 <aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
@@ -42,7 +43,7 @@
 <div><dt>Open question</dt><dd>Determine the exact exponent at higher degrees and nonsquare widths.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorems 3.4, 4.1, 5.3 and 6.1</span><div class="inline-links"><a href="../preprints/exact-polynomial-attention/">Abstract</a><a href="../preprints/exact-polynomial-attention/paper.pdf">PDF</a><a href="../preprints/exact-polynomial-attention/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 3.4, 4.1, 5.3 and 6.1</span><div class="inline-links"><a href="../preprints/exact-polynomial-attention/">Abstract</a><a href="../preprints/exact-polynomial-attention/paper.pdf">PDF</a><a href="../preprints/exact-polynomial-attention/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/PolynomialAttentionReduction.lean#L297">Lean lemmas</a></div></div>
 </article><article class="result" id="strassen-and-tensor-attention" data-theme="attention">
 <p class="label">Attention Kernels and Precision</p><h2>Matrix Multiplication Lower Bounds for Strassen Attention and a Faster Algorithm for Tensor Attention</h2>
 <p class="result-question">How does the form of a three-way score change the cost of normalized attention?</p>
@@ -54,7 +55,7 @@
 <div><dt>Open question</dt><dd>Close the gap for unrestricted tensor attention at larger widths.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#transcendence">Functional transcendence</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorem 3.1, Corollary 3.3 and Section 4</span><div class="inline-links"><a href="../preprints/strassen-and-tensor-attention/">Abstract</a><a href="../preprints/strassen-and-tensor-attention/paper.pdf">PDF</a><a href="../preprints/strassen-and-tensor-attention/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorem 3.1, Corollary 3.3 and Section 4</span><div class="inline-links"><a href="../preprints/strassen-and-tensor-attention/">Abstract</a><a href="../preprints/strassen-and-tensor-attention/paper.pdf">PDF</a><a href="../preprints/strassen-and-tensor-attention/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L54">Lean lemmas</a></div></div>
 </article><article class="result" id="arbitrarily-accurate-softmax-attention" data-theme="attention">
 <p class="label">Attention Kernels and Precision</p><h2>The Arithmetic Cost of Precision in One-Channel Softmax Attention</h2>
 <p class="result-question">How does the required output accuracy change one-channel softmax complexity?</p>
@@ -66,7 +67,7 @@
 <div><dt>Open question</dt><dd>Determine the exponent at intermediate accuracies, for instance $\varepsilon=2^{-N}$ at square width.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a></p>
-<div class="result-foot"><span>Theorems 3.1, 4.1 and 4.2</span><div class="inline-links"><a href="../preprints/arbitrarily-accurate-softmax-attention/">Abstract</a><a href="../preprints/arbitrarily-accurate-softmax-attention/paper.pdf">PDF</a><a href="../preprints/arbitrarily-accurate-softmax-attention/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 3.1, 4.1 and 4.2</span><div class="inline-links"><a href="../preprints/arbitrarily-accurate-softmax-attention/">Abstract</a><a href="../preprints/arbitrarily-accurate-softmax-attention/paper.pdf">PDF</a><a href="../preprints/arbitrarily-accurate-softmax-attention/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L79">Lean lemmas</a></div></div>
 </article><article class="result" id="preprocessed-softmax-attention" data-theme="resources">
 <p class="label">Computational Resource Tradeoffs</p><h2>Preprocessed Softmax Attention Is as Hard as Matrix Multiplication</h2>
 <p class="result-question">Does free preprocessing of a fixed key–value cache reduce the online cost?</p>
@@ -78,7 +79,7 @@
 <div><dt>Open question</dt><dd>Characterize exceptional structured key and value configurations.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#transcendence">Functional transcendence</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#selection">Definable selection</a></p>
-<div class="result-foot"><span>Theorems 2.2, 4.2, 6.1 and 6.2</span><div class="inline-links"><a href="../preprints/preprocessed-softmax-attention/">Abstract</a><a href="../preprints/preprocessed-softmax-attention/paper.pdf">PDF</a><a href="../preprints/preprocessed-softmax-attention/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 2.2, 4.2, 6.1 and 6.2</span><div class="inline-links"><a href="../preprints/preprocessed-softmax-attention/">Abstract</a><a href="../preprints/preprocessed-softmax-attention/paper.pdf">PDF</a><a href="../preprints/preprocessed-softmax-attention/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L116">Lean lemmas</a></div></div>
 </article><article class="result" id="exact-transformer-cache-updates" data-theme="resources">
 <p class="label">Computational Resource Tradeoffs</p><h2>Exact Transformer Cache Updates Are as Hard as Matrix Multiplication</h2>
 <p class="result-question">How much online work does a single prefix edit require to restore a complete cache?</p>
@@ -90,7 +91,7 @@
 <div><dt>Open question</dt><dd>Understand the amortized cost of successive edits.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#transcendence">Functional transcendence</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#selection">Definable selection</a></p>
-<div class="result-foot"><span>Theorems 1.1 and 1.2</span><div class="inline-links"><a href="../preprints/exact-transformer-cache-updates/">Abstract</a><a href="../preprints/exact-transformer-cache-updates/paper.pdf">PDF</a><a href="../preprints/exact-transformer-cache-updates/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 1.1 and 1.2</span><div class="inline-links"><a href="../preprints/exact-transformer-cache-updates/">Abstract</a><a href="../preprints/exact-transformer-cache-updates/paper.pdf">PDF</a><a href="../preprints/exact-transformer-cache-updates/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L143">Lean lemmas</a></div></div>
 </article><article class="result" id="memory-recomputation-attention" data-theme="resources">
 <p class="label">Computational Resource Tradeoffs</p><h2>Memory–Recomputation Tradeoffs for Exact Attention Backpropagation</h2>
 <p class="result-question">What forward storage budget reduces the work of the exact value-gradient computation?</p>
@@ -102,7 +103,7 @@
 
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#transcendence">Functional transcendence</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#memory">Memory and communication</a></p>
-<div class="result-foot"><span>Theorem 2.2 and Corollary 2.3</span><div class="inline-links"><a href="../preprints/memory-recomputation-attention/">Abstract</a><a href="../preprints/memory-recomputation-attention/paper.pdf">PDF</a><a href="../preprints/memory-recomputation-attention/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorem 2.2 and Corollary 2.3</span><div class="inline-links"><a href="../preprints/memory-recomputation-attention/">Abstract</a><a href="../preprints/memory-recomputation-attention/paper.pdf">PDF</a><a href="../preprints/memory-recomputation-attention/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L174">Lean lemmas</a></div></div>
 </article><article class="result" id="unrestricted-attention-io" data-theme="resources">
 <p class="label">Computational Resource Tradeoffs</p><h2>On the Unrestricted I/O Complexity of Exact Softmax Attention</h2>
 <p class="result-question">What is the word-transfer cost when the schedule can recompute freely and need never write a score matrix?</p>
@@ -114,7 +115,7 @@
 <div><dt>Open question</dt><dd>Close the rectangular-width I/O gap away from the endpoints.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#memory">Memory and communication</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#transcendence">Functional transcendence</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a></p>
-<div class="result-foot"><span>Theorems 2.4–2.6 and 6.2</span><div class="inline-links"><a href="../preprints/unrestricted-attention-io/">Abstract</a><a href="../preprints/unrestricted-attention-io/paper.pdf">PDF</a><a href="../preprints/unrestricted-attention-io/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 2.4–2.6 and 6.2</span><div class="inline-links"><a href="../preprints/unrestricted-attention-io/">Abstract</a><a href="../preprints/unrestricted-attention-io/paper.pdf">PDF</a><a href="../preprints/unrestricted-attention-io/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L250">Lean lemmas</a></div></div>
 </article><article class="result" id="exact-batched-top1" data-theme="related-computations">
 <p class="label">Prediction and Verification</p><h2>Exact Batched Top-1 Prediction Is as Hard as Matrix Multiplication</h2>
 <p class="result-question">Can returning only the index of the best inner product avoid the arithmetic work of computing the scores?</p>
@@ -126,7 +127,7 @@
 <div><dt>Open question</dt><dd>Close the gap between the rectangular lower and upper bounds.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#reductions">Computational reductions</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a></p>
-<div class="result-foot"><span>Theorem 3.2, Corollary 4.2 and Section 6</span><div class="inline-links"><a href="../preprints/exact-batched-top1/">Abstract</a><a href="../preprints/exact-batched-top1/paper.pdf">PDF</a><a href="../preprints/exact-batched-top1/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorem 3.2, Corollary 4.2 and Section 6</span><div class="inline-links"><a href="../preprints/exact-batched-top1/">Abstract</a><a href="../preprints/exact-batched-top1/paper.pdf">PDF</a><a href="../preprints/exact-batched-top1/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/BatchedTop1Verification.lean#L90">Lean lemmas</a></div></div>
 </article><article class="result" id="softmax-sampling-min-entropy" data-theme="related-computations">
 <p class="label">Prediction and Verification</p><h2>The Query Complexity of Softmax Sampling under a Min-Entropy Promise</h2><p class="muted">Tao Jiang and Minbo Gao (co-first authors, equal contribution)</p>
 <p class="result-question">Can one exact softmax sample be drawn without computing every vocabulary score?</p>
@@ -138,7 +139,7 @@
 <div><dt>Open question</dt><dd>Obtain an exact sampler that adapts to the density ratio without being given a cap.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorems 3.5, 4.4 and 5.1</span><div class="inline-links"><a href="../preprints/softmax-sampling-min-entropy/">Abstract</a><a href="../preprints/softmax-sampling-min-entropy/paper.pdf">PDF</a><a href="../preprints/softmax-sampling-min-entropy/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 3.5, 4.4 and 5.1</span><div class="inline-links"><a href="../preprints/softmax-sampling-min-entropy/">Abstract</a><a href="../preprints/softmax-sampling-min-entropy/paper.pdf">PDF</a><a href="../preprints/softmax-sampling-min-entropy/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L549">Lean lemmas</a></div></div>
 </article><article class="result" id="exact-ridge-prediction" data-theme="related-computations">
 <p class="label">Prediction and Verification</p><h2>A Single Ridge Regression Prediction Is as Hard as Matrix Multiplication</h2>
 <p class="result-question">Can one exact prediction be computed more cheaply than forming a Gram matrix?</p>
@@ -150,7 +151,7 @@
 <div><dt>Open question</dt><dd>Quantify the complexity of approximate ridge prediction.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#transcendence">Functional transcendence</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorem 6.2 and Corollary 6.5</span><div class="inline-links"><a href="../preprints/exact-ridge-prediction/">Abstract</a><a href="../preprints/exact-ridge-prediction/paper.pdf">PDF</a><a href="../preprints/exact-ridge-prediction/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorem 6.2 and Corollary 6.5</span><div class="inline-links"><a href="../preprints/exact-ridge-prediction/">Abstract</a><a href="../preprints/exact-ridge-prediction/paper.pdf">PDF</a><a href="../preprints/exact-ridge-prediction/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/RidgeRectangularPrediction.lean#L66">Lean lemmas</a></div></div>
 </article><article class="result" id="deterministic-matrix-product-verification" data-theme="related-computations">
 <p class="label">Prediction and Verification</p><h2>Deterministic Verification of Real Matrix Products Is as Hard as Multiplication</h2>
 <p class="result-question">Does deciding $AB=C$ cost less than computing $AB$?</p>
@@ -162,7 +163,7 @@
 
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorems 3.1 and 4.1</span><div class="inline-links"><a href="../preprints/deterministic-matrix-product-verification/">Abstract</a><a href="../preprints/deterministic-matrix-product-verification/paper.pdf">PDF</a><a href="../preprints/deterministic-matrix-product-verification/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 3.1 and 4.1</span><div class="inline-links"><a href="../preprints/deterministic-matrix-product-verification/">Abstract</a><a href="../preprints/deterministic-matrix-product-verification/paper.pdf">PDF</a><a href="../preprints/deterministic-matrix-product-verification/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/VerificationArithmeticPaths.lean#L315">Lean lemmas</a></div></div>
 </article><article class="result" id="delta-rule-work-depth" data-theme="learning">
 <p class="label">Learning and Recurrence</p><h2>The Arithmetic Complexity of Batched Delta-Rule Readouts</h2>
 <p class="result-question">How much arithmetic can many readouts share when their recurrence parameters agree?</p>
@@ -174,7 +175,7 @@
 <div><dt>Open question</dt><dd>Determine the matching exponent for smaller key dimensions.</dd></div>
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#circuits">Arithmetic circuits</a> · <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorems 3.1, 4.3 and 5.4</span><div class="inline-links"><a href="../preprints/delta-rule-work-depth/">Abstract</a><a href="../preprints/delta-rule-work-depth/paper.pdf">PDF</a><a href="../preprints/delta-rule-work-depth/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 3.1, 4.3 and 5.4</span><div class="inline-links"><a href="../preprints/delta-rule-work-depth/">Abstract</a><a href="../preprints/delta-rule-work-depth/paper.pdf">PDF</a><a href="../preprints/delta-rule-work-depth/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/DeltaCanonicalLowerExponent.lean#L18">Lean lemmas</a></div></div>
 </article><article class="result" id="exact-per-example-gradient-clipping" data-theme="learning">
 <p class="label">Learning and Recurrence</p><h2>The Arithmetic Complexity of Exact Per-Example Gradient Clipping</h2>
 <p class="result-question">Can the clipped gradient sum avoid the cost of many sample-specific products?</p>
@@ -186,7 +187,7 @@
 
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p>
-<div class="result-foot"><span>Theorems 3.1 and 4.6</span><div class="inline-links"><a href="../preprints/exact-per-example-gradient-clipping/">Abstract</a><a href="../preprints/exact-per-example-gradient-clipping/paper.pdf">PDF</a><a href="../preprints/exact-per-example-gradient-clipping/#citation">BibTeX</a></div></div>
+<div class="result-foot"><span>Theorems 3.1 and 4.6</span><div class="inline-links"><a href="../preprints/exact-per-example-gradient-clipping/">Abstract</a><a href="../preprints/exact-per-example-gradient-clipping/paper.pdf">PDF</a><a href="../preprints/exact-per-example-gradient-clipping/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/Papers.lean#L655">Lean lemmas</a></div></div>
 </article>
 <section class="topic-demo" id="rectangular">
 <h3>How width changes the exponent</h3>
