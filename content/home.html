@@ -1,9 +1,48 @@
 <main id="main">
-<section class="hero"><div class="wrap">
-  <h1>When Is Matrix Multiplication Unavoidable?</h1>
-  <p class="lede">With one scalar value per key, attention returns one weighted sum per query. Computing those sums exactly can take as much arithmetic as computing every query–key score.</p>
-  <div class="hero-links"><a class="primary" href="#contraction">Compare computations</a><a class="secondary" href="#cache-experiment">Edit a token</a><a href="results/">Browse all papers →</a></div>
-  <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a><sup>*</sup> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a><sup>*</sup> <small>(* Equal contribution, co-first authors)</small></p>
+<section class="hero"><div class="wrap hero-layout">
+  <div>
+    <h1>When Is Matrix Multiplication <em>Unavoidable?</em></h1>
+    <p class="lede">Explore how attention, prediction and learning inherit the cost of matrix multiplication, even when the product itself is never returned.</p>
+    <div class="hero-links"><a class="primary" href="#exponents">Compare exponents ↓</a><a href="results/">Browse the papers →</a></div>
+    <p class="byline"><a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a><sup>*</sup> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a><sup>*</sup> <small>* Equal contribution</small></p>
+  </div>
+  <a class="sculpture" href="#tensor-rank" aria-label="Explore tensor rank">
+    <canvas id="tensor-art" width="1240" height="1040" aria-hidden="true"></canvas>
+    <span>Explore tensor rank ↘</span>
+  </a>
+</div></section>
+<nav class="lab-nav" aria-label="Interactive demonstrations"><div class="wrap">
+<a href="#exponents">Exponent curves</a><a href="#tensor-rank">Tensor rank</a><a href="#contraction">Attention costs</a><a href="#cache-experiment">Cache updates</a><a href="#research-map">Research directions</a>
+</div></nav>
+<section class="section" id="exponents"><div class="wrap">
+  <h2>How width changes the cost</h2>
+  <p class="section-copy">For $N$ queries of width $d=\lceil N^a\rceil$, compare the powers of $N$ in three arithmetic costs. A lower curve means slower growth as $N$ increases.</p>
+  <div class="curve-layout">
+    <figure class="curve-plot">
+      <canvas id="growth-plot" role="img" aria-label="Growth exponent versus width exponent. Direct scoring grows from 2 to 3. Under the rectangular exponent hypothesis, the two optimal attention exponents meet at 2.25 at square width."></canvas>
+      <label for="growth-width">Width exponent $a$ <output id="growth-width-out">0.50</output></label>
+      <input type="range" id="growth-width" min="0" max="100" value="50">
+    </figure>
+    <div class="curve-key">
+      <div><span>Arithmetic cost</span><span>Exponent</span></div>
+      <div><b>Direct score computation</b><output id="direct-exp">2.500</output><span>$N^2d$ ordinary multiplications</span></div>
+      <div><b>Exact softmax attention</b><output id="fast-exp">2.000</output><span>$\omega(1,a,1)$</span></div>
+      <div><b>Quadratic Taylor attention</b><output id="poly-exp">1.563</output><span>$\omega(1,a,a)$</span></div>
+      <p id="curve-note">At width √N, the softmax exponent is 2.</p>
+    </div>
+  </div>
+  <p class="source-note">The numerical values of both $\omega$ curves assume <a href="preprints/exact-polynomial-attention/paper.pdf">Hypothesis 2.3</a>. The point at $a=0$ is a limiting value. <a href="results/#rectangular">Compare matrix dimensions →</a></p>
+</div></section>
+<section class="section shaded" id="tensor-rank"><div class="wrap rank-layout">
+  <div><h2>Seeing tensor rank</h2>
+  <p>A rank-one tensor is an outer product of three vectors. Its entries are $u_i v_j w_k$. Tensor rank counts the fewest such products needed to build a tensor.</p>
+  <p>Here $e_1$ and $e_2$ are the two coordinate vectors. Each fills one cell in a <span style="white-space:nowrap">$2×2×2$</span> tensor. Together they give the identity matrix when we sum the two slices, so a single outer product cannot suffice.</p>
+  <a href="foundations/#rank">Tensor rank and border rank →</a></div>
+  <figure class="rank-example">
+    <div class="rank-switch" role="group" aria-label="Tensor terms"><button type="button" aria-pressed="true" data-term="both">Both terms</button><button type="button" aria-pressed="false" data-term="first">First only</button><button type="button" aria-pressed="false" data-term="second">Second only</button></div>
+    <div class="rank-slices" id="slices"></div>
+    <figcaption><span id="rank-formula">e₁ ⊗ e₁ ⊗ e₁ + e₂ ⊗ e₂ ⊗ e₂</span><output id="rank-value">Rank 2</output></figcaption>
+  </figure>
 </div></section>
 
 <section class="section" id="contraction"><div class="wrap">
@@ -18,7 +57,7 @@
       <div class="compare-panel">
         <h3>Without softmax</h3>
         <p class="formula">$Q(K^\top v)$</p>
-        <svg class="compare-shape" viewBox="0 0 120 120" aria-hidden="true"><path d="M52 25h16v70H52z" fill="#d9e9dd" stroke="#386451"/><path d="M52 39h16m-16 14h16m-16 14h16m-16 14h16" stroke="#386451"/></svg>
+        <svg class="compare-shape" viewBox="0 0 120 120" aria-hidden="true"><path d="M52 25h16v70H52z" fill="#e3e8ff" stroke="#354da6"/><path d="M52 39h16m-16 14h16m-16 14h16m-16 14h16" stroke="#354da6"/></svg>
         <p class="object-label">Summary vector</p>
         <output class="compare-dimension" id="linear-shape">12 × 1</output>
       </div>

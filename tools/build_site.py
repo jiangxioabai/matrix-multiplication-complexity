@@ -31,7 +31,7 @@ def write(path, text):
 def page(title, slug, body, scripts=""):
     name = "Matrix Multiplication and the Complexity of Attention"
     links = [
-        ("", "Overview"), ("results/", "Results")
+        ("", "Overview"), ("results/", "Results"), ("foundations/", "Foundations")
     ]
     base = "../" if slug else ""
     nav = ""
@@ -44,7 +44,7 @@ def page(title, slug, body, scripts=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Exact and approximate arithmetic complexity of attention, learning, prediction, and verification.">
-<meta name="theme-color" content="#f9f8f3">
+<meta name="theme-color" content="#faf9f6">
 <title>{title} · {name}</title>
 <link rel="canonical" href="{SITE + slug}">
 <link rel="icon" href="{base}assets/matrix-mark.svg" type="image/svg+xml">
@@ -100,7 +100,7 @@ def results():
 <header class="page-intro"><h1>Results</h1>
 <p>Main results by research theme, with their assumptions and theorem references.
 See <a href="{REPO}/blob/main/formalization/coverage.md">Lean coverage</a> for the supporting lemmas verified so far.</p></header>
-<aside class="foundation-link"><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
+<aside class="foundation-link"><a href="../#exponents">Exponent curves</a><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
 <label>Research theme<select data-filter="theme"><option value="">All themes</option>{options}</select></label>

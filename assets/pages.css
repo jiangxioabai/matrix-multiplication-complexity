@@ -12,24 +12,24 @@
 :root {
   color-scheme: light dark;
   --paper: #fdfcf8;
-  --text: #23302d;
-  --muted: #4a5b55;
-  --accent: #245c54;
-  --rule: #cbd5cc;
-  --panel: #f1f3ed;
+  --text: #182347;
+  --muted: #505b75;
+  --accent: #3249a8;
+  --rule: #d6daea;
+  --panel: #eff2fc;
   --button-text: #fffefa;
   font: 100%/1.6 "DM Sans", system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #171e1b;
-    --text: #edf0e9;
-    --muted: #b4c3b9;
-    --accent: #9ad0bc;
-    --rule: #3c5046;
-    --panel: #212d27;
-    --button-text: #172921;
+    --paper: #10142c;
+    --text: #f3f4ff;
+    --muted: #c0c9e5;
+    --accent: #a9baff;
+    --rule: #424967;
+    --panel: #1b2240;
+    --button-text: #111737;
   }
 }
 

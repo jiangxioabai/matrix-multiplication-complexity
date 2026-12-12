@@ -35,7 +35,7 @@ function drawIntermediate(svg, size, square) {
       rect.setAttribute("y", (120 - side) / 2 + row * step);
       rect.setAttribute("width", width / columns - 1);
       rect.setAttribute("height", step - 1);
-      rect.setAttribute("fill", square ? (row === col ? "#a0643c" : "#ebcfb5") : "#659880");
+      rect.setAttribute("fill", square ? (row === col ? "#a0643c" : "#ebcfb5") : "#5269c8");
       grid.append(rect);
     }
   }
@@ -141,7 +141,7 @@ function renderCacheLayer(n, edited, second) {
       cell.setAttribute("width", step - 2);
       cell.setAttribute("height", step - 2);
       const affected = second ? i >= edited : i === edited || j === edited;
-      cell.setAttribute("fill", affected ? "#36765c" : "#dee6d9");
+      cell.setAttribute("fill", affected ? "#425bc2" : "#e4e8f7");
       svg.append(cell);
     }
   }
@@ -197,3 +197,161 @@ if (byId("size-n")) listen(["size-n", "size-d"], renderChain);
 if (byId("score-family")) listen(["score-family", "score-x", "score-shift"], renderScores);
 if (byId("rect-n")) listen(["rect-n", "rect-a"], renderRectangular);
 if (byId("cache-n")) listen(["cache-n", "cache-edit"], renderCache);
+
+// Exploded tensor slices, projected onto a common pair of oblique axes.
+function drawTensorArt(canvas) {
+  const ctx = canvas.getContext("2d");
+  ctx.scale(2, 2);
+  function line(x, y, endX, endY, color) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+  }
+  for (let x = 15; x < 610; x += 18) {
+    for (let y = 10; y < 510; y += 18) {
+      ctx.fillStyle = "rgba(197,208,255,.22)";
+      ctx.fillRect(x, y, 1.3, 1.3);
+    }
+  }
+  const project = (i, j, z) => [310 + (i - j) * 21, 272 + (i + j) * 9 - z * 59];
+  ctx.setLineDash([4, 6]);
+  for (const [i, j] of [[0,0],[12,0],[0,12],[12,12]]) {
+    line(...project(i,j,0), ...project(i,j,4), "#96a8ff");
+  }
+  ctx.setLineDash([]);
+  for (let z = 0; z <= 4; z++) {
+    const middle = z === 2;
+    const gradient = ctx.createLinearGradient(75,0,545,0);
+    gradient.addColorStop(0, middle ? "#f16b41" : "#354bb4");
+    gradient.addColorStop(1, middle ? "#ffb087" : "#809cff");
+    for (let i = 0; i < 12; i++) {
+      for (let j = 0; j < 12; j++) {
+        const [x,y] = project(i,j,z);
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.lineTo(x+20,y+8.5);
+        ctx.lineTo(x,y+17);
+        ctx.lineTo(x-20,y+8.5);
+        ctx.closePath();
+        const bright = i === j || i + j === 11;
+        ctx.fillStyle = bright ? (middle ? "#fff2c8" : "#dce5ff") : gradient;
+        ctx.globalAlpha = bright ? .96 : .72 + .19 * Math.cos(i*.8+j*.6+z);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = middle ? "#ffd5ae" : "#b5c6ff";
+        ctx.lineWidth = .55;
+        ctx.stroke();
+      }
+    }
+    for (const side of [-1,1]) {
+      const [x,y] = project(12,12,z);
+      ctx.fillStyle = middle ? "#db5b34" : "#4c5ea9";
+      ctx.beginPath();
+      ctx.moveTo(x,y);
+      ctx.lineTo(x+side*252,y-108);
+      ctx.lineTo(x+side*252,y-103);
+      ctx.lineTo(x,y+5);
+      ctx.fill();
+    }
+  }
+}
+
+function growthExponents(a) {
+  const softmax = a <= .5 ? 2 : 2 + (2*a-1)**2 / (4*a);
+  return [2+a, softmax, 1+a+a*a/4];
+}
+
+function renderGrowth() {
+  const a = Number(byId("growth-width").value) / 100;
+  output("growth-width", a.toFixed(2));
+  const values = growthExponents(a);
+  ["direct-exp","fast-exp","poly-exp"].forEach((id,i) => text(id,values[i].toFixed(3)));
+  text("curve-note", a === 1 ? "At square width, both attention exponents meet at 2.25." :
+    a <= .5 ? "The softmax curve stays flat at 2 until the width reaches √N." :
+    "Above √N, the softmax exponent increases toward 2.25.");
+  const canvas = byId("growth-plot");
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale,scale);
+  const x = v => 38 + (w-54)*v;
+  const y = v => h-32 - (h-55)*(v-1)/2;
+  ctx.font = '12px "DM Sans", sans-serif';
+  ctx.fillStyle = "#555e7d";
+  ctx.textAlign = "right";
+  for (let tick = 1; tick <= 3; tick += .5) {
+    ctx.fillText(tick.toFixed(1), 29, y(tick)+4);
+    ctx.fillStyle = "#e1e4f0";
+    ctx.fillRect(x(0),y(tick),x(1)-x(0),1);
+    ctx.fillStyle = "#555e7d";
+  }
+  ctx.textAlign = "center";
+  for (let tick = 0; tick <= 1; tick += .25) ctx.fillText(String(tick),x(tick),h-9);
+  ctx.setLineDash([4,4]);
+  ctx.strokeStyle = "#69718c";
+  ctx.beginPath();
+  ctx.moveTo(x(a),y(1));
+  ctx.lineTo(x(a),y(3));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ["#c95c30","#354ed0","#8952b1"].forEach((color,i) => {
+    ctx.beginPath();
+    for (let step = 0; step <= 200; step++) {
+      const v = step/200;
+      ctx.lineTo(x(v),y(growthExponents(v)[i]));
+    }
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x(a),y(values[i]),5.6,0,2*Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+}
+
+function selectTensorTerms(selected) {
+  const first = selected !== "second", second = selected !== "first";
+  const slices = byId("slices");
+  slices.replaceChildren();
+  for (let k = 0; k < 2; k++) {
+    const plane = document.createElement("div");
+    const label = document.createElement("strong");
+    label.textContent = "Slice " + (k+1);
+    plane.append(label);
+    for (let index = 0; index < 4; index++) {
+      const active = k === 0 ? first && index === 0 : second && index === 3;
+      const cell = document.createElement("span");
+      cell.textContent = active ? "1" : "0";
+      if (active) cell.className = "filled";
+      plane.append(cell);
+    }
+    slices.append(plane);
+  }
+  const terms = [];
+  if (first) terms.push("e₁ ⊗ e₁ ⊗ e₁");
+  if (second) terms.push("e₂ ⊗ e₂ ⊗ e₂");
+  text("rank-formula",terms.join(" + "));
+  text("rank-value","Rank " + terms.length);
+  for (const button of document.querySelectorAll("[data-term]")) {
+    button.setAttribute("aria-pressed",String(button.dataset.term === selected));
+  }
+}
+
+if (byId("growth-plot")) {
+  drawTensorArt(byId("tensor-art"));
+  listen(["growth-width"],renderGrowth);
+  new ResizeObserver(renderGrowth).observe(byId("growth-plot"));
+  for (const button of document.querySelectorAll("[data-term]")) {
+    button.addEventListener("click",() => selectTensorTerms(button.dataset.term));
+  }
+  selectTensorTerms("both");
+}

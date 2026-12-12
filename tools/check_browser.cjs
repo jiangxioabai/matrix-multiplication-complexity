@@ -34,6 +34,17 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
   }
   if(name !== "tablet"){
     await page.goto(root);
+    assert.equal(await page.locator("#poly-exp").innerText(),"1.563");
+    await page.locator("#growth-width").press("End");
+    assert.deepEqual(await page.locator(".curve-key output").allTextContents(),["3.000","2.250","2.250"]);
+    await page.locator("#growth-width").press("Home");
+    assert.deepEqual(await page.locator(".curve-key output").allTextContents(),["2.000","2.000","1.000"]);
+    for (const term of ["first","second","both"]) {
+      await page.locator('[data-term="'+term+'"]').click();
+      const rank = term === "both" ? 2 : 1;
+      assert.equal(await page.locator("#rank-value").innerText(),"Rank " + rank);
+      assert.equal(await page.locator("#slices .filled").count(),rank);
+    }
     assert.equal(await page.locator("#linear-cost").isVisible(),false);
     assert.match(await page.locator("#chain-output").innerText(),/128 × 1/);
     assert.equal(await page.locator("#entry-ratio").innerText(),"1,365.3×");
@@ -61,8 +72,8 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     await page.locator("#cache-edit").press("End");
     assert.match(await page.locator("#cache-second-caption").innerText(),/8 of 36/);
     await page.locator("#cache-edit").press("ArrowLeft");
-    assert.equal(await page.locator('#cache-first-diagram rect[fill="#36765c"]').count(),8);
-    assert.equal(await page.locator('#cache-second-diagram rect[fill="#36765c"]').count(),15);
+    assert.equal(await page.locator('#cache-first-diagram rect[fill="#425bc2"]').count(),8);
+    assert.equal(await page.locator('#cache-second-diagram rect[fill="#425bc2"]').count(),15);
     await page.locator("#cache-edit").press("Home");
     await page.locator("#cache-n").press("End");
     assert.match(await page.locator("#cache-first-caption").innerText(),/12 of 78 scores/);
@@ -86,7 +97,7 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     await page.goto(root+"results/");
     assert.equal(await page.locator("h1").innerText(),"Results");
     assert.equal(await page.locator("#filters select").count(),1);
-    assert.equal(await page.locator("header nav a[href*=foundations]").count(),0);
+    assert.equal(await page.locator("header nav a[href*=foundations]").count(),1);
     assert.ok(await page.locator("main a[href*=foundations]").count() >= 12);
     assert.equal(await page.locator(".result:visible").count(),papers.length);
     await page.locator("[data-filter=theme]").selectOption("resources");
