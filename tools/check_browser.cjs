@@ -36,6 +36,7 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     await page.goto(root);
     assert.equal(await page.locator("#linear-cost").isVisible(),false);
     assert.match(await page.locator("#chain-output").innerText(),/128 × 1/);
+    assert.equal(await page.locator("#entry-ratio").innerText(),"1,365.3×");
     await page.getByText("Show direct multiplication counts",{exact:true}).click();
     assert.equal(await page.locator("#linear-cost").isVisible(),true);
     assert.match(await page.locator("#linear-cost").innerText(),/3,072/);
@@ -49,6 +50,7 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.match(await page.locator("#linear-cost").innerText(),/131,072/);
     await page.locator("#size-n").press("Home");
     assert.equal(await page.locator("#size-d").inputValue(),"8");
+    assert.equal(await page.locator("#entry-ratio").innerText(),"8×");
     assert.match(await page.locator("#linear-shape").innerText(),/8 × 1/);
     await page.getByText("Show direct multiplication counts",{exact:true}).click();
     assert.equal(await page.locator("#linear-cost").isVisible(),false);
@@ -56,6 +58,12 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.match(await page.locator("#cache-second-caption").innerText(),/36 of 36 scores/);
     assert.deepEqual(await page.locator(".cache-axis").allTextContents(),["Key","Query","Key","Query"]);
     assert.equal(await page.locator(".edit-marker").count(),2);
+    await page.locator("#cache-edit").press("End");
+    assert.match(await page.locator("#cache-second-caption").innerText(),/8 of 36/);
+    await page.locator("#cache-edit").press("ArrowLeft");
+    assert.equal(await page.locator('#cache-first-diagram rect[fill="#36765c"]').count(),8);
+    assert.equal(await page.locator('#cache-second-diagram rect[fill="#36765c"]').count(),15);
+    await page.locator("#cache-edit").press("Home");
     await page.locator("#cache-n").press("End");
     assert.match(await page.locator("#cache-first-caption").innerText(),/12 of 78 scores/);
     assert.match(await page.locator("#cache-second-caption").innerText(),/78 of 78 scores/);

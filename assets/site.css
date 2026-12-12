@@ -61,8 +61,12 @@ p{margin:0 0 1em}p:last-child{margin-bottom:0}
 .operation-details summary{cursor:pointer;color:var(--accent);font-weight:650}
 .operation-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1rem}
 .operation-details dd{margin:0;font-weight:700}
-.cache-controls{grid-template-columns:minmax(120px,20rem)}
-.cache-comparison .compare-panel svg{width:min(100%,170px);margin:auto auto .5rem}
+.size-insight{display:flex;justify-content:center;align-items:center;gap:.3rem 1rem;flex-wrap:wrap;text-align:center;padding:.7rem;border-top:1px solid var(--rule);font-size:.9rem}
+.size-insight output{font-size:1.2rem;color:#834e30;font-weight:700;font-variant-numeric:tabular-nums}
+.compare-controls input[type=range]{height:36px}
+.compare-shape{height:auto}
+.cache-comparison .compare-panel svg{max-width:100%}
+.cache-comparison .compare-panel svg{width:min(100%,240px);margin:auto auto .5rem}
 .cache-axis{fill:var(--ink);font-size:18px;font-weight:650}
 .edit-mark{color:#925d35}
 .edit-marker{fill:#925d35}

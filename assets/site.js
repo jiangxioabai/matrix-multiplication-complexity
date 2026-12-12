@@ -20,6 +20,28 @@ function dimensions(prefix) {
   return { n, a, d: Math.ceil(n ** a) };
 }
 
+// Schematic grids grow logarithmically. The labels carry the exact dimensions.
+function drawIntermediate(svg, size, square) {
+  const cells = Math.min(size, Math.ceil(Math.log2(size)) + 3);
+  const side = 32 + 6 * Math.log2(size);
+  const step = side / cells;
+  const columns = square ? cells : 1;
+  const width = square ? side : 14;
+  const grid = document.createDocumentFragment();
+  for (let row = 0; row < cells; row++) {
+    for (let col = 0; col < columns; col++) {
+      const rect = document.createElementNS(svg.namespaceURI, "rect");
+      rect.setAttribute("x", (120 - width) / 2 + col * width / columns);
+      rect.setAttribute("y", (120 - side) / 2 + row * step);
+      rect.setAttribute("width", width / columns - 1);
+      rect.setAttribute("height", step - 1);
+      rect.setAttribute("fill", square ? (row === col ? "#a0643c" : "#ebcfb5") : "#659880");
+      grid.append(rect);
+    }
+  }
+  svg.replaceChildren(grid);
+}
+
 function renderChain() {
   const n = 2 ** Number(byId("size-n").value);
   const width = byId("size-d");
@@ -33,6 +55,10 @@ function renderChain() {
   text("linear-cost", integer.format(2 * n * d) + " multiplications");
   text("softmax-cost", integer.format(n * n * d) + " multiplications");
   text("chain-output", integer.format(n) + " × 1");
+  const [vector, matrix] = document.querySelectorAll("#contraction .compare-shape");
+  drawIntermediate(vector, d, false);
+  drawIntermediate(matrix, n, true);
+  text("entry-ratio", (n * n / d).toLocaleString("en", { maximumFractionDigits: 1 }) + "×");
 }
 
 function renderScores() {
@@ -81,17 +107,18 @@ function renderRectangular() {
   text("rect-quad", "ω(1, " + width + ", " + width + ")");
 }
 
-function renderCacheLayer(n, second) {
+function renderCacheLayer(n, edited, second) {
   const total = n * (n + 1) / 2;
-  const count = second ? total : n;
+  // Causal masking leaves n cells in the union of the edited row and column.
+  const count = second ? total - edited * (edited + 1) / 2 : n;
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 250 257");
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", count + " of " + total + " causal scores may change. Rows are queries and columns are keys. The edited token is key one.");
+  svg.setAttribute("aria-label", count + " of " + total + " causal scores may change. Rows are queries and columns are keys. Edited token: " + (edited + 1));
   const step = 220 / n;
   const gridX = 28;
   const gridY = 35;
-  const markerX = gridX + (step - 2) / 2;
+  const markerX = gridX + edited * step + (step - 2) / 2;
   const marker = document.createElementNS(svg.namespaceURI, "path");
   marker.setAttribute("d", "M" + (markerX - 5) + ",23 h10 l-5,8 z");
   marker.setAttribute("class", "edit-marker");
@@ -113,7 +140,8 @@ function renderCacheLayer(n, second) {
       cell.setAttribute("y", gridY + i * step);
       cell.setAttribute("width", step - 2);
       cell.setAttribute("height", step - 2);
-      cell.setAttribute("fill", second || j === 0 ? "#36765c" : "#dee6d9");
+      const affected = second ? i >= edited : i === edited || j === edited;
+      cell.setAttribute("fill", affected ? "#36765c" : "#dee6d9");
       svg.append(cell);
     }
   }
@@ -125,8 +153,13 @@ function renderCacheLayer(n, second) {
 function renderCache() {
   const n = Number(byId("cache-n").value);
   output("cache-n", n);
-  renderCacheLayer(n, false);
-  renderCacheLayer(n, true);
+  const edit = byId("cache-edit");
+  edit.max = n;
+  const position = Number(edit.value);
+  output("cache-edit", position);
+  text("edit-position", position);
+  renderCacheLayer(n, position - 1, false);
+  renderCacheLayer(n, position - 1, true);
 }
 
 function initializeAtlas() {
@@ -163,4 +196,4 @@ if (typeof renderMathInElement === "function") {
 if (byId("size-n")) listen(["size-n", "size-d"], renderChain);
 if (byId("score-family")) listen(["score-family", "score-x", "score-shift"], renderScores);
 if (byId("rect-n")) listen(["rect-n", "rect-a"], renderRectangular);
-if (byId("cache-n")) listen(["cache-n"], renderCache);
+if (byId("cache-n")) listen(["cache-n", "cache-edit"], renderCache);
