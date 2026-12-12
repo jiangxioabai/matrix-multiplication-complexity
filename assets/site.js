@@ -20,26 +20,31 @@ function dimensions(prefix) {
   return { n, a, d: Math.ceil(n ** a) };
 }
 
-// Schematic grids grow logarithmically. The labels carry the exact dimensions.
+function graphic(tag, attributes, label) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+  if (label !== undefined) node.textContent=label;
+  return node;
+}
+
+// Schematic dimensions grow logarithmically. Labels give the exact sizes.
 function drawIntermediate(svg, size, square) {
   const cells = Math.min(size, Math.ceil(Math.log2(size)) + 3);
   const side = 32 + 6 * Math.log2(size);
-  const step = side / cells;
   const columns = square ? cells : 1;
   const width = square ? side : 14;
-  const grid = document.createDocumentFragment();
-  for (let row = 0; row < cells; row++) {
-    for (let col = 0; col < columns; col++) {
-      const rect = document.createElementNS(svg.namespaceURI, "rect");
-      rect.setAttribute("x", (120 - width) / 2 + col * width / columns);
-      rect.setAttribute("y", (120 - side) / 2 + row * step);
-      rect.setAttribute("width", width / columns - 1);
-      rect.setAttribute("height", step - 1);
-      rect.setAttribute("fill", square ? (row === col ? "#a0643c" : "#ebcfb5") : "#5269c8");
-      grid.append(rect);
-    }
+  svg.setAttribute("viewBox","-20 -8 160 136");
+  const face = graphic("g",{transform:"translate(60 60) skewY(-10) translate("+(-width/2)+" "+(-side/2)+")",stroke:"#33291f","stroke-width":.65});
+  face.append(graphic("path",{d:"M0 0l-7 -6h"+width+"l7 6Z", fill:"#ffb18a"}),
+    graphic("path",{d:"M0 0l-7 -6v"+side+"l7 6Z",fill:"#d84113"}));
+  for(let row=0; row<cells; row++) for(let col=0; col<columns; col++){
+    face.append(graphic("rect",{x:col*width/columns,y:row*side/cells,width:width/columns,height:side/cells,
+      fill:!square || row===col ? "#ff662e" : "#fff9ee"}));
   }
-  svg.replaceChildren(grid);
+  const edge=width+7;
+  face.append(graphic("path",{d:"M"+edge+" 0h4m-2 0v"+side+"m-2 0h4",fill:"none"}),
+    graphic("text",{x:edge+5,y:side/2+3,stroke:"none","font-size":10,"font-style":"italic"},square?"N":"d"));
+  svg.replaceChildren(face);
 }
 
 function renderChain() {
@@ -141,10 +146,16 @@ function renderCacheLayer(n, edited, second) {
       cell.setAttribute("width", step - 2);
       cell.setAttribute("height", step - 2);
       const affected = second ? i >= edited : i === edited || j === edited;
-      cell.setAttribute("fill", affected ? "#425bc2" : "#e4e8f7");
+      cell.setAttribute("class", affected ? "affected" : "unchanged");
+      cell.setAttribute("rx",1.6);
       svg.append(cell);
     }
   }
+  // The diagonal separates causal scores from masked future positions.
+  for (let i=0;i<n;i++) for (let j=i+1;j<n;j++) {
+    svg.append(graphic("circle",{cx:gridX+(j+.5)*step-1,cy:gridY+(i+.5)*step-1,r:1.1,fill:"#cbc2b4"}));
+  }
+  svg.append(graphic("path",{d:"M"+markerX+" 34v219",stroke:"#39271c","stroke-dasharray":"3 4"}));
   const layer = second ? "second" : "first";
   byId("cache-" + layer + "-diagram").replaceChildren(svg);
   text("cache-" + layer + "-caption", count + " of " + total + " scores may change.");
@@ -290,32 +301,36 @@ function renderGrowth() {
   const x = v => 38 + (w-54)*v;
   const y = v => h-32 - (h-55)*(v-1)/2;
   ctx.font = '12px "DM Sans", sans-serif';
-  ctx.fillStyle = "#555e7d";
+  ctx.fillStyle = "#5b524b";
   ctx.textAlign = "right";
   for (let tick = 1; tick <= 3; tick += .5) {
     ctx.fillText(tick.toFixed(1), 29, y(tick)+4);
-    ctx.fillStyle = "#e1e4f0";
+    ctx.fillStyle = "#ded7ca";
     ctx.fillRect(x(0),y(tick),x(1)-x(0),1);
-    ctx.fillStyle = "#555e7d";
+    ctx.fillStyle = "#5b524b";
   }
   ctx.textAlign = "center";
   for (let tick = 0; tick <= 1; tick += .25) ctx.fillText(String(tick),x(tick),h-9);
   ctx.setLineDash([4,4]);
-  ctx.strokeStyle = "#69718c";
+  ctx.fillStyle="#ff602c18";
+  ctx.fillRect(x(a)-5,y(3),10,y(1)-y(3));
+  ctx.strokeStyle = "#8b776b";
   ctx.beginPath();
   ctx.moveTo(x(a),y(1));
   ctx.lineTo(x(a),y(3));
   ctx.stroke();
   ctx.setLineDash([]);
-  ["#c95c30","#354ed0","#8952b1"].forEach((color,i) => {
+  ["#29241f","#e74710","#895431"].forEach((color,i) => {
     ctx.beginPath();
     for (let step = 0; step <= 200; step++) {
       const v = step/200;
       ctx.lineTo(x(v),y(growthExponents(v)[i]));
     }
     ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
+    ctx.setLineDash(i===2 ? [7,4] : []);
+    ctx.lineWidth = i===1 ? 3 : 2.2;
     ctx.stroke();
+    ctx.setLineDash([]);
     ctx.beginPath();
     ctx.arc(x(a),y(values[i]),5.6,0,2*Math.PI);
     ctx.fillStyle = color;
@@ -329,21 +344,24 @@ function renderGrowth() {
 function selectTensorTerms(selected) {
   const first = selected !== "second", second = selected !== "first";
   const slices = byId("slices");
-  slices.replaceChildren();
-  for (let k = 0; k < 2; k++) {
-    const plane = document.createElement("div");
-    const label = document.createElement("strong");
-    label.textContent = "Slice " + (k+1);
-    plane.append(label);
-    for (let index = 0; index < 4; index++) {
-      const active = k === 0 ? first && index === 0 : second && index === 3;
-      const cell = document.createElement("span");
-      cell.textContent = active ? "1" : "0";
-      if (active) cell.className = "filled";
-      plane.append(cell);
+  const model = graphic("svg",{viewBox:"0 0 400 310",role:"img",
+    "aria-label":"Two tensor slices. Slice 1: "+(first?"one at row 1, column 1":"zero")+
+      ". Slice 2: "+(second?"one at row 2, column 2":"zero")+". All other entries are zero."});
+  model.append(graphic("path",{d:"M67 83v144M195 19v144M323 83v144M195 147v144",
+    stroke:"#847462","stroke-dasharray":"4 4"}));
+  for(let k=1;k>=0;k--){
+    const y=19+144*k;
+    for(let i=0;i<2;i++) for(let j=0;j<2;j++){
+      const active=i===k && j===k && (k===0?first:second);
+      const x=195+(j-i)*64, top=y+(i+j)*32;
+      model.append(graphic("path",{d:"M"+x+" "+top+"l64 32 -64 32 -64 -32Z",
+        class:active?"filled":"empty",stroke:"#27211b","stroke-width":1.4}),
+        graphic("text",{x,y:top+39,"text-anchor":"middle","font-size":23},active?1:0));
     }
-    slices.append(plane);
+    model.append(graphic("path",{d:"M282 "+(y+40)+"h36l12 -12",stroke:"#695d52",fill:"none"}),
+      graphic("text",{x:333,y:y+22,"font-size":17}, "Slice "+(k+1)));
   }
+  slices.replaceChildren(model);
   const terms = [];
   if (first) terms.push("e₁ ⊗ e₁ ⊗ e₁");
   if (second) terms.push("e₂ ⊗ e₂ ⊗ e₂");

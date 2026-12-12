@@ -96,8 +96,8 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     await page.locator("#cache-edit").press("End");
     assert.match(await page.locator("#cache-second-caption").innerText(),/8 of 36/);
     await page.locator("#cache-edit").press("ArrowLeft");
-    assert.equal(await page.locator('#cache-first-diagram rect[fill="#425bc2"]').count(),8);
-    assert.equal(await page.locator('#cache-second-diagram rect[fill="#425bc2"]').count(),15);
+    assert.equal(await page.locator('#cache-first-diagram rect.affected').count(),8);
+    assert.equal(await page.locator('#cache-second-diagram rect.affected').count(),15);
     await page.locator("#cache-edit").press("Home");
     await page.locator("#cache-n").press("End");
     assert.match(await page.locator("#cache-first-caption").innerText(),/12 of 78 scores/);

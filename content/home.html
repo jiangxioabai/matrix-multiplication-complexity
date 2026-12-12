@@ -97,6 +97,7 @@
         <output class="compare-dimension" id="softmax-shape">128 × 128</output>
       </div>
     </div>
+    <p class="scale-note">Schematic grids use logarithmic scaling. Labels give exact dimensions.</p>
     <div class="size-insight"><span>Score matrix entries ÷ summary entries</span><output id="entry-ratio">1,365.3×</output></div>
     <figcaption class="shared-output"><strong>Same output shape</strong> <output id="chain-output">128 × 1</output></figcaption>
   </figure>
@@ -124,7 +125,7 @@
       <div class="compare-panel"><h3>First layer</h3><div id="cache-first-diagram"></div><p id="cache-first-caption" class="compare-count">8 of 36 scores may change.</p><p class="muted">The edited query and key can change.</p></div>
       <div class="compare-panel"><h3>Second layer</h3><div id="cache-second-diagram"></div><p id="cache-second-caption" class="compare-count">36 of 36 scores may change.</p><p class="muted">Queries from the edit onward can change.</p></div>
     </div>
-    <figcaption><span class="edit-mark" aria-hidden="true">▼</span> Edited key <span id="edit-position">1</span>. Dark cells mark scores that may depend on the edit.</figcaption>
+    <figcaption><span class="edit-mark" aria-hidden="true">▼</span> Edited key <span id="edit-position">1</span>. Orange cells mark scores that may depend on the edit.</figcaption>
   </figure>
   <p class="section-copy cache-result">The third layer’s KV cache stores projections of the second layer’s output. At square width, the proof shows that one edit can make restoring the full cache as costly, in arithmetic exponent, as recomputing it. <a href="results/#exact-transformer-cache-updates">Cache-update theorem</a></p>
 </div></section>
