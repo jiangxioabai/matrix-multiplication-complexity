@@ -47,22 +47,26 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
   }
   if(name !== "tablet"){
     await page.goto(root);
-    const knot = page.locator("#knot");
-    const original = await knot.evaluate(canvas => canvas.toDataURL());
-    await page.locator("#rotate-knot").click();
-    assert.ok(await knot.evaluate(canvas => canvas.toDataURL()) !== original);
+    const product = page.locator("#product");
+    const original = await product.evaluate(canvas => canvas.toDataURL());
+    await page.locator("#next-entry").click();
+    assert.ok(await product.evaluate(canvas => canvas.toDataURL()) !== original);
     assert.equal(await page.locator(".study-grid a").count(),4);
     assert.equal(await page.locator("#poly-exp").innerText(),"1.563");
     await page.locator("#growth-width").press("End");
     assert.deepEqual(await page.locator(".curve-key output").allTextContents(),["3.000","2.250","2.250"]);
     await page.locator("#growth-width").press("Home");
     assert.deepEqual(await page.locator(".curve-key output").allTextContents(),["2.000","2.000","1.000"]);
+    await page.locator('.study-grid a[href="#tensor-rank"]').click();
+    await page.locator("#tensor-rank").waitFor();
     for (const term of ["first","second","both"]) {
       await page.locator('[data-term="'+term+'"]').click();
       const rank = term === "both" ? 2 : 1;
       assert.equal(await page.locator("#rank-value").innerText(),"Rank " + rank);
       assert.equal(await page.locator("#slices .filled").count(),rank);
     }
+    await page.locator('.study-grid a[href="#contraction"]').click();
+    await page.locator("#contraction").waitFor();
     assert.equal(await page.locator("#linear-cost").isVisible(),false);
     assert.match(await page.locator("#chain-output").innerText(),/128 × 1/);
     assert.equal(await page.locator("#entry-ratio").innerText(),"1,365.3×");
@@ -83,6 +87,8 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.match(await page.locator("#linear-shape").innerText(),/8 × 1/);
     await page.getByText("Show direct multiplication counts",{exact:true}).click();
     assert.equal(await page.locator("#linear-cost").isVisible(),false);
+    await page.locator('.study-grid a[href="#cache-experiment"]').click();
+    await page.locator("#cache-experiment").waitFor();
     assert.match(await page.locator("#cache-first-caption").innerText(),/8 of 36 scores/);
     assert.match(await page.locator("#cache-second-caption").innerText(),/36 of 36 scores/);
     assert.deepEqual(await page.locator(".cache-axis").allTextContents(),["Key","Query","Key","Query"]);
@@ -97,6 +103,8 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     assert.match(await page.locator("#cache-first-caption").innerText(),/12 of 78 scores/);
     assert.match(await page.locator("#cache-second-caption").innerText(),/78 of 78 scores/);
     assert.equal(await page.locator("#score-family, #rect-n").count(),0);
+    await page.locator('.study-grid a[href="#contraction"]').click();
+    await page.locator("#contraction").waitFor();
     await page.getByRole("link",{name:"Explore score differences"}).click();
     assert.match(page.url(),/foundations\/#score-differences$/);
     const before = await page.locator(".prob-row span:last-child").allTextContents();

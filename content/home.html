@@ -7,8 +7,8 @@
     <p class="byline">By <a href="mailto:jiangt@ios.ac.cn">Tao Jiang</a> and <a href="mailto:gaomb@ios.ac.cn">Minbo Gao</a> <small>Equal contribution</small></p>
   </div>
   <figure class="sculpture">
-    <canvas id="knot" width="1440" height="1200" role="img" aria-label="A trefoil knot drawn as a continuous mesh with three overlapping loops"></canvas>
-    <figcaption><span>Trefoil knot · (2, 3)</span><button type="button" id="rotate-knot" aria-label="Rotate trefoil knot">↻ Rotate</button></figcaption>
+    <canvas id="product" width="1440" height="1200" role="img" aria-label="One row of A and one column of B determine an entry of AB"></canvas>
+    <figcaption><output id="entry"></output><button type="button" id="next-entry">Next entry &rarr;</button></figcaption>
   </figure>
 </div></section>
 <nav class="lab-nav wrap" id="studies" aria-label="Interactive studies">
@@ -20,6 +20,7 @@
     <a href="#cache-experiment"><canvas width="600" height="260" aria-hidden="true"></canvas><span>Cache updates</span></a>
   </div>
 </nav>
+<div class="reader">
 <section class="section" id="exponents"><div class="wrap">
   <h2>How width changes the cost</h2>
   <p class="section-copy">For $N$ queries of width $d=\lceil N^a\rceil$, compare the powers of $N$ in three arithmetic costs. A lower curve means slower growth as $N$ increases.</p>
@@ -107,6 +108,7 @@
   <p class="section-copy cache-result">The third layer’s KV cache stores projections of the second layer’s output. At square width, the proof shows that one edit can make restoring the full cache as costly, in arithmetic exponent, as recomputing it. <a href="results/#exact-transformer-cache-updates">Cache-update theorem</a></p>
 </div></section>
 
+</div>
 __LANDSCAPE__
 <div class="wrap">
   <p class="muted">The organization and presentation of this overview were inspired by <a href="https://liuchliuch.github.io/countinglib/#research">CountingLib</a>.</p>

@@ -293,3 +293,27 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
  .page-intro h1{margin:0;font-size:clamp(3rem,5vw,4.8rem)}
  .page-intro>p:last-child{margin:0;max-width:54ch}
 }
+.lab-nav{padding-bottom:0}
+.study-grid{gap:.65rem}
+.study-grid a{display:flex;align-items:center;padding:.65rem .35rem;border-radius:5px;border:2px solid transparent}
+.study-grid a[aria-current]{border-color:var(--ink)}
+.study-grid canvas{width:37%;margin:.35rem 0}
+.study-grid span{padding:0;line-height:1.15;font-size:clamp(.83rem,1.15vw,1rem)}
+.study-grid span:after{display:none}
+.reader{padding:1.4rem 0 3rem}
+.reader .section{padding:0;border:0;background:none}
+.reader .section>.wrap{box-sizing:border-box;border:1px solid var(--rule);background:#fffefa;border-radius:6px;padding:clamp(1.1rem,3vw,2.65rem)}
+.reader h2{font-size:clamp(1.8rem,3vw,2.65rem);letter-spacing:-.035em}
+.reader .section-copy{max-width:82ch}
+.reader .curve-layout{gap:3.5%;margin:1.25rem 0}
+.reader .curve-plot,.reader .rank-example{background:#f7f5ee;border:0;border-radius:4px}
+.reader .source-note{margin-bottom:0}
+.reader .curve-key output{font-size:2.1rem}
+@media(max-width:760px){
+ .study-grid{gap:.45rem}
+ .study-grid span{font-size:.8rem}
+ .reader{padding:1rem 0 2rem}
+ .reader .curve-layout{gap:1rem}
+ .reader .curve-key output{font-size:1.55rem}
+ .sculpture figcaption{gap:.5rem;font-size:.68rem;flex-wrap:wrap}
+}

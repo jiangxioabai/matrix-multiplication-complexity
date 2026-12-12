@@ -198,62 +198,72 @@ if (byId("score-family")) listen(["score-family", "score-x", "score-shift"], ren
 if (byId("rect-n")) listen(["rect-n", "rect-a"], renderRectangular);
 if (byId("cache-n")) listen(["cache-n", "cache-edit"], renderCache);
 
-// Sweep a tube around the trefoil, then paint its mesh from back to front.
-function drawKnot(angle) {
-  const ctx = byId("knot").getContext("2d");
-  const {sin, cos, PI} = Math;
+
+// The two vertical edges use the same summation index k.
+function drawProduct(i,j) {
+  const ctx = byId("product").getContext("2d");
   ctx.setTransform(2,0,0,2,0,0);
   ctx.clearRect(0,0,720,600);
-  const path = t => {
-    const x = sin(t) + 2*sin(2*t);
-    const y = cos(t) - 2*cos(2*t);
-    const z = -sin(3*t);
-    return [x*cos(angle)-z*sin(angle),y,x*sin(angle)+z*cos(angle)];
-  };
-  const rings = 210, sides = 40;
-  const mesh = [];
-  for (let i = 0; i < rings; i++) {
-    const t = 2*PI*i/rings;
-    const center = path(t);
-    const tangent = path(t+.001).map((v,k) => v-center[k]);
-    const [a,b,c] = tangent.map(v => v/Math.hypot(...tangent));
-    const d = Math.hypot(a,b);
-    const ring = [];
-    for (let j = 0; j < sides; j++) {
-      const u = 2*PI*j/sides;
-      const x = center[0] + .59*(-b*cos(u)-a*c*sin(u))/d;
-      const y = center[1] + .59*(a*cos(u)-b*c*sin(u))/d;
-      ring.push([x*cos(.24)-y*sin(.24),x*sin(.24)+y*cos(.24),center[2]+.59*d*sin(u)]);
-    }
-    mesh.push(ring);
-  }
-  const points = mesh.flat();
-  const bounds = [0,1].map(k => {
-    const coords = points.map(p => p[k]);
-    const low = Math.min(...coords), high = Math.max(...coords);
-    return {mid:(low+high)/2, span:high-low};
-  });
-  const scale = Math.min(694/bounds[0].span,580/bounds[1].span);
-  const faces = [];
-  mesh.forEach((ring,i) => {
-    const next = mesh[(i+1)%rings];
-    ring.forEach((point,j) => {
-      const k = (j+1)%sides;
-      const vertices = [point,next[j],next[k],ring[k]];
-      faces.push({vertices,depth:vertices.reduce((sum,v)=>sum+v[2],0)/4,red:i<70});
-    });
-  });
-  ctx.lineWidth = 1.25;
-  ctx.lineJoin = "round";
-  for (const {vertices,red,depth} of faces.sort((a,b)=>a.depth-b.depth)) {
+  const ink = "#29231f", red = "#fc5624";
+  const top = (x,y) => [360+24*(x+y-10),154+12*(x-y)];
+  const left = (x,k) => [94+24*x,192+12*x+25*k];
+  const right = (y,k) => [386+24*y,312-12*y+25*k];
+  function path(points,fill,width=1,color=ink) {
     ctx.beginPath();
-    for (const [x,y] of vertices) ctx.lineTo(360+(x-bounds[0].mid)*scale,300+(y-bounds[1].mid)*scale);
-    ctx.closePath();
-    ctx.fillStyle = red ? (depth>0 ? "#ff784f" : "#f85b36") : (depth>0 ? "#fffaf0" : "#e5e2da");
-    ctx.strokeStyle = red ? "#8e220e" : "#252421";
-    ctx.fill();
+    points.forEach(p=>ctx.lineTo(...p));
+    if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
     ctx.stroke();
   }
+  ctx.setLineDash([4,5]);
+  for(const x of [0,10]){
+    path([top(x,0),left(x,0)],null);
+    path([top(10,x),right(x,0)],null);
+    path([left(10,x),right(0,x)],null);
+  }
+  ctx.setLineDash([]);
+  function face(point,base,highlight) {
+    for(let x=0;x<10;x++) for(let y=0;y<10;y++){
+      path([point(x,y),point(x+1,y),point(x+1,y+1),point(x,y+1)],highlight(x,y)||base,.85);
+    }
+    path([point(0,0),point(10,0),point(10,10),point(0,10),point(0,0)],null,2);
+  }
+  face(left,"#fff5e6",x=>x===i && red);
+  face(right,"#ddd7ce",y=>y===j && "#ed4315");
+  face(top,"#fffefa",(x,y)=>x===i && y===j ? red :
+    (x===i && y<j || y===j && x>i) && "#ffcead");
+  const cell=top(i+.5,j+.5);
+  ctx.setLineDash([5,4]);
+  path([left(i+.5,0),top(i+.5,0),cell,top(10,j+.5),right(j+.5,0)],null,2);
+  ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(...cell,5,0,Math.PI*2);ctx.fillStyle=ink;ctx.fill();
+  ctx.font="italic 39px Georgia,serif";
+  ctx.fillText("A",40,307);
+  ctx.fillText("B",655,307);
+  ctx.fillText("AB",559,83);
+  text("entry","Row "+(i+1)+" \u00b7 Column "+(j+1)+" = (AB)"+String.fromCharCode(8321+i,8321+j));
+}
+
+function setupStudies() {
+  const links = [...document.querySelectorAll(".study-grid a")];
+  function select() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest(".reader > section");
+    if (!panel && location.hash && location.hash !== "#studies" && links.some(link => link.hasAttribute("aria-current"))) return;
+    for (const link of links) {
+      const section = byId(link.hash.slice(1));
+      section.hidden = section !== (panel || byId("exponents"));
+      if (section.hidden) link.removeAttribute("aria-current");
+      else link.setAttribute("aria-current","location");
+    }
+    if (panel) (target === panel ? byId("studies") : target).scrollIntoView();
+  }
+  for (const link of links) link.addEventListener("click",event=>{
+    if (link.hash===location.hash) { event.preventDefault(); select(); }
+  });
+  window.addEventListener("hashchange",select);
+  select();
 }
 
 function drawStudyPreview(canvas,index) {
@@ -391,12 +401,14 @@ function selectTensorTerms(selected) {
 }
 
 if (byId("growth-plot")) {
-  let angle = .25;
-  drawKnot(angle);
-  byId("rotate-knot").addEventListener("click", () => {
-    angle += Math.PI / 6;
-    drawKnot(angle);
+  let entry = 0;
+  const examples = [[3,5],[6,2],[1,7],[7,6],[4,3]];
+  drawProduct(...examples[entry]);
+  byId("next-entry").addEventListener("click", () => {
+    entry = (entry + 1) % examples.length;
+    drawProduct(...examples[entry]);
   });
+  setupStudies();
   document.querySelectorAll(".study-grid canvas").forEach(drawStudyPreview);
   listen(["growth-width"],renderGrowth);
   new ResizeObserver(renderGrowth).observe(byId("growth-plot"));
