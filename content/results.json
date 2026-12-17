@@ -133,6 +133,16 @@
       "reference": "Theorems 3.1 and 4.1", "tools": ["rank","rectangular","differentiation","reductions"]
     },
     {
+      "id": "limited-randomness", "theme": "related-computations", "short": "Verification with limited randomness", "kind": "Matching bounds", "model": "Randomized exact real computation trees",
+      "question": "How does the number of random bits affect the arithmetic cost of verifying a matrix product?",
+      "theorem": "For a square product and $\\kappa\\log_2 n+o(\\log n)$ fair bits, the optimal nonlinear gate exponent is $\\omega(\\alpha,1,\\alpha)$ with $\\alpha=\\max\\{0,1-\\kappa/2\\}$. The optimal total cost exponent is $\\max\\{2,\\omega(\\alpha,1,\\alpha)\\}$. Both exponents also hold for worst-input expected cost.",
+      "scope": "The fair-bit formula assumes fixed positive soundness error and a constant acceptance gap. Theorem 3.1 also covers polynomially many equiprobable seeds using the certification threshold. Nonlinear gates include all multiplications, divisions, exponentials, and logarithms.",
+      "baseline": "Deterministic verification has the matrix multiplication exponent. Kimbrel and Sinha attain quadratic time at constant error using $\\log_2 n+O(1)$ bits.",
+      "proof": "Encode row and column blocks by polynomials for the upper bound. For the lower bound, use families of accepting computations to extract linear measurements from a common output perturbation, then bound the border rank of the projected product.",
+      "reference": "Theorem 3.1", "tools": ["rank","rectangular","differentiation","reductions"],
+      "open": "Determine the optimal exponents for all real rectangular product shapes."
+    },
+    {
       "id": "delta-rule-work-depth", "theme": "learning", "short": "Delta-rule readouts", "kind": "Matching bounds", "model": "Arithmetic circuits",
       "question": "How much arithmetic can many readouts share when their recurrence parameters agree?",
       "theorem": "For length $N$, width $d=N$ and $m=N^{b+o(1)}$ channels, $0<b\\leq1$, the optimal work exponent is $1-b+\\omega(1,b,b)$.",

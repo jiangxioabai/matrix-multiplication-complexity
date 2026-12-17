@@ -9,7 +9,13 @@ fs.mkdirSync(screenshotDir, { recursive: true });
 const browser = await chromium.launch({channel: process.env.SITE_CHROME || "chrome", headless:true});
 const root = process.env.SITE_URL || "http://127.0.0.1:8765/";
 const papers = require("../content/results.json").papers;
-const paths = ["", "results/", "foundations/", ...papers.map(p=>"preprints/"+p.id+"/")];
+const paperPaths = papers.map(p => `preprints/${p.id}/`);
+const leanLinks = new Map(paperPaths.map(paperPath => {
+  const html = fs.readFileSync(path.join(__dirname, "..", paperPath, "index.html"), "utf8");
+  const links = [...html.matchAll(/<a class="lean-link" href="([^"]+)">/g)].map(match => match[1]);
+  return [paperPath, links];
+}));
+const paths = ["", "results/", "foundations/", ...paperPaths];
 const errors = [];
 for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["mobile",390,844]]) {
   const page = await browser.newPage({ viewport:{ width,height } });
@@ -19,10 +25,11 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     await page.goto(root+path);
     await page.evaluate(() => document.fonts.ready);
     if (!path || path === "results/" || path.startsWith("preprints/")) {
-      const links = page.locator("a.lean-link");
-      assert.equal(await links.count(), path.startsWith("preprints/") ? 1 : papers.length, path);
-      for (const link of await links.all()) {
-        assert.match(await link.getAttribute("href"), /\/formalization\/MatrixComplexityLean\/\w+\.lean#L\d+$/);
+      const links = await page.locator("a.lean-link").evaluateAll(elements => elements.map(link => link.href));
+      const expected = leanLinks.get(path) ?? [...leanLinks.values()].flat();
+      assert.deepEqual(links.sort(), [...expected].sort(), path);
+      for (const link of links) {
+        assert.match(link, /\/formalization\/MatrixComplexityLean\/\w+\.lean#L\d+$/);
       }
     }
     if (path === "results/") {

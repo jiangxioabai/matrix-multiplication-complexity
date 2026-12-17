@@ -1,6 +1,6 @@
 # Lean formalization
 
-This Lean project verifies supporting mathematical results for all
+This Lean project verifies supporting mathematical results for
 13 papers indexed on the [research website](https://jiangxioabai.github.io/matrix-multiplication-complexity/).
 The per-paper theorem statements and proofs are primarily in
 [Papers.lean](./MatrixComplexityLean/Papers.lean), grouped by paper namespace.

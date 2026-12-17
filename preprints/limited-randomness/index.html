@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Verifying Matrix Products with Limited Randomness</title>
+  <link rel="canonical" href="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/limited-randomness/">
+  <link rel="stylesheet" href="../../assets/pages.css?v=1c567eb5f0d8">
+  <meta name="description" content="Abstract and PDF of Verifying Matrix Products with Limited Randomness, a preprint by Tao Jiang and Minbo Gao.">
+  <meta name="citation_title" content="Verifying Matrix Products with Limited Randomness">
+  <meta name="citation_author" content="Tao Jiang">
+  <meta name="citation_author" content="Minbo Gao">
+  <meta name="citation_publication_date" content="2026/12/17">
+  <meta name="citation_pdf_url" content="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/limited-randomness/paper.pdf">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="shell nav" aria-label="Site navigation">
+      <a class="brand" href="../../"><img src="../../assets/matrix-mark.svg?v=957e727adfbe" alt=""> Matrix Complexity</a>
+      <div class="paper-nav"><a href="../../results/#limited-randomness">Results</a><a href="https://github.com/jiangxioabai/matrix-multiplication-complexity">GitHub</a></div>
+    </nav>
+  </header>
+  <main id="main" class="shell paper">
+    <header class="paper-heading">
+      <p class="kicker">Verification</p>
+      <h1>Verifying Matrix Products with Limited Randomness</h1>
+      <p class="authors">Tao Jiang and Minbo Gao</p>
+      <p class="publication-date">Preprint, version 5 · <time datetime="2026-12-17">December 17, 2026</time></p>
+      <div class="paper-links">
+        <a class="action" href="paper.pdf" type="application/pdf">Read PDF</a>
+        <a href="#citation">BibTeX</a>
+        <a href="../../foundations/#rectangular">Mathematical Foundations</a>
+      </div>
+    </header>
+    <section class="reading" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>We determine how the arithmetic cost of verifying a square matrix product depends on the number of random bits available to an exact real computation tree. Deterministic verification has the same exponent as matrix multiplication, whereas logarithmically many random bits suffice for quadratic time.</p>
+      <p>For matrices of order <math><mi>n</mi></math>, suppose the verifier has <math><mrow><mi>κ</mi><msub><mi>log</mi><mn>2</mn></msub><mi>n</mi><mo>+</mo><mi>o</mi><mo>(</mo><mi>log</mi><mi>n</mi><mo>)</mo></mrow></math> fair bits, a fixed positive soundness error, and a constant acceptance gap. The optimal exponent for the number of nonlinear gates is</p>
+      <math display="block"><mrow><mi>ω</mi><mo>(</mo><mi>α</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>α</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>α</mi><mo>=</mo><mi>max</mi><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>−</mo><mi>κ</mi><mo>/</mo><mn>2</mn><mo>}</mo><mo>.</mo></mrow></math>
+      <p>This exponent corresponds to matrix multiplication with outer dimensions <math><msup><mi>n</mi><mi>α</mi></msup></math> and inner dimension <math><mi>n</mi></math>. We count all multiplications, including those by constants, as well as divisions, exponentials, and logarithms. The optimal exponent for total cost is the maximum of this exponent and two, the lower bound imposed by input access. A sublogarithmic bit budget leaves the deterministic exponent unchanged. Attaining a nonlinear exponent of one requires twice as many bits, to leading order, as the classical logarithmic-bit verifier uses.</p>
+      <p>Both exponents also hold for worst-input expected cost. The upper bound encodes row and column blocks by polynomials. For the lower bound, we consider accepting computations that jointly determine the product even when the differentials of all tests vanish on the graph. By perturbing the inputs independently while imposing a common output error, we recover linear measurements of the product in the limit.</p>
+    </section>
+    <figure class="reading paper-figure" id="paper-figure">
+      <img src="figure.png" width="1030" height="340" loading="lazy" alt="At bit budgets of zero, half log base two of n, log base two of n, and twice log base two of n, the compressed outer dimension is n, n to the three-quarters, square root of n, and one, respectively.">
+      <figcaption>Figure 1 from the preprint. The bit budget reduces the number of rows of the left factor and the number of columns of the right factor. The inner dimension stays fixed.</figcaption>
+    </figure>
+    <section class="reading citation" aria-labelledby="citation">
+      <h2 id="citation">Citation</h2>
+      <pre><code>@unpublished{jiang-gao-limited-randomness,
+  title  = {Verifying Matrix Products with Limited Randomness},
+  author = {Jiang, Tao and Gao, Minbo},
+  year   = {2026},
+  note   = {Preprint, version 5},
+  url    = {https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/limited-randomness/}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="shell footer">Tao Jiang and Minbo Gao</footer>
+</body>
+</html>

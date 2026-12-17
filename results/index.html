@@ -30,7 +30,7 @@ See <a href="https://github.com/jiangxioabai/matrix-multiplication-complexity/bl
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
 <label>Research theme<select data-filter="theme"><option value="">All themes</option><option value="attention">Attention Kernels and Precision</option><option value="resources">Computational Resource Tradeoffs</option><option value="related-computations">Prediction and Verification</option><option value="learning">Learning and Recurrence</option></select></label>
 </div>
-<p class="muted" id="result-count" role="status">13 papers</p>
+<p class="muted" id="result-count" role="status">14 papers</p>
 <p class="empty" id="no-results" hidden>No papers match these filters.</p>
 <article class="result" id="exact-polynomial-attention" data-theme="attention">
 <p class="label">Attention Kernels and Precision</p><h2><a href="../preprints/exact-polynomial-attention/">The Arithmetic Complexity of Exact Polynomial Attention</a></h2>
@@ -175,6 +175,19 @@ See <a href="https://github.com/jiangxioabai/matrix-multiplication-complexity/bl
 </dl>
 <p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p></details>
 <div class="result-foot"><span>Theorems 3.1 and 4.1</span><div class="inline-links"><a href="../preprints/deterministic-matrix-product-verification/">Abstract</a><a href="../preprints/deterministic-matrix-product-verification/paper.pdf">PDF</a><a href="../preprints/deterministic-matrix-product-verification/#citation">BibTeX</a><a class="lean-link" href="https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/VerificationArithmeticPaths.lean#L315">Lean lemmas</a></div></div>
+</article><article class="result" id="limited-randomness" data-theme="related-computations">
+<p class="label">Prediction and Verification</p><h2><a href="../preprints/limited-randomness/">Verifying Matrix Products with Limited Randomness</a></h2>
+<p class="result-question">How does the number of random bits affect the arithmetic cost of verifying a matrix product?</p>
+<div class="statement"><p class="label">Main result</p><p>For a square product and $\kappa\log_2 n+o(\log n)$ fair bits, the optimal nonlinear gate exponent is $\omega(\alpha,1,\alpha)$ with $\alpha=\max\{0,1-\kappa/2\}$. The optimal total cost exponent is $\max\{2,\omega(\alpha,1,\alpha)\}$. Both exponents also hold for worst-input expected cost.</p></div>
+<details class="proof-details"><summary>Assumptions, proof and related work</summary>
+<dl class="fields">
+<div><dt>Model and scope</dt><dd><strong>Randomized exact real computation trees.</strong> The fair-bit formula assumes fixed positive soundness error and a constant acceptance gap. Theorem 3.1 also covers polynomially many equiprobable seeds using the certification threshold. Nonlinear gates include all multiplications, divisions, exponentials, and logarithms.</dd></div>
+<div><dt>Benchmark or prior work</dt><dd>Deterministic verification has the matrix multiplication exponent. Kimbrel and Sinha attain quadratic time at constant error using $\log_2 n+O(1)$ bits.</dd></div>
+<div><dt>Proof ingredients</dt><dd>Encode row and column blocks by polynomials for the upper bound. For the lower bound, use families of accepting computations to extract linear measurements from a common output perturbation, then bound the border rank of the projected product.</dd></div>
+<div><dt>Open question</dt><dd>Determine the optimal exponents for all real rectangular product shapes.</dd></div>
+</dl>
+<p class="result-methods"><strong>Related foundations</strong> <a href="../foundations/#rank">Tensor rank and border rank</a> · <a href="../foundations/#rectangular">Rectangular multiplication</a> · <a href="../foundations/#differentiation">Automatic and mixed differentiation</a> · <a href="../foundations/#reductions">Computational reductions</a></p></details>
+<div class="result-foot"><span>Theorem 3.1</span><div class="inline-links"><a href="../preprints/limited-randomness/">Abstract</a><a href="../preprints/limited-randomness/paper.pdf">PDF</a><a href="../preprints/limited-randomness/#citation">BibTeX</a></div></div>
 </article><article class="result" id="delta-rule-work-depth" data-theme="learning">
 <p class="label">Learning and Recurrence</p><h2><a href="../preprints/delta-rule-work-depth/">The Arithmetic Complexity of Batched Delta-Rule Readouts</a></h2>
 <p class="result-question">How much arithmetic can many readouts share when their recurrence parameters agree?</p>

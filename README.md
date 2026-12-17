@@ -124,6 +124,13 @@ Can returning only an index, a scalar, or a yes/no answer avoid the cost of the 
   [Abstract](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/deterministic-matrix-product-verification/) · [PDF](./preprints/deterministic-matrix-product-verification/paper.pdf) · [BibTeX](./preprints/deterministic-matrix-product-verification/README.md#citation) · [Lean lemmas](https://github.com/jiangxioabai/matrix-multiplication-complexity/blob/368a52b900268a2ea82f7678d01c2a7608d8397a/formalization/MatrixComplexityLean/VerificationArithmeticPaths.lean#L315)
 
   <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/deterministic-matrix-product-verification/figure.png"><img src="./preprints/deterministic-matrix-product-verification/figure.png" width="440" alt="Residual potential before and after a linear tilt"></a>
+- **[Verifying Matrix Products with Limited Randomness](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/limited-randomness/)**
+
+  With $\kappa\log_2 n+o(\log n)$ fair bits, fixed positive soundness error, and a constant acceptance gap, the optimal nonlinear gate exponent for square matrix product verification is $\omega(\alpha,1,\alpha)$, where $\alpha=\max\{0,1-\kappa/2\}$. The optimal total cost exponent is the larger of two and the nonlinear gate exponent.
+
+  [Abstract](https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/limited-randomness/) · [PDF](./preprints/limited-randomness/paper.pdf) · [BibTeX](./preprints/limited-randomness/README.md#citation)
+
+  <a href="https://jiangxioabai.github.io/matrix-multiplication-complexity/preprints/limited-randomness/figure.png"><img src="./preprints/limited-randomness/figure.png" width="440" alt="Compressed matrix product shapes at four random-bit budgets"></a>
 
 ### IV. Learning and Recurrence
 
@@ -160,5 +167,5 @@ When inputs share structure or outputs are aggregated, which independent product
 
 ## Lean formalization
 
-The repository includes machine-checked core lemmas for all 13 papers. See the
+The repository includes machine-checked supporting lemmas for 13 papers. See the
 [formalization overview and coverage map](./formalization/README.md).

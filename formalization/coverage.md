@@ -1,6 +1,6 @@
 # Coverage
 
-Each of the website's 13 papers has at least one verified supporting lemma in
+The 13 papers listed here each have at least one verified supporting lemma in
 [`MatrixComplexityLean/Papers.lean`](./MatrixComplexityLean/Papers.lean) or the
 modules linked below.
 These are supporting results; the papers' full asymptotic complexity theorems
