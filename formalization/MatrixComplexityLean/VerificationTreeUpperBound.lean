@@ -1,4 +1,4 @@
-import MatrixComplexityLean.VerificationArithmeticPaths
+import MatrixComplexityLean.VerificationModel
 import MatrixComplexityLean.VerificationUpperBound
 
 /-!
@@ -102,6 +102,66 @@ private theorem finishOneComparison_accepts {n : ℕ} (P : ArithmeticCircuits.Pr
       (0 < augmented.eval (Sum.elim x y) test.succ - augmented.eval (Sum.elim x y) 0 ∧ False) ↔ _
   simp [hreg, htest, hzero]
 
+private theorem prependCircuit_allPaths {n : ℕ} (P : ArithmeticCircuits.Program ℝ I J n)
+    (next : ArithmeticDecisionTree (I ⊕ J) n) :
+    (prependCircuit P next).allPaths .empty [] = next.allPaths (arithmeticProgram P) [] := by
+  induction P with
+  | empty => rfl
+  | push prev gate ih => exact ih (.step (arithmeticGate gate) next)
+
+private theorem prependCircuit_legal {n : ℕ} (P : ArithmeticCircuits.Program ℝ I J n)
+    (test : Fin n) (M : VerifierModel) :
+    (prependCircuit P (finishOneComparison test)).Legal M := by
+  have hprim : (arithmeticProgram P).UsesPrimitives Set.univ M.primitives := by
+    clear test
+    induction P with
+    | empty => trivial
+    | push prev g ih =>
+      cases g <;> simp [arithmeticProgram,arithmeticGate,Program.UsesPrimitives,ih]
+  unfold ArithmeticDecisionTree.Legal
+  rw [prependCircuit_allPaths]
+  let R := (arithmeticProgram P).push (Gate.constant 0)
+  have hprim' : R.UsesPrimitives Set.univ M.primitives := ⟨hprim,Set.mem_univ _⟩
+  constructor
+  · intro p hp
+    simp only [finishOneComparison,ArithmeticDecisionTree.allPaths,List.map_nil,List.mem_append,
+      List.mem_singleton] at hp
+    rcases hp with (rfl|rfl)|rfl <;> exact hprim'
+  · intro q
+    have hreg : R.StandardRegularAt q := ⟨arithmeticProgram_regular P q,trivial⟩
+    have hs (s : PathSign) (h : s.holds (R.eval q test.succ - R.eval q 0)) :
+        (ArithmeticPath.mk _ R [⟨test.succ,0,s⟩]).realized q :=
+      ⟨hreg, by simpa only [List.forall_mem_singleton,PathTest.difference] using h⟩
+    simp only [finishOneComparison,ArithmeticDecisionTree.allPaths,List.map_nil,List.mem_append,
+      List.mem_singleton,or_and_right,exists_or,exists_eq_left]
+    exact (lt_trichotomy (R.eval q test.succ - R.eval q 0) 0).elim
+      (fun h => Or.inl (Or.inl (hs .negative h))) (fun h => h.elim
+        (fun e => Or.inl (Or.inr (hs .zero e))) (fun p => Or.inr (hs .positive p)))
+
+/-- The upper bound uses one comparison in the same finite decision tree
+model used for the accepting-path lower bound. -/
+theorem exists_legal_arithmeticDecisionTree_verifier {m k p n : ℕ}
+    (P : ArithmeticCircuits.MatrixProgram ℝ m k p n) (out : Fin m → Fin p → Fin n)
+    (hcorrect : ∀ (A : Mat m k ℝ) (B : Mat k p ℝ) i j,
+      P.eval (RingHom.id ℝ) (fun a => A a.1 a.2) (fun b => B b.1 b.2) (out i j) =
+        (A * B) i j) :
+    ∃ T : ArithmeticDecisionTree ((Fin m × Fin k) ⊕
+        ((Fin k × Fin p) ⊕ (Fin m × Fin p))) 0,
+      T.maximumCost = P.arithmeticCost + 3 * (m * p) + 1 ∧ T.comparisonBound = 1 ∧
+      (∀ M, T.Legal M) ∧
+      ∀ (A : Mat m k ℝ) (B : Mat k p ℝ) (C : Mat m p ℝ),
+        T.accepts .empty (Sum.elim (fun i => A i.1 i.2)
+          (Sum.elim (fun j => B j.1 j.2) (fun l => C l.1 l.2))) ↔ A * B = C := by
+  obtain ⟨_, Q, test, hcost, haccept⟩ := exists_single_comparison_verifier P out hcorrect
+  refine ⟨prependCircuit Q (finishOneComparison test), ?_, ?_, prependCircuit_legal Q test, ?_⟩
+  · rw [prependCircuit_maximumCost, hcost]
+    rfl
+  · rw [prependCircuit_comparisonBound]
+    rfl
+  · intro A B C
+    rw [prependCircuit_accepts, finishOneComparison_accepts]
+    exact haccept A B C
+
 /-- The upper bound uses one comparison in the same finite decision tree
 model used for the accepting-path lower bound. -/
 theorem exists_arithmeticDecisionTree_verifier {m k p n : ℕ}
@@ -115,15 +175,8 @@ theorem exists_arithmeticDecisionTree_verifier {m k p n : ℕ}
       ∀ (A : Mat m k ℝ) (B : Mat k p ℝ) (C : Mat m p ℝ),
         T.accepts .empty (Sum.elim (fun i => A i.1 i.2)
           (Sum.elim (fun j => B j.1 j.2) (fun l => C l.1 l.2))) ↔ A * B = C := by
-  obtain ⟨_, Q, test, hcost, haccept⟩ := exists_single_comparison_verifier P out hcorrect
-  refine ⟨prependCircuit Q (finishOneComparison test), ?_, ?_, ?_⟩
-  · rw [prependCircuit_maximumCost, hcost]
-    rfl
-  · rw [prependCircuit_comparisonBound]
-    rfl
-  · intro A B C
-    rw [prependCircuit_accepts, finishOneComparison_accepts]
-    exact haccept A B C
+  obtain ⟨T,hc,ht,_,hv⟩ := exists_legal_arithmeticDecisionTree_verifier P out hcorrect
+  exact ⟨T,hc,ht,hv⟩
 
 end
 

@@ -1,0 +1,3269 @@
+{
+  "exact-polynomial-attention": {
+    "title": "The Arithmetic Complexity of Exact Polynomial Attention",
+    "sha256": "eb85b98e2d8a800bf999241507cfe4b4526a237fc9cb787303416f5bde3a61e6",
+    "entry": "ResultsPolynomialAttention",
+    "assumptions": "Positive width, N ≥ 2 and fixed positive even degree. Width exponents use 0 < a ≤ 1. The paper's Hypothesis 2.3 is retained for the conditional numeric formulas, gaps and thresholds. Hypothesis23 needs only the equal-outer normalized triples (1,t,1) with t > 0.",
+    "goals": [
+      {
+        "page": 5,
+        "ref": "3.4, local direction",
+        "claim": "Local regular eACs give division-free numerator circuits, uniformly over all nonempty open domains.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.attention_fanin",
+          "MatrixComplexity.ExactPolynomialAttention.recover_local_numerator",
+          "MatrixComplexity.CircuitWork.local_polynomial_simulation",
+          "MatrixComplexity.ExactPolynomialAttention.local_to_polynomial"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.4, global direction",
+        "claim": "A globally correct circuit of size at most 2B + N and the two constant-factor comparisons.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.circuit_comparison"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "3.5 and 3.6",
+        "claim": "Kernel substitution, finite-size monotonicity up to constants and monotonicity of the limsup exponent.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.df_polynomial_kernel",
+          "MatrixComplexity.ExactPolynomialAttention.degree_monotone",
+          "MatrixComplexity.ExactPolynomialAttention.gamma_mono"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.1",
+        "claim": "Matching quadratic growth with a local lower bound at every 0 < a ≤ 1.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.quadratic_exact",
+          "MatrixComplexity.DeltaRule.rankOmega_longFirst"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.2, numerical formula",
+        "claim": "Conditional evaluation of the quadratic exponent.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.quadratic_formula"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.2, softmax",
+        "claim": "Strict comparison below 1 and equality at 1 under Hypothesis 2.3.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.Communication.exp_log_span",
+          "MatrixComplexity.ExactPolynomialAttention.projected_differences_rank",
+          "MatrixComplexity.ExactPolynomialAttention.softmax_lower",
+          "MatrixComplexity.ExactPolynomialAttention.softmax_corollary",
+          "MatrixComplexity.ExactPolynomialAttention.quadratic_comparison",
+          "MatrixComplexity.ExactPolynomialAttention.quadratic_endpoint"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.2 and 5.3",
+        "claim": "Realize the direct sum by differentiation and prove the local degree-dependent exponent bound.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.Selectors.direct_sum_inside",
+          "MatrixComplexity.ExactPolynomialAttention.degree_dependent_lower",
+          "MatrixComplexity.ExactPolynomialAttention.lower_rank_formula",
+          "MatrixComplexity.DeltaRule.rankOmega_equalOuter"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.3, Eq. (4) and 5.4",
+        "claim": "Substitute Hypothesis 2.3 and separate every higher even degree from the quadratic exponent for 0 < a < 1.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.lower_explicit",
+          "MatrixComplexity.ExactPolynomialAttention.higher_gap"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "6.1",
+        "claim": "Global circuits at the minimum of the score and balanced feature exponents, including the case σa > 1.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.score_order",
+          "MatrixComplexity.ExactPolynomialAttention.feature_order",
+          "MatrixComplexity.ExactPolynomialAttention.two_evaluation_orders",
+          "MatrixComplexity.ExactPolynomialAttention.upper_rank_formula",
+          "MatrixComplexity.ExactPolynomialAttention.gamma_bounds"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.2",
+        "claim": "Conditional crossover of the two bounds, including equality at the threshold.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.explicit_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.3, polynomial part",
+        "claim": "Unconditional score-order and exact square bounds, plus conditional separation for small widths.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.at_most_score_order",
+          "MatrixComplexity.ExactPolynomialAttention.square_exact",
+          "MatrixComplexity.ExactPolynomialAttention.low_width_separation"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.3, softmax",
+        "claim": "Compare every even degree with exact softmax and derive the strict conditional inequalities.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.softmax_corollary",
+          "MatrixComplexity.ExactPolynomialAttention.softmax_exponent",
+          "MatrixComplexity.ExactPolynomialAttention.complexity_landscape"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 12,
+        "ref": "B.1",
+        "claim": "The conditional lower and upper bounds differ for each higher even degree at every interior width.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.bounds_separate"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 13,
+        "ref": "B.2",
+        "claim": "The critical set is empty or a final segment. Its square endpoint is 2. Conditional necessary threshold.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.softmax_corollary",
+          "MatrixComplexity.ExactPolynomialAttention.critical_degrees",
+          "MatrixComplexity.ExactPolynomialAttention.critical_square",
+          "MatrixComplexity.ExactPolynomialAttention.critical_necessary"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 13,
+        "ref": "B.2, limit",
+        "claim": "Convergence as degree increases and the conditional numerical lower bound on the limit.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.degree_limit"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 13,
+        "ref": "C.1, all widths",
+        "claim": "Constant-factor equivalence of computing distinct moments and evaluation with independent coefficients. Both suffice for attention.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.Multipoint.transpositions",
+          "MatrixComplexity.ExactPolynomialAttention.Multipoint.attention_of_moments"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 13,
+        "ref": "C.1, batched regime",
+        "claim": "Extract moments on any local domain if d^(r−1) ≤ HN. Compare all three costs, including the ceiling-width boundary.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.ExactPolynomialAttention.Multipoint.local_moments",
+          "MatrixComplexity.ExactPolynomialAttention.Multipoint.moments_comparison",
+          "MatrixComplexity.ExactPolynomialAttention.Multipoint.moments_boundary"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "Local bounds hold even without connectedness. The reverse direction in C.1 uses interpolation for repeated slots, and its constant may depend on the batch bound H. Exact rank uses ordinary big-O infima with ceilings. The selector-capacity discussion and secondary homogeneous variants are outside this coverage. The global one-channel comparison from page 5 is proved here. The program trace spans the score differences. Their mixed derivatives at zero give the rectangular product tensor with one reference column removed. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03).",
+    "references": {},
+    "verification": "The entry and its 172 local dependencies compiled with Lean 4.34.1. All 45 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "grade_note": "The numerical exponents and gap thresholds retain Hypothesis 2.3 from the paper."
+  },
+  "strassen-and-tensor-attention": {
+    "title": "Matrix Multiplication Lower Bounds for Strassen Attention and a Faster Algorithm for Tensor Attention",
+    "sha256": "1821e54662be76efc78f045a6aa49e9b6f9baedab3840d05992d5b51322b8df7",
+    "entry": "ResultsStrassenTensor",
+    "assumptions": "Independent real inputs and scalar values, positive widths, and N ≥ 2 in local rank lower bounds. The numerical exponents, optimized improvement, cubic interval and separation retain Hypothesis 2.1. Proposition 5.2(3) additionally retains Zhou’s weighted graph tensor bound, in its fixed K4 power specialization `WeightedGraph4` from [Theorem 1.2](https://arxiv.org/pdf/2610.34273).",
+    "goals": [
+      {
+        "page": 5,
+        "ref": "3.1",
+        "claim": "Local unrestricted Strassen eACs yield R(N,N−1,N−1) ≤ 1152s from normalized outputs alone.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TensorAttention.mixed_pair",
+          "MatrixComplexity.TensorAttention.trace_work",
+          "MatrixComplexity.TensorAttention.axes",
+          "MatrixComplexity.TensorAttention.mixed_rank",
+          "MatrixComplexity.TensorAttention.descend",
+          "MatrixComplexity.TensorAttention.trace_rank",
+          "MatrixComplexity.TensorAttention.theorem_3_1"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.2",
+        "claim": "Local score multiplication rank R(N,d,N−1) ≤ 2s by lifting the rational trace span and extracting mixed coefficients.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TensorAttention.difference_mem",
+          "MatrixComplexity.TensorAttention.trace_mixed",
+          "MatrixComplexity.TensorAttention.two_slices",
+          "MatrixComplexity.TensorAttention.theorem_3_2",
+          "MatrixComplexity.TensorAttention.finite_lower"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.3",
+        "claim": "Uniform exponent ω for 1 ≤ d ≤ N, and max of ω and ω(1,a,1) at every positive power. Local lower and simultaneous global upper bounds.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TensorAttention.square_lower",
+          "MatrixComplexity.TensorAttention.strassen_lower",
+          "MatrixComplexity.TensorAttention.strassen_power",
+          "MatrixComplexity.TensorAttention.strassen_uniform"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.3, numerical",
+        "claim": "Under Hypothesis 2.1 the exponent is 9/4 for a ≤ 1 and a+1+1/(4a) above 1.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.strassen_small",
+          "MatrixComplexity.TensorAttention.strassen_large"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.4",
+        "claim": "Simultaneous injective formal lift fixing the rational base, reducing to the identity, with (12), (13) and (14) on all eligible pairs.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.complex_independence",
+          "MatrixComplexity.TensorAttention.Lifting.retract",
+          "MatrixComplexity.TensorAttention.Lifting.flow_mul",
+          "MatrixComplexity.TensorAttention.Lifting.flow_exp",
+          "MatrixComplexity.TensorAttention.Lifting.flow_log",
+          "MatrixComplexity.TensorAttention.Lifting.lift_coeff",
+          "MatrixComplexity.TensorAttention.Lifting.simultaneous",
+          "MatrixComplexity.TensorAttention.theorem_3_4"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "3.5, lower and exact counts",
+        "claim": "The local exp plus log counts are at least 3N²−4N+1 and N³−N respectively. Both minima are attained. The tensor cost at fixed width is cubic.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TensorAttention.gen_independent",
+          "MatrixComplexity.TensorAttention.tensor_independent",
+          "MatrixComplexity.TensorAttention.combined_lower",
+          "MatrixComplexity.TensorAttention.tensor_lower",
+          "MatrixComplexity.TensorAttention.theorem_3_5",
+          "MatrixComplexity.TensorAttention.cubic"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "3.5, upper",
+        "claim": "Global circuits meet the counts simultaneously with the optimal Strassen work exponent and with tensor work at most CP work plus 6N³+N.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.strassen_circuit",
+          "MatrixComplexity.TensorAttention.work_upper",
+          "MatrixComplexity.TensorAttention.tensor_circuit",
+          "MatrixComplexity.TensorAttention.global_witness"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.1, finite",
+        "claim": "Unequal crossing over the rationals with at most (2(E+H)+1)(2H+1)p(E+H) terms per orientation.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.partitions_mono",
+          "MatrixComplexity.TensorAttention.lemma_4_1"
+        ],
+        "external": [
+          "GradedModes"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.1, growth",
+        "claim": "Height inversion and unequal crossing exponent √(b²+e²) for arbitrary power perturbations.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.inverse_height",
+          "MatrixComplexity.TensorAttention.asymptotic_crossing"
+        ],
+        "external": [
+          "GradedModes",
+          "PartitionLaw"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.2",
+        "claim": "Explicit division-free implementation of the weighted polynomial with exponent B(b,e) for each split.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.Four.separation",
+          "MatrixComplexity.TensorAttention.cross_work",
+          "MatrixComplexity.TensorAttention.weighted_work",
+          "MatrixComplexity.TensorAttention.proposition_4_2"
+        ],
+        "external": [
+          "GradedModes",
+          "PartitionLaw"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.3",
+        "claim": "Monomial diagonal restriction with an induced family of triangles on side N^(a/2+o(1)).",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.behrend_triangles",
+          "MatrixComplexity.TensorAttention.lemma_4_3",
+          "MatrixComplexity.TensorAttention.Triangles.free",
+          "MatrixComplexity.TensorAttention.Triangles.restrict"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.4, baseline",
+        "claim": "Direct CP algorithm and unconditional tensor upper exponent γ(a).",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.baseline",
+          "MatrixComplexity.TensorAttention.baseline_rate"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.4",
+        "claim": "Global tensor circuits with exponent at most max{3,B(a/2,e)} for all 0 < a ≤ 1 and 0 < e < 1.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.scalar_rate",
+          "MatrixComplexity.TensorAttention.scores_from_scalar",
+          "MatrixComplexity.TensorAttention.theorem_4_4"
+        ],
+        "external": [
+          "GradedModes",
+          "PartitionLaw"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.5, optimization",
+        "claim": "Unique optimizer for the dominant term, exact bill, strict improvement for a > 2/3, γ(1) = 25/8, rational enclosures for β*(1) and the cubic cutoff under Hypothesis 2.1.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.split_unique",
+          "MatrixComplexity.TensorAttention.Split.minimum",
+          "MatrixComplexity.TensorAttention.dominant_min",
+          "MatrixComplexity.TensorAttention.bill_exact",
+          "MatrixComplexity.TensorAttention.Split.improvement",
+          "MatrixComplexity.TensorAttention.gamma_value",
+          "MatrixComplexity.TensorAttention.gamma_one",
+          "MatrixComplexity.TensorAttention.linear_certificate",
+          "MatrixComplexity.TensorAttention.Split.cubic_iff",
+          "MatrixComplexity.TensorAttention.cubic_enclosure"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.5, upper",
+        "claim": "Optimized global upper exponent β*(a), at most 3.101038611 at a = 1.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.theorem_4_5",
+          "MatrixComplexity.TensorAttention.tensor_linear"
+        ],
+        "external": [
+          "GradedModes",
+          "PartitionLaw"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "4.5, matching interval",
+        "claim": "Together with the local N³−N lower bound the exponent is three up to the cutoff, uniformly even over intermediate widths.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TensorAttention.tensor_mono",
+          "MatrixComplexity.TensorAttention.tensor_cubic",
+          "MatrixComplexity.TensorAttention.tensor_uniform"
+        ],
+        "external": [
+          "GradedModes",
+          "PartitionLaw"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "5.1, reduction",
+        "claim": "Every local size-s tensor eAC gives CP and scalar nonscalar cost O(s+Nd+d) and O(s+Nd+N³). Both are O(s) for 1 ≤ d ≤ N and N ≥ 2.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TensorAttention.Nonscalar.trace_stored",
+          "MatrixComplexity.TensorAttention.Nonscalar.differences",
+          "MatrixComplexity.TensorAttention.Nonscalar.scores_bound",
+          "MatrixComplexity.TensorAttention.Nonscalar.theorem_5_1"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "5.1, both directions",
+        "claim": "Reverse differentiation costs at most three times the nonscalar count. Scalarization adds at most N³.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.Nonscalar.reverse",
+          "MatrixComplexity.TensorAttention.Nonscalar.scalar_to_cp",
+          "MatrixComplexity.TensorAttention.Nonscalar.cp_to_scalar"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "5.2(1–2)",
+        "claim": "All three grouped ranks equal R(N,d,N²). Every input-once execution costs at least that rank.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.grouping_upper",
+          "MatrixComplexity.TensorAttention.grouping_lower",
+          "MatrixComplexity.TensorAttention.proposition_5_2_grouped",
+          "MatrixComplexity.TensorAttention.grouped_growth",
+          "MatrixComplexity.TensorAttention.last_merge",
+          "MatrixComplexity.TensorAttention.proposition_5_2_network"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "5.2(3)",
+        "claim": "Matching ordinary and real border four-mode exponents γ(a) under the two stated paper assumptions.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.four_lower",
+          "MatrixComplexity.TensorAttention.graph_restrict",
+          "MatrixComplexity.TensorAttention.graph_upper",
+          "MatrixComplexity.TensorAttention.proposition_5_2_four"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 43,
+        "ref": "D.11 and D.12",
+        "claim": "Two explicit orientations, shared subcubic bottom layer and top exponent β*. Each constructed top list has at least N³ slots. Single-orientation conversion requires a factor of at least N^(γ−β*−o(1)) even with cubic allowance.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.Mixed.coalesce",
+          "MatrixComplexity.TensorAttention.Mixed.two_cuts",
+          "MatrixComplexity.TensorAttention.Mixed.count_lower",
+          "MatrixComplexity.TensorAttention.Mixed.cut_rates",
+          "MatrixComplexity.TensorAttention.Mixed.corollary_D11"
+        ],
+        "external": [
+          "GradedModes",
+          "PartitionLaw"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "5.3",
+        "claim": "Every linear matrix map has rank bounded by (2+2N³+6Nd+6N²d) times its rank-one maximum.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.Flatten.factor_chart",
+          "MatrixComplexity.TensorAttention.Flatten.sixteen",
+          "MatrixComplexity.TensorAttention.Flatten.polarize",
+          "MatrixComplexity.TensorAttention.Flatten.theorem_5_3"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 56,
+        "ref": "E.11",
+        "claim": "Grouped powers have the same coefficient form, yielding the asymptotic ceiling with arbitrary matrix sizes and linear maps at each power.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TensorAttention.Flatten.grouped_power",
+          "MatrixComplexity.TensorAttention.Flatten.corollary_E11"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "Local lower bounds allow arbitrary nonempty open valid domains, and work upper bounds are global. The proof uses exact mixed differentials instead of expanding the whole lift to obtain ranks. The independent formal lift is proved too. Centered shifts model the quotient by constants. `Lifting.Recurrences` records a multivariate series by evaluating each homogeneous degree on all rays λ = t y. This determines every coefficient over an infinite field. The two-layer counts in D.12 concern the explicit circuits. The separate orbit-cover bound on all possible two-cut decompositions in D.7, other optional appendix refinements and alternative recursion frameworks are outside this coverage. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03).",
+    "references": {
+      "GradedModes": "The rational graded-operator identity and normalized duality of Claude (Anthropic), 2026, [Appendix B, Lemmas 9–10](https://github.com/anthropics/formal-math/blob/16a5ce41304fcdaea4e0be7c132e1c361dc26da5/eth/paper.pdf), in the arbitrary action-weight form written out in this paper, Appendix B.2–B.3, equations (27)–(29). `GradedModes` asks for block entries of the two operator orders and their normalized sum for every weight E. The second family absorbs 1/H!, and H = 0 uses the identity on every weight. The input contains no complexity estimates. The padding, sign-dependent choice of order and crossing length bound are proved in `lemma_4_1`.",
+      "PartitionLaw": "Hardy and Ramanujan (1918), Asymptotic formulae in combinatory analysis, Proc. London Math. Soc. 17, 75–115. Only log p(h)/√h → κ for some κ > 0 is used, as in Appendix B.2. The inverse height and cost after combining heights are proved in Lean."
+    },
+    "verification": "The entry and its 290 local dependencies compiled with Lean 4.34.1. All 99 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "GradedModes": [
+        "MatrixComplexity.TensorAttention.GradedModes"
+      ],
+      "PartitionLaw": [
+        "MatrixComplexity.TensorAttention.PartitionLaw"
+      ]
+    },
+    "grade_note": "The tensor upper bounds use the graded operator identity with normalized duality and the Hardy–Ramanujan partition asymptotic."
+  },
+  "arbitrarily-accurate-softmax-attention": {
+    "title": "The Arithmetic Cost of Precision in One-Channel Softmax Attention",
+    "sha256": "8db1816cf83b96dcfeffd63caecec05a97fc29d101ccefd3bf13fd7840d36c28",
+    "entry": "ResultsAttentionPrecision",
+    "assumptions": "Deterministic, nonuniform scalar eACs over real numbers with arbitrary real constants. Every arithmetic gate is charged and all gates are regular on an open neighborhood of the input set. The readout has one value channel and unscaled scores. The finite-accuracy error is uniform over inputs and output rows. The rectangular exponent has 0 < α ≤ 1. Original domain and accuracy hypotheses appear in the individual statements.",
+    "goals": [
+      {
+        "page": 2,
+        "ref": "3.2",
+        "claim": "Uniform rational spectral approximation for every precision, with zero transcendental gates and an open regular neighborhood.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.bits_spec",
+          "MatrixComplexity.AttentionPrecision.theorem_3_2"
+        ],
+        "external": [
+          "Q19"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "3.3",
+        "claim": "The exact finite lower bound N(d−L)/2 for fixed accuracy below tanh(L/2).",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.row_used",
+          "MatrixComplexity.AttentionPrecision.fixed_lower",
+          "MatrixComplexity.AttentionPrecision.theorem_3_3"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "3.1 (low precision)",
+        "claim": "Transfer to the cube, quadratic exponent at subpower bit length, both inverse-polynomial inequalities and the power law.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.stable",
+          "MatrixComplexity.AttentionPrecision.in_balls",
+          "MatrixComplexity.AttentionPrecision.score_accuracy",
+          "MatrixComplexity.AttentionPrecision.transfer",
+          "MatrixComplexity.AttentionPrecision.cube_upper",
+          "MatrixComplexity.AttentionPrecision.quadratic",
+          "MatrixComplexity.AttentionPrecision.coarse",
+          "MatrixComplexity.AttentionPrecision.inverse_poly",
+          "MatrixComplexity.AttentionPrecision.inverse_exponent"
+        ],
+        "external": [
+          "Q19"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "Table 1",
+        "claim": "For error 2^(−N^α), bound the exponent between 2 and min(2+α,ω), for every fixed α > 0.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.exact_work",
+          "MatrixComplexity.AttentionPrecision.intermediate",
+          "MatrixComplexity.AttentionPrecision.table_interval"
+        ],
+        "external": [
+          "Q19"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "4.3",
+        "claim": "Sharp finite rectangular exponent bound and the four-block tiling of the full product.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.rank_bound",
+          "MatrixComplexity.AttentionPrecision.Hessian.bound_four",
+          "MatrixComplexity.AttentionPrecision.proposition_4_3"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "4.5–4.7, reduction",
+        "claim": "A common point controls the mixed derivatives on a ball. One bounded integer polynomial graph represents every base point for a fixed circuit.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Oscillation.restrict",
+          "MatrixComplexity.AttentionPrecision.Oscillation.levels",
+          "MatrixComplexity.AttentionPrecision.Oscillation.line_exception",
+          "MatrixComplexity.AttentionPrecision.Oscillation.point",
+          "MatrixComplexity.AttentionPrecision.Hessian.construct",
+          "MatrixComplexity.AttentionPrecision.Mixed.entry_partial",
+          "MatrixComplexity.AttentionPrecision.Mixed.entries_in_image",
+          "MatrixComplexity.AttentionPrecision.Mixed.capture"
+        ],
+        "external": [
+          "Khovanskii"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.8, application",
+        "claim": "Pass from membership of the full block subspace in the Zariski closure to border rank, allowing singular images.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Hessian.independent_coordinates",
+          "MatrixComplexity.AttentionPrecision.Hessian.derivative_rank",
+          "MatrixComplexity.AttentionPrecision.Hessian.arc_limit",
+          "MatrixComplexity.AttentionPrecision.Hessian.border_of_image"
+        ],
+        "external": [
+          "Arcs"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.10, Appendix E",
+        "claim": "Integral test, factored Kronecker weights and simultaneous denominator and distance bounds of the prescribed size.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Hessian.kernel_generators",
+          "MatrixComplexity.AttentionPrecision.Hessian.integer_test",
+          "MatrixComplexity.AttentionPrecision.Hessian.cleared_ne",
+          "MatrixComplexity.AttentionPrecision.Hessian.rational_marker",
+          "MatrixComplexity.AttentionPrecision.Hessian.test_lower",
+          "MatrixComplexity.AttentionPrecision.Hessian.test_variation",
+          "MatrixComplexity.AttentionPrecision.Hessian.bill_gap",
+          "MatrixComplexity.AttentionPrecision.Hessian.separation"
+        ],
+        "external": [
+          "Heintz"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "4.1",
+        "claim": "Finite border size for every domain with nonempty interior, and the sharp growth exponent for every allowed domain family.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Hessian.kernel_generators",
+          "MatrixComplexity.AttentionPrecision.Hessian.independent_coordinates",
+          "MatrixComplexity.AttentionPrecision.border_eventually",
+          "MatrixComplexity.AttentionPrecision.Mixed.common",
+          "MatrixComplexity.AttentionPrecision.Mixed.captured",
+          "MatrixComplexity.AttentionPrecision.Mixed.extended",
+          "MatrixComplexity.AttentionPrecision.Mixed.anchor_block",
+          "MatrixComplexity.AttentionPrecision.Mixed.lower",
+          "MatrixComplexity.AttentionPrecision.theorem_4_1",
+          "MatrixComplexity.AttentionPrecision.border_growth"
+        ],
+        "external": [
+          "Arcs",
+          "Khovanskii",
+          "Heintz"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "4.2",
+        "claim": "Explicit cube accuracy 2^(−2^(M^6)) with M = 1000(N+2)^5, finite bound for 2 ≤ d ≤ N, and rectangular exponent.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Hessian.kernel_generators",
+          "MatrixComplexity.AttentionPrecision.Hessian.independent_coordinates",
+          "MatrixComplexity.AttentionPrecision.Mixed.block_near",
+          "MatrixComplexity.AttentionPrecision.Mixed.choose_step",
+          "MatrixComplexity.AttentionPrecision.Mixed.finite_lower",
+          "MatrixComplexity.AttentionPrecision.theorem_4_2",
+          "MatrixComplexity.AttentionPrecision.finite_growth"
+        ],
+        "external": [
+          "Arcs",
+          "Khovanskii",
+          "Heintz"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "3.1 (high precision)",
+        "claim": "The sharp square exponent for every sequence in the explicit range.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Hessian.kernel_generators",
+          "MatrixComplexity.AttentionPrecision.Hessian.independent_coordinates",
+          "MatrixComplexity.AttentionPrecision.high"
+        ],
+        "external": [
+          "Arcs",
+          "Khovanskii",
+          "Heintz"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "3.1, numerical consequence",
+        "claim": "Specialize to 9/4 and bound the inverse-polynomial cost by O(N^(ω−1/8)).",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.AttentionPrecision.Hessian.kernel_generators",
+          "MatrixComplexity.AttentionPrecision.Hessian.independent_coordinates",
+          "MatrixComplexity.AttentionPrecision.numeric"
+        ],
+        "external": [
+          "Arcs",
+          "Khovanskii",
+          "Heintz",
+          "Q19",
+          "SquareValue"
+        ],
+        "gap": ""
+      }
+    ],
+    "notes": "An alternate proof uses a finite product grid twice, compiling actual first and second partials before invoking the univariate zero bound. The graph has six slots per paid gate and the bank has at most twelve rank terms per gate, which gives the stated constant fourteen. The singular-image step uses Laurent arcs and algebraic derivations. The border theorem works for any set with nonempty interior. The dyadic external matrix product and the optional numerical value of the exponent are identified separately. Secondary remarks and the historical constructions of cited results are outside the scope. The complex differential coordinates are constructed from an infinite transcendence basis over the rationals. A maximal nonzero minor and two Laplace expansions give the bounded integral null vectors without a separate height assumption.",
+    "references": {
+      "Q19": "Q19 Research Report, The arithmetic complexity of finite-accuracy matrix multiplication (26 November 2026), Theorem 55, as cited on pp. 2, 9–10 of this paper. `Q19 b` takes only the dyadic accuracies 2n/2^l, with a uniform constant, a regular rational circuit and operator norm error on both spectral balls. No independent proof of the report or of its reproduction in Appendix A is claimed. The rounding to general accuracy, regular neighborhood, scaling, stability and attention bounds are proved here.",
+      "Arcs": "Laurent polynomial criterion of Lehmkuhl and Lickteig (1989), as stated in Dutta and Lysikov, [Recent Advances in Debordering Methods, Theorem 31, (1) ⇒ (4)](https://arxiv.org/pdf/2510.13049#page=17). `Hessian.Arcs` uses the values on the sequence 1/(n+1) only. Neither a rank statement nor any first-derivative claim is assumed.",
+      "Khovanskii": "Khovanskii, Fewnomials (1991), and Gabrielov and Vorobjov (2004), Theorem 3.1, in the one-variable form of Appendix B, Fact B.1 (p. 15), together with the one-variable regular-value theorem. `Oscillation.Khovanskii` chooses a pair of opposite regular levels for a polynomial of degree at most one in an analytic chain. Each chain of length r used here has derivative degree at most 2r+1. The proof of the chain bound, the crossing argument and both grid counts are internal.",
+      "Heintz": "Heintz (1983), Definability and fast quantifier elimination in algebraically closed fields, TCS 24, 239–277. `Hessian.Heintz` uses the general affine degree consequence for any polynomial map. Bézout bounds the degree of its graph by M to the number of output coordinates, linear projection does not increase degree, and an affine variety is cut out by equations of degree at most its degree. See also [Jeronimo, p. 5](https://mate.dm.uba.ar/~tera2005/ConfJeronimo.pdf#page=5). All integer coefficient, marker and distance estimates in the application are proved in Lean.",
+      "SquareValue": "Only the numerical specialization takes `SquareValue`, the equality rankOmega 1 1 1 = 9/4 reported in OpenAI (2026b), [The matrix multiplication exponent is nine fourths, 24 November edition](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf), cited on p. 2. The symbolic exponent theorems do not use it."
+    },
+    "verification": "The entry and its 221 local dependencies compiled with Lean 4.34.1. All 60 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Q19": [
+        "MatrixComplexity.AttentionPrecision.Q19"
+      ],
+      "Arcs": [
+        "MatrixComplexity.AttentionPrecision.Hessian.Arcs"
+      ],
+      "Khovanskii": [
+        "MatrixComplexity.AttentionPrecision.Oscillation.Khovanskii"
+      ],
+      "Heintz": [
+        "MatrixComplexity.AttentionPrecision.Hessian.Heintz"
+      ],
+      "SquareValue": [
+        "MatrixComplexity.AttentionPrecision.SquareValue"
+      ]
+    },
+    "grade_note": "The proofs use Q19, Theorem 55, a Laurent arc criterion and bounds of Khovanskii and Heintz. The numerical specialization also uses the square exponent."
+  },
+  "preprocessed-softmax-attention": {
+    "title": "Preprocessed Softmax Attention Is as Hard as Matrix Multiplication",
+    "sha256": "9639d934ff6825d21432596cedf7e353aaab4c0cbf708141f5f74dadac68a227",
+    "entry": "ResultsPreprocessedAttention",
+    "assumptions": "Rational dimension and the count at specific keys use the first-coordinate separation in Lemma 3.1. The generic conclusions prove their own null-set quantifiers. Query circuits may depend arbitrarily on the cache. The online statements assume each new query is unrestricted after each history.",
+    "goals": [
+      {
+        "page": 4,
+        "ref": "1.1 / 2.2 (2)",
+        "claim": "A single null set for all batches and all nonconstant value vectors. Twice the local cost dominates real product rank.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.PreprocessedAttention.preprocessed_attention",
+          "MatrixComplexity.PreprocessedAttention.uniform_local_lower",
+          "MatrixComplexity.PreprocessedAttention.differences_mixed",
+          "MatrixComplexity.PreprocessedAttention.cheap_null"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "2.2 (3)",
+        "claim": "Any fixed cache has a global program of cost at most M(B,d,N−1) + 4B(N−1) + B, where M is the minimum division-free work.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PreprocessedAttention.product_spec",
+          "MatrixComplexity.PreprocessedAttention.specialized_scores",
+          "MatrixComplexity.PreprocessedAttention.finish_scores",
+          "MatrixComplexity.PreprocessedAttention.cache_spec",
+          "MatrixComplexity.PreprocessedAttention.cache_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "2.2, final clause",
+        "claim": "Global violations lie in a closed, nowhere dense, null definable set for each batch size.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.CircuitTopology.prune_outputs",
+          "MatrixComplexity.CircuitTopology.bounded_shape",
+          "MatrixComplexity.PreprocessedAttention.globalViolations_def",
+          "MatrixComplexity.PreprocessedAttention.global_exceptional_set"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "Cor. 2.4",
+        "claim": "Single query bounds with the original factors 1/2 and 2d+3.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.PreprocessedAttention.direct_product",
+          "MatrixComplexity.PreprocessedAttention.single_query_upper",
+          "MatrixComplexity.PreprocessedAttention.single_query"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "Cor. 2.5",
+        "claim": "Generic batch exponent at every nonnegative pair of weights. The large-size threshold precedes the choice of keys and values.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.CircuitWork.rankOmega_liminf",
+          "MatrixComplexity.CircuitWork.weighted_work_growth",
+          "MatrixComplexity.PreprocessedAttention.batch_upper_growth",
+          "MatrixComplexity.PreprocessedAttention.batch_lower_growth",
+          "MatrixComplexity.PreprocessedAttention.batch_exponent"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "§3, eq. (7)",
+        "claim": "The same rational matrix recovers all centered score differences throughout the connected open set.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.Functional.LogForms.real_prescribe",
+          "MatrixComplexity.Functional.Variation.stationary",
+          "MatrixComplexity.Functional.Variation.normalized_relation",
+          "MatrixComplexity.PreprocessedAttention.constant_relation_centered_exponentials",
+          "MatrixComplexity.PreprocessedAttention.constant_score_variation",
+          "MatrixComplexity.PreprocessedAttention.differences_projection"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.2",
+        "claim": "Nullity from the mixed rank obstruction on a query neighborhood. The projection argument allows all registers and arbitrary auxiliary predicates.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Tame.Regular.null_closure",
+          "MatrixComplexity.Tame.Regular.smooth_section",
+          "MatrixComplexity.Tame.Regular.choice_and_dimension",
+          "MatrixComplexity.PreprocessedAttention.projected_derivative_rank",
+          "MatrixComplexity.PreprocessedAttention.projected_family_rank",
+          "MatrixComplexity.PreprocessedAttention.projects_form",
+          "MatrixComplexity.PreprocessedAttention.fixed_projection_null",
+          "MatrixComplexity.PreprocessedAttention.lifting_principle",
+          "MatrixComplexity.PreprocessedAttention.lifting_of_wilkie"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "6.1, exact",
+        "claim": "Arbitrary retained state and free preparation between rounds. With a fixed path at each history the minimum is T times the one-query minimum for every cache.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PreprocessedAttention.Online.fixed_bill",
+          "MatrixComplexity.PreprocessedAttention.repeat_optimum",
+          "MatrixComplexity.PreprocessedAttention.online_exact"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "6.1, comparisons",
+        "claim": "Generic worst-case Θ(TNd) for both online models. Even countably many paths at each history are permitted.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.PreprocessedAttention.Online.hard_step",
+          "MatrixComplexity.PreprocessedAttention.Online.hard_sequence",
+          "MatrixComplexity.PreprocessedAttention.online_generic"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.2, sufficiency",
+        "claim": "A globally regular program uses at most B times the rational dimension, by clearing denominators and using rational postprocessing.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PreprocessedAttention.integer_weights",
+          "MatrixComplexity.PreprocessedAttention.key_generators",
+          "MatrixComplexity.PreprocessedAttention.integralMonomial_eval",
+          "MatrixComplexity.PreprocessedAttention.transcendental_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.2, necessity",
+        "claim": "Exact minimum on any nonempty open set, including the entire query space. The generic value is B(N−1), uniform in B and the nonconstant values.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.PreprocessedAttention.dimension_le_of_span",
+          "MatrixComplexity.PreprocessedAttention.generic_keyDimension",
+          "MatrixComplexity.PreprocessedAttention.transcendental_lower",
+          "MatrixComplexity.PreprocessedAttention.transcendental_minimum",
+          "MatrixComplexity.PreprocessedAttention.transcendental_generic"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "The Lean indexing uses N=n+1 and width d+1. The argument for (7) applies an algebraic derivation to the cross-multiplied output and uses Lemma 3.1’s exponential calculation directly, avoiding the Wronskian detour. The lifting theorem uses any real exponential field and an explicit definable score map. Once a rational projection is known only that projection has to be selected smoothly. Neither the conditional numerical illustration in §6.1 nor the changing-cache appendix variant is needed for these results. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03). The regularity modules derive definable selections, differentiable sections on an open set and nullity of the closure for empty interior from o-minimality. The lifting statement has a real exponential specialization using Wilkie’s theorem.",
+    "references": {
+      "Wilkie": "Wilkie (1996), [JAMS 9, 1051–1094](https://doi.org/10.1090/S0894-0347-96-00216-0), as restated by the author in [Theorem 5.2](https://eprints.maths.manchester.ac.uk/1745/1/Bourbaki_Wilkie.pdf). `MatrixComplexity.MatrixProductVerification.Wilkie` supplies an o-minimal real exponential field with real parameters."
+    },
+    "verification": "The entry and its 185 local dependencies compiled with Lean 4.34.1. All 53 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Wilkie": [
+        "MatrixComplexity.MatrixProductVerification.Wilkie"
+      ]
+    },
+    "grade_note": "The generic lower bounds use Wilkie’s theorem on the real exponential field."
+  },
+  "exact-transformer-cache-updates": {
+    "title": "Exact Transformer Cache Updates Are as Hard as Matrix Multiplication",
+    "sha256": "b9a73a7b8e63e61b9be032365f362b6642fcf18c56f8f479a02d24d24ea64ef2",
+    "entry": "ResultsCacheUpdates",
+    "assumptions": "Exact real computation on every edit, free instance-dependent preprocessing, fixed positive depth, one causal attention head. Positions are known. The two placement conventions are quantified separately. Corollary 5.2 alone assumes the stated rectangular exponent formula.",
+    "goals": [
+      {
+        "page": 4,
+        "ref": "3.1",
+        "claim": "Arbitrary preprocessing and regular circuits. Outside a null set twice the work dominates real product rank for any definable left factor with Zariski dense image.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Tame.Regular.null_closure",
+          "MatrixComplexity.Tame.Regular.smooth_section",
+          "MatrixComplexity.Tame.Regular.choice_and_dimension",
+          "MatrixComplexity.TransformerCacheUpdates.lifting_lemma",
+          "MatrixComplexity.TransformerCacheUpdates.online_form",
+          "MatrixComplexity.TransformerCacheUpdates.first_variation",
+          "MatrixComplexity.TransformerCacheUpdates.forward_specializes",
+          "MatrixComplexity.TransformerCacheUpdates.forward_is_polynomial",
+          "MatrixComplexity.TransformerCacheUpdates.Tangent.generic_filter",
+          "MatrixComplexity.TransformerCacheUpdates.Tangent.generic_coordinates",
+          "MatrixComplexity.TransformerCacheUpdates.Tangent.partials",
+          "MatrixComplexity.TransformerCacheUpdates.Tangent.algebraic_slope",
+          "MatrixComplexity.TransformerCacheUpdates.Tangent.real_tangent",
+          "MatrixComplexity.TransformerCacheUpdates.forward_rank",
+          "MatrixComplexity.TransformerCacheUpdates.second_variation",
+          "MatrixComplexity.TransformerCacheUpdates.lifting_of_wilkie"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.1",
+        "claim": "A single scalar generates an algebraically independent normalized matrix with the indicated frequencies.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.paperHardAttention_noPolynomialRelation",
+          "MatrixComplexity.TransformerCacheUpdates.paperExpTable_noPolynomialRelation",
+          "MatrixComplexity.TransformerCacheUpdates.normalizePositiveRows_noPolynomialRelation",
+          "MatrixComplexity.TransformerCacheUpdates.exists_transcendental_in_unit_interval"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.1 (finite)",
+        "claim": "With 1 + m + n ≤ N and p + 4 ≤ d, even a single coordinate and the n by p block of V₃ force half the rank of the n by m by p product.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.third_cache_rank",
+          "MatrixComplexity.TransformerCacheUpdates.third_block_obstruction",
+          "MatrixComplexity.TransformerCacheUpdates.third_layer_lower",
+          "MatrixComplexity.TransformerCacheUpdates.paperThirdValueCache_matrix_product",
+          "MatrixComplexity.TransformerCacheUpdates.hardInput_single_edit"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.1 (asymptotic)",
+        "claim": "For d = Θ(N), and more generally d = N^(1+o(1)), the work exponent for one edit and three layers is the square multiplication exponent.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.linear_width",
+          "MatrixComplexity.CircuitWork.weighted_work_growth"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 12,
+        "ref": "B.1–B.3",
+        "claim": "Exact upper bounds for all projections at arbitrary known positions, with separate blocks for depth two. Fixed weight products are available before the edits.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.scaled_query_recovers_scores",
+          "MatrixComplexity.TransformerCacheUpdates.base_projection",
+          "MatrixComplexity.TransformerCacheUpdates.split_projection",
+          "MatrixComplexity.TransformerCacheUpdates.all_rows",
+          "MatrixComplexity.TransformerCacheUpdates.level_projections",
+          "MatrixComplexity.TransformerCacheUpdates.all_cache_work",
+          "MatrixComplexity.TransformerCacheUpdates.update_mem",
+          "MatrixComplexity.TransformerCacheUpdates.update_upper",
+          "MatrixComplexity.TransformerCacheUpdates.growth_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.2 / Table 1 (L = 1)",
+        "claim": "The exponent is ω(b,a,a). The finite lower bound applies at every depth.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.first_layer_lower",
+          "MatrixComplexity.TransformerCacheUpdates.projection_lower",
+          "MatrixComplexity.TransformerCacheUpdates.base_growth",
+          "MatrixComplexity.TransformerCacheUpdates.growing_width"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.2 (L = 2, positive width exponent)",
+        "claim": "The exponent is max{ω(b,a,a),ω(1,b,a)}. The finite reduction allows m ≤ k and d = p + 2.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.second_layer_identity",
+          "MatrixComplexity.TransformerCacheUpdates.second_layer_lower",
+          "MatrixComplexity.TransformerCacheUpdates.two_lower",
+          "MatrixComplexity.TransformerCacheUpdates.growing_width"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.2 (L ≥ 3, positive width exponent)",
+        "claim": "The exponent is max{ω(b,a,a),ω(1,1,a)}. The result extends to a > 1. At 0 < a ≤ 1 the second term dominates.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.three_lower",
+          "MatrixComplexity.TransformerCacheUpdates.growing_width",
+          "MatrixComplexity.TransformerCacheUpdates.short_width_deep"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 15,
+        "ref": "D.4–D.5",
+        "claim": "The finite transcendental bounds give m(N−m) gates at depth two and N(N−1)/2 at all greater depths. Only one active feature is needed.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TransformerCacheUpdates.sign_test",
+          "MatrixComplexity.TransformerCacheUpdates.count_independent_traces",
+          "MatrixComplexity.TransformerCacheUpdates.scalar_update",
+          "MatrixComplexity.TransformerCacheUpdates.depth_two_tc",
+          "MatrixComplexity.TransformerCacheUpdates.quadratic_independence",
+          "MatrixComplexity.TransformerCacheUpdates.relative_independent",
+          "MatrixComplexity.TransformerCacheUpdates.second_state_port",
+          "MatrixComplexity.TransformerCacheUpdates.second_sign",
+          "MatrixComplexity.TransformerCacheUpdates.depth_three_tc"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.2 / Table 1 (fixed widths)",
+        "claim": "Uniform two-sided constant factors for k, Nk and N², for every fixed d ≥ 1. The last two rates also hold for exponential and logarithm gates alone.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TransformerCacheUpdates.fixed_width",
+          "MatrixComplexity.TransformerCacheUpdates.width_upper",
+          "MatrixComplexity.TransformerCacheUpdates.width_trace_lower",
+          "MatrixComplexity.TransformerCacheUpdates.fixed_rate_growth"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "1.2 (all parameters)",
+        "claim": "Power growth for all L ≥ 1, a ≥ 0 and 0 ≤ b ≤ 1, for the first k positions and the worst case over known k-element placements.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TransformerCacheUpdates.update_hierarchy",
+          "MatrixComplexity.AsymptoticCosts.PowerGrowth.iff_error"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 2,
+        "ref": "Table 1 (k = 1, d = N)",
+        "claim": "One and two layers have quadratic work with no exponent slack.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.TransformerCacheUpdates.shallow_linear"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "5.2 / Figure 2",
+        "claim": "Single-edit formulas for the three regimes and the conditional piecewise exponent, with crossover at (1+√2)/2.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.TransformerCacheUpdates.single_edit",
+          "MatrixComplexity.TransformerCacheUpdates.single_curve_eq",
+          "MatrixComplexity.TransformerCacheUpdates.single_edit_curve"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      }
+    ],
+    "notes": "Token clocks are bijections with the ordered positions. The layer query matrix absorbs the fixed square-root normalization. updateCost is the least uniform bound over instances, with existence proved by the explicit finite programs. For the constant-width obstruction we choose a negative query projection in layer two and large rationally independent fixed inputs. Two applications of an algebraic variation give a sum of nonnegative squares. This replaces the auxiliary general differential-field reconstruction in Lemma 5.1. We prove the full gate bounds directly. The open problems and the informal publication-status discussion are outside scope. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03). The regularity modules derive definable selections, differentiable sections on an open set and nullity of the closure for empty interior from o-minimality. The lifting statement has a real exponential specialization using Wilkie’s theorem. In the second variation, an ultrafilter on the dense family supplies an algebraically independent tuple. Partial derivations lift the coordinate directions through the polynomial identities. The finitely many linearized identities hold together at a real input, which suffices for the rank argument without any quantifier elimination.",
+    "references": {
+      "Wilkie": "Wilkie (1996), [JAMS 9, 1051–1094](https://doi.org/10.1090/S0894-0347-96-00216-0), as restated by the author in [Theorem 5.2](https://eprints.maths.manchester.ac.uk/1745/1/Bourbaki_Wilkie.pdf). `MatrixComplexity.MatrixProductVerification.Wilkie` supplies an o-minimal real exponential field with real parameters."
+    },
+    "verification": "The entry and its 186 local dependencies compiled with Lean 4.34.1. All 66 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Wilkie": [
+        "MatrixComplexity.MatrixProductVerification.Wilkie"
+      ]
+    },
+    "grade_note": "The lifting argument uses Wilkie’s theorem on the real exponential field."
+  },
+  "memory-recomputation-attention": {
+    "title": "Memory–Recomputation Tradeoffs for Exact Attention Backpropagation",
+    "sha256": "8a6499787314c64f3710cc70425778652de8a2555b2c83ef2df8ca4f97b77495",
+    "entry": "ResultsMemoryRecomputation",
+    "assumptions": "Definition 2.1 allows any globally regular forward circuit with q ≤ M real outputs. The backward circuit is required to be regular and correct only on its stored graph. Finite results have N ≥ 2, d ≥ 1. The limiting width is ⌈Nᵃ⌉ with 0 < a ≤ 1. Only Corollary 2.5 assumes the paper’s announced sorted-weight exponent formula (SortedFormula).",
+    "goals": [
+      {
+        "page": 4,
+        "ref": "2.2, upper and §5",
+        "claim": "The same stored protocol recomputes exactly the deficit of exponential weights, with at most one block product and quadratic overhead at the stated widths.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.MemoryRecomputationAttention.prob_is_softmax",
+          "MatrixComplexity.MemoryRecomputationAttention.cover_block",
+          "MatrixComplexity.MemoryRecomputationAttention.block_cost",
+          "MatrixComplexity.MemoryRecomputationAttention.stored_cost",
+          "MatrixComplexity.MemoryRecomputationAttention.assemble",
+          "MatrixComplexity.MemoryRecomputationAttention.normalize",
+          "MatrixComplexity.MemoryRecomputationAttention.block_protocol",
+          "MatrixComplexity.MemoryRecomputationAttention.block_upper",
+          "MatrixComplexity.MemoryRecomputationAttention.cost_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "2.2, lower and limit",
+        "claim": "The limit of log Cback / log N is max{2, ω(b,a,b)} whenever b_N tends to b. Both directions also yield a limsup identity without convergence.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.MemoryRecomputationAttention.cost_threshold",
+          "MatrixComplexity.MemoryRecomputationAttention.cost_lower",
+          "MatrixComplexity.MemoryRecomputationAttention.memory_growth",
+          "MatrixComplexity.MemoryRecomputationAttention.memory_tradeoff",
+          "MatrixComplexity.MemoryRecomputationAttention.memory_limsup"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "Cor. 2.3",
+        "claim": "A deficit at least N^(2−o(1)) preserves the exponent. Includes subquadratic storage, zero storage and D−⌊N²/log N⌋.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.MemoryRecomputationAttention.room",
+          "MatrixComplexity.MemoryRecomputationAttention.subquadratic",
+          "MatrixComplexity.MemoryRecomputationAttention.no_storage",
+          "MatrixComplexity.MemoryRecomputationAttention.log_budget"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "Prop. 2.4",
+        "claim": "Every backward circuit costs at least D/2, and the minimum number of exponential and logarithmic gates is exactly the nonnegative deficit.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.MemoryRecomputationAttention.arity_charge",
+          "MatrixComplexity.MemoryRecomputationAttention.recover_rank",
+          "MatrixComplexity.MemoryRecomputationAttention.protocol_lower",
+          "MatrixComplexity.MemoryRecomputationAttention.quadratic_floor",
+          "MatrixComplexity.MemoryRecomputationAttention.transcendental_exact"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "Cor. 2.5, formula",
+        "claim": "Conditional evaluation of the exponent on the entire interval, including b = 0.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.MemoryRecomputationAttention.outer_value",
+          "MatrixComplexity.MemoryRecomputationAttention.explicit_tradeoff"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "Cor. 2.5, regimes",
+        "claim": "Conditional explicit growth and exact criteria for a quadratic exponent and fixed power savings, including oscillating budgets.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.MemoryRecomputationAttention.explicit_limit",
+          "MatrixComplexity.MemoryRecomputationAttention.explicit_limsup",
+          "MatrixComplexity.MemoryRecomputationAttention.small_width",
+          "MatrixComplexity.MemoryRecomputationAttention.target_exponent",
+          "MatrixComplexity.MemoryRecomputationAttention.wide_quadratic",
+          "MatrixComplexity.MemoryRecomputationAttention.saving_exactly"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.1",
+        "claim": "A protocol of size s with q slots yields at least D−q independent real product measurements of simultaneous rank at most 2s.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.MemoryRecomputationAttention.back_moves",
+          "MatrixComplexity.MemoryRecomputationAttention.recover_change",
+          "MatrixComplexity.MemoryRecomputationAttention.recover_trace",
+          "MatrixComplexity.MemoryRecomputationAttention.mixed_trace",
+          "MatrixComplexity.MemoryRecomputationAttention.joint_charge",
+          "MatrixComplexity.MemoryRecomputationAttention.joint_projection",
+          "MatrixComplexity.MemoryRecomputationAttention.protocol_lower",
+          "MatrixComplexity.MemoryRecomputationAttention.work_projection"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "Lemma 4.1",
+        "claim": "Dense projections recover the entire product under the finite translate-count criterion.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.MemoryRecomputationAttention.access_pivots",
+          "MatrixComplexity.MemoryRecomputationAttention.covering",
+          "MatrixComplexity.MemoryRecomputationAttention.dense_access",
+          "MatrixComplexity.MemoryRecomputationAttention.dense_projection"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "Cor. 4.2",
+        "claim": "Uniform finite bound R(N,d,N−1) ≤ (2⌊2/δ⌋+2) Cback for sufficiently large N and M ≤ N^(2−δ).",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.MemoryRecomputationAttention.finite_subquadratic"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.3 and Appendix D",
+        "claim": "For some k/(1+⌊log₂ m⌋) ≤ h ≤ k the full h by d² by h rank is at most ⌈6 ln(2h²)⌉ times the squared projection rank.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.MemoryRecomputationAttention.bucket",
+          "MatrixComplexity.MemoryRecomputationAttention.charge_degree",
+          "MatrixComplexity.MemoryRecomputationAttention.collision_cs",
+          "MatrixComplexity.MemoryRecomputationAttention.many_labels",
+          "MatrixComplexity.MemoryRecomputationAttention.amplify_class",
+          "MatrixComplexity.MemoryRecomputationAttention.projection_amplification"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "The internal index n counts N−1 non-reference keys. A free permutation places the reference first. The observation argument tests rational trace relations using derivations and mixed derivatives, then eliminates the stored mixed changes by rank-nullity. The dense projection proof uses translated echelon pivots. Actual rank is recovered at positive scale by openness of linear independence. The limsup statement also covers budgets without a limit. Historical comparisons and repeated numerical examples in Appendix E are omitted. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03).",
+    "references": {},
+    "verification": "The entry and its 156 local dependencies compiled with Lean 4.34.1. All 50 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "grade_note": "The symbolic tradeoff uses the paper’s assumptions. Corollary 2.5 retains the stated formula for rectangular exponents."
+  },
+  "unrestricted-attention-io": {
+    "title": "On the Unrestricted I/O Complexity of Exact Softmax Attention",
+    "sha256": "5143776a69d6defcbf330209568e525012d46fa759ebcd921a93b3c10376db51",
+    "entry": "ResultsAttentionIO",
+    "assumptions": "Real straight-line schedules with division, exp and log on their regular domains. Input rereads, arbitrary recomputation and overwrites are allowed. One word per transfer, memory at least two, initially empty, explicit output writes. All real inputs for attention with one scalar value per key. The product lower bound also holds on nonempty open subsets. Width is ⌈N^a⌉ and admissible memory is Θ(N^μ) for the rate statements.",
+    "goals": [
+      {
+        "page": 4,
+        "ref": "2.4, finite",
+        "claim": "Square lower bound for every N ≥ 2, fixed C > 0 and admissible M ≤ CN², both for individual schedules and for the minimum.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.square_att_lower",
+          "MatrixComplexity.Communication.square_attention"
+        ],
+        "external": [
+          "SpectralPlacement"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "2.4, upper",
+        "claim": "Upper exponent 9/4 − μ/8 throughout 0 ≤ μ ≤ 2.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.square_upper"
+        ],
+        "external": [
+          "SortedFormula"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "2.4, matching",
+        "claim": "Matching power law for the square optimum, including both endpoints.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.square_growth"
+        ],
+        "external": [
+          "SpectralPlacement",
+          "SortedFormula"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "2.5(i)",
+        "claim": "Finite phase inequality and uniform square product lower bound on every nonempty open set.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.square_finite",
+          "MatrixComplexity.Communication.square_mm_lower"
+        ],
+        "external": [
+          "SpectralPlacement"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "2.5(ii)",
+        "claim": "Product upper and lower bounds below and above μ = 2a, with common value 2 at the threshold.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.mm_lower_rate",
+          "MatrixComplexity.Communication.mm_large_lower",
+          "MatrixComplexity.Communication.mm_upper",
+          "MatrixComplexity.Communication.mm_growth",
+          "MatrixComplexity.Communication.threshold"
+        ],
+        "external": [
+          "SpectralPlacement",
+          "SortedFormula"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "2.6",
+        "claim": "Maximum over all active lower exponents, both upper regimes and equality at a = 1, μ = 0 or μ = 1+a.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.Communication.attention_lower",
+          "MatrixComplexity.Communication.att_upper",
+          "MatrixComplexity.Communication.attention_bounds",
+          "MatrixComplexity.Communication.att_endpoint",
+          "MatrixComplexity.Communication.square_line",
+          "MatrixComplexity.Communication.constant_memory",
+          "MatrixComplexity.Communication.maximal_memory"
+        ],
+        "external": [
+          "SpectralPlacement",
+          "SortedFormula"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "3.1",
+        "claim": "Phase decomposition of unrestricted schedules, retained words and a product tensor cover.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Communication.Run.phases",
+          "MatrixComplexity.Communication.Run.account",
+          "MatrixComplexity.Communication.Book.retained",
+          "MatrixComplexity.Communication.mm_cover"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "3.2",
+        "claim": "Specialization of arbitrary real cores and maps, tripod inequality including G independent copies, and the square specialization.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.integers_jacobson",
+          "MatrixComplexity.Communication.field_finite",
+          "MatrixComplexity.Communication.reduction",
+          "MatrixComplexity.Communication.specialize",
+          "MatrixComplexity.Communication.Price.subadd",
+          "MatrixComplexity.Communication.Price.core",
+          "MatrixComplexity.Communication.Price.bundle_value",
+          "MatrixComplexity.Communication.tripod",
+          "MatrixComplexity.Communication.square_tripod"
+        ],
+        "external": [
+          "SpectralPlacement"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "3.3, used case",
+        "claim": "Evaluate the one-parameter optimization on the equal-outer face, including boundary points.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.slope_value",
+          "MatrixComplexity.Communication.optimum",
+          "MatrixComplexity.Communication.optimize"
+        ],
+        "external": [
+          "SortedFormula"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.1–4.2",
+        "claim": "Paired-key gradient and reverse sweep with explicit memory and transfer bounds, including sums of outputs.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Communication.paired_gradient",
+          "MatrixComplexity.Communication.Run.replica",
+          "MatrixComplexity.Communication.Replay.tangent",
+          "MatrixComplexity.Communication.reverse_chain",
+          "MatrixComplexity.Communication.reverse_job",
+          "MatrixComplexity.Communication.reverse_sweep"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "Cor. 4.3",
+        "claim": "Real product reduction by two positive embeddings, transfer accounting and the input floor.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Communication.prepare",
+          "MatrixComplexity.Communication.projection_difference",
+          "MatrixComplexity.Communication.reduce_attention",
+          "MatrixComplexity.Communication.attention_reads"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.1",
+        "claim": "Bilinear block lifting with padding, readout and small-memory schedules, and product and attention tile bounds.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Communication.jet_job",
+          "MatrixComplexity.Communication.jet_product",
+          "MatrixComplexity.Communication.blocked",
+          "MatrixComplexity.Communication.packed_mm",
+          "MatrixComplexity.Communication.packed_attention",
+          "MatrixComplexity.Communication.scalar_mm",
+          "MatrixComplexity.Communication.scalar_attention",
+          "MatrixComplexity.Communication.mm_tiles",
+          "MatrixComplexity.Communication.att_tiles"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.2",
+        "claim": "Query blocks, explicit stream cost, and upper exponent for μ ≥ 2a.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Communication.all_parts",
+          "MatrixComplexity.Communication.stream_bound",
+          "MatrixComplexity.Communication.stream_finite",
+          "MatrixComplexity.Communication.stream_sharp",
+          "MatrixComplexity.Communication.stream_rate"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "6.1",
+        "claim": "Independent products from the cubic term, finite bound for d ≥ 3 and the corresponding rectangular lower exponent.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.unmix",
+          "MatrixComplexity.Communication.third_signed",
+          "MatrixComplexity.Communication.third_att",
+          "MatrixComplexity.Communication.aggregate_tensor",
+          "MatrixComplexity.Communication.independent_cover",
+          "MatrixComplexity.Communication.independent_finite",
+          "MatrixComplexity.Communication.independent_rate"
+        ],
+        "external": [
+          "SpectralPlacement"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.2",
+        "claim": "Obtain all score differences in the rational span modulo constants on the connected open domain.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.Communication.score_same",
+          "MatrixComplexity.Communication.exp_log_span"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.3",
+        "claim": "From internal words to the asymmetric product cover and its exponent for μ ≤ 1.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.Communication.history_span",
+          "MatrixComplexity.Communication.internal_cover",
+          "MatrixComplexity.Communication.span_rate"
+        ],
+        "external": [
+          "SpectralPlacement",
+          "SortedFormula"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.4",
+        "claim": "Strict gap on 0 < a < 1 and 0 < μ < 1+a.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Communication.interior_gap"
+        ],
+        "external": [
+          "SortedFormula"
+        ],
+        "gap": ""
+      }
+    ],
+    "notes": "Words are functions of the inputs and identical words may be shared. The proof uses homogeneous Taylor coefficients for phases. It obtains the direct-sum bound by sign extraction from the cubic term, with a separate small-width case. The optimizer is proved on the equal-outer-weight face needed here. The more general optimizer for arbitrary triples and ancillary variants outside the main parameter ranges are not claimed. The strict interior gap is retained. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03).",
+    "references": {
+      "SpectralPlacement": "OpenAI (2026a), 24 November edition, §§3, 8 (Proposition 8.1) and 12, as identified in Appendix A.1. See the [tripod construction](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/MatrixExponent/Prices/Motion/Tripod.lean) at the pinned upstream revision. `SpectralPlacement` asks for the laws of a four-site `Price`, restricted from the algebraic closure to finite subfield coefficients. These include multiplicativity, monotonicity under local maps, tip direct sums and values on wires and shared labels. The finite residue specialization, cost of a core, product value, subadditivity, tripod inequality and communication bounds are proved here.",
+      "SortedFormula": "OpenAI (2026a,b), as quoted in Theorem 2.3, p. 4. See [ExactExponent](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean). `MemoryRecomputationAttention.SortedFormula` states the sorted positive-weight formula for the real rank exponent. Zero weights are handled internally. Neither of the OpenAI inputs is imported into this build."
+    },
+    "verification": "The entry and its 227 local dependencies compiled with Lean 4.34.1. All 74 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "SpectralPlacement": [
+        "MatrixComplexity.Communication.SpectralPlacement"
+      ],
+      "SortedFormula": [
+        "MatrixComplexity.MemoryRecomputationAttention.SortedFormula"
+      ]
+    },
+    "grade_note": "The proofs use a spectral placement theorem over finite fields and the formula for sorted rectangular exponents."
+  },
+  "exact-batched-top1": {
+    "title": "Exact Batched Top-1 Prediction Is as Hard as Matrix Multiplication",
+    "sha256": "0c4ad4d336e412f42ec242b1b44d8d76b8924f67c7c456a41978ff443ef97c45",
+    "entry": "ResultsBatchedTop1",
+    "assumptions": "Nonuniform real arithmetic and comparison trees with numerical register or constant outputs, charged on realized legal paths. The extended model permits exp and positive-domain log. The paper assumes ω > 2 in parts of §6. The Lean bounds there also hold at ω = 2. The values ω = 9/4 and the numerical rectangular profile are retained only as explicit hypotheses of specializations.",
+    "goals": [
+      {
+        "page": 5,
+        "ref": "3.2",
+        "claim": "An accepting path on the translated orthant patch pays the full comparison count and twice its nonlinear count bounds real border rank.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.translated_orthant"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "4.1",
+        "claim": "Simultaneous path bounds with ⌊N/2⌋² comparisons, finite power lower bound, product plus scan upper bound.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.rational_square",
+          "MatrixComplexity.BatchedTop1.schonhage",
+          "MatrixComplexity.BatchedTop1.square_bounds",
+          "MatrixComplexity.BatchedTop1.scan_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.2",
+        "claim": "Sharp square order, exponent equality, and the numerical 9/4 specialization including every positive slack.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.square_growth",
+          "MatrixComplexity.BatchedTop1.square_specialization"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "5.1",
+        "claim": "Grouped nonlinear lower bound, explicit liminf/limsup interval, near-square sequences and width crossover.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.task_predict",
+          "MatrixComplexity.BatchedTop1.rational_grouped",
+          "MatrixComplexity.BatchedTop1.packing",
+          "MatrixComplexity.BatchedTop1.rational_path",
+          "MatrixComplexity.BatchedTop1.lower_width",
+          "MatrixComplexity.BatchedTop1.width_interval",
+          "MatrixComplexity.BatchedTop1.near_square",
+          "MatrixComplexity.BatchedTop1.crossover",
+          "MatrixComplexity.BatchedTop1.numerical_width"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.2",
+        "claim": "The exact three-weight work exponent in either model when the width exponent dominates the smaller batch exponent.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.border_finite",
+          "MatrixComplexity.BatchedTop1.unequal_cost",
+          "MatrixComplexity.BatchedTop1.top_upper",
+          "MatrixComplexity.BatchedTop1.top_unequal"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.3(i)",
+        "claim": "The rational comparison minimum has exponent 1+a uniformly for all permitted order statistics. One tree achieves the explicit Nd log² N budget and a product-exponent work budget.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.coeff_test",
+          "MatrixComplexity.BatchedTop1.gap_zero",
+          "MatrixComplexity.BatchedTop1.encode",
+          "MatrixComplexity.BatchedTop1.good_hash",
+          "MatrixComplexity.BatchedTop1.XorCode.lift",
+          "MatrixComplexity.BatchedTop1.compressed",
+          "MatrixComplexity.BatchedTop1.read_signs",
+          "MatrixComplexity.BatchedTop1.patterns",
+          "MatrixComplexity.BatchedTop1.compare_rounds",
+          "MatrixComplexity.BatchedTop1.rational_upper",
+          "MatrixComplexity.BatchedTop1.uniform_comparisons",
+          "MatrixComplexity.BatchedTop1.rational_joint"
+        ],
+        "external": [
+          "FastProductTree",
+          "FastBinaryConvolution",
+          "AlonSignConditions",
+          "AKS"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.3(ii)",
+        "claim": "Logarithmic comparison bounds for extended numerical outputs at every width, and a simultaneous product-exponent work budget at polynomial widths.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.moments_test",
+          "MatrixComplexity.BatchedTop1.gap_bound",
+          "MatrixComplexity.BatchedTop1.moment_circuit",
+          "MatrixComplexity.BatchedTop1.separating_scale",
+          "MatrixComplexity.BatchedTop1.fix_ties",
+          "MatrixComplexity.BatchedTop1.bit_circuit",
+          "MatrixComplexity.BatchedTop1.winner_read",
+          "MatrixComplexity.BatchedTop1.extended_upper",
+          "MatrixComplexity.BatchedTop1.chain_lower",
+          "MatrixComplexity.BatchedTop1.extended_lower",
+          "MatrixComplexity.BatchedTop1.extended_joint"
+        ],
+        "external": [
+          "FastPowerSums",
+          "FastHankel"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "6.1",
+        "claim": "Local graph verification with a factor-six real border bound, allowing extended gates and arbitrary tests.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Tame.Regular.smooth_decomposition",
+          "MatrixComplexity.BatchedTop1.local_graph_border",
+          "MatrixComplexity.BatchedTop1.graph_verification"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "6.2–6.3",
+        "claim": "Square and grouped extended lower bounds and the local verification lower bound for square products.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.opposite_calls",
+          "MatrixComplexity.BatchedTop1.extended_paths",
+          "MatrixComplexity.BatchedTop1.extended_width",
+          "MatrixComplexity.BatchedTop1.square_extended",
+          "MatrixComplexity.BatchedTop1.graph_cost"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.4",
+        "claim": "Worst-case work on arbitrary dense promises for all valid outputs. The distinct-row promise is dense and has the square exponent.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Tame.Regular.tagged_choice",
+          "MatrixComplexity.BatchedTop1.tagged_selection",
+          "MatrixComplexity.BatchedTop1.choose_strip",
+          "MatrixComplexity.BatchedTop1.dense_grouped",
+          "MatrixComplexity.BatchedTop1.dense_cost",
+          "MatrixComplexity.BatchedTop1.dense_distinct",
+          "MatrixComplexity.BatchedTop1.square_promise",
+          "MatrixComplexity.BatchedTop1.square_distinct"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.5(a)",
+        "claim": "All ordered and proper unordered lists, including complementary lists, inherit the rational path bounds with the same half-size square block.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.ordering_unordered",
+          "MatrixComplexity.BatchedTop1.task_ordered",
+          "MatrixComplexity.BatchedTop1.task_unordered",
+          "MatrixComplexity.BatchedTop1.ordered_square",
+          "MatrixComplexity.BatchedTop1.unordered_square",
+          "MatrixComplexity.BatchedTop1.square_scheme",
+          "MatrixComplexity.BatchedTop1.exact_square_path",
+          "MatrixComplexity.BatchedTop1.order_lower"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.5(b)",
+        "claim": "Extended grouped path lower bounds also apply to both list conventions. Sorting realizes the upper bounds for all k in either model.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.extended_paths",
+          "MatrixComplexity.BatchedTop1.ordered_upper",
+          "MatrixComplexity.BatchedTop1.sort_total_rate"
+        ],
+        "external": [
+          "Wilkie",
+          "FastProductTree",
+          "FastBinaryConvolution",
+          "AlonSignConditions",
+          "AKS"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.6",
+        "claim": "Even with free separate rational preprocessing, some path pays the grouped mixed nonlinear charge.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.BatchedTop1.separate_preprocessing",
+          "MatrixComplexity.BatchedTop1.preprocessing_path"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "The direct-sum and three-weight border inequalities are proved over ℝ. The rational comparison upper bound uses logarithmic-depth sorting, with a fresh score table allowed on each round. The extended upper uses leading Hankel minors of the power sums in place of the half-GCD argument in Lemma B.2 in §B.3. It derives a strict separation ratio, clears denominators, and computes the labels on legal branches. No claim about the proposed algorithms for the individual auxiliary external circuit primitives is made here. The discussion of a single-encoding obstruction in §7/C.5 and the open problems are outside the main theorem list. The proof derives the required smooth cylindrical strips and tagged choice from the one-dimensional o-minimality condition. Both constructions are included.",
+    "references": {
+      "Wilkie": "O-minimality of the ordered real exponential field. Wilkie (1996), [JAMS 9, 1051–1094](https://doi.org/10.1090/S0894-0347-96-00216-0), as restated by the author in [Theorem 5.2](https://eprints.maths.manchester.ac.uk/1745/1/Bourbaki_Wilkie.pdf). The proposition `Wilkie` supplies a first-order presentation with definable field operations, order and exponential, and the finite interval property with real parameters. It is used for one-dimensional sign stabilization.",
+      "FastProductTree": "Bostan, Lecerf and Schost, [Tellegen’s principle into practice](https://cs.uwaterloo.ca/~eschost/publications/p33-bostan.pdf#page=7), §6.1, upward subproduct tree. `FastProductTree C` is the straight-line specialization to the coefficients of ∏(T + zᵢ), with quasi-linear cost. Only polynomial multiplication occurs in this step, so repeated zᵢ are allowed.",
+      "FastPowerSums": "Bostan, Flajolet, Salvy and Schost, [Fast Computation of Special Resultants](https://cs.uwaterloo.ca/~eschost/publications/BoFlSaSc05.pdf#page=6), §2, Proposition 1 and the reversed logarithmic derivative. `FastPowerSums C` combines the [subproduct tree](https://cs.uwaterloo.ca/~eschost/publications/p33-bostan.pdf#page=7) with the first 2m Newton sums of a monic polynomial of degree m. The reversed divisor has constant term one, so the fixed-length series computation needs no variable divisions.",
+      "FastBinaryConvolution": "Cantor and Kaltofen (1991), [On fast multiplication of polynomials over arbitrary algebras](https://users.cs.duke.edu/~elk27/bibliography/91/CaKa91.pdf), §1 and main theorem on bilinear straight-line complexity. `FastBinaryConvolution C` is the binary linear specialization with one operand fixed and the other reversed, keeping a segment of the product. Adding bits is XOR. Lean constructs the injective hash and implements the XOR circuit by real products.",
+      "FastHankel": "Pan, Qian and Zheng, [Randomized Preprocessing versus Pivoting II](https://citeseerx.ist.psu.edu/document?doi=7a66fe876d3a0a5d5736c6dfc3177183b58d26f6&repid=rep1&type=pdf#page=8), CUNY TR-2010011, Theorem 4.1(d,e) and Corollary 4.1(a). See also the [journal article](https://doi.org/10.1016/j.laa.2011.02.052). `FastHankel C` is an explicit circuit specialization of the deterministic pivot-free recursion for strongly nonsingular Hankel matrices. Each intermediate scalar is stored as a numerator/denominator pair. The numerator identity extends polynomially to singular inputs. Nonvanishing of the denominator is required only when all leading principal minors are nonzero. The circuit specialization itself is an external input. No property of the input score distribution or of its gaps is assumed.",
+      "AlonSignConditions": "Alon’s bound for all realizable sign conditions, stated by Basu, Pollack and Roy in [§3, p. 5](https://www.math.purdue.edu/~sbasu/combinatorica_final.pdf#page=5). `AlonSignConditions` uses the deliberately loose bound (64(m + 1))^p for m quadratic polynomials in p variables including zeros. The trivial 3^m bound suffices when p exceeds m.",
+      "AKS": "Ajtai, Komlós and Szemerédi (1983), [Sorting in c log n parallel steps](https://www.researchwithrutgers.org/en/publications/sorting-in-c-log-n-parallel-steps/), sorting network theorem. `AKS R` uses the immediate comparison-round version for a hidden permutation, with at most n probes per round. The Lean proof runs these rounds on all rows, applies the quadratic sign bound separately at each branch and accounts for the complete cost."
+    },
+    "verification": "The entry and its 228 local dependencies compiled with Lean 4.34.1. All 78 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Wilkie": [
+        "MatrixComplexity.MatrixProductVerification.Wilkie"
+      ],
+      "FastProductTree": [
+        "MatrixComplexity.BatchedTop1.FastProductTree"
+      ],
+      "FastPowerSums": [
+        "MatrixComplexity.BatchedTop1.FastPowerSums"
+      ],
+      "FastBinaryConvolution": [
+        "MatrixComplexity.BatchedTop1.FastBinaryConvolution"
+      ],
+      "FastHankel": [
+        "MatrixComplexity.BatchedTop1.FastHankel"
+      ],
+      "AlonSignConditions": [
+        "MatrixComplexity.BatchedTop1.AlonSignConditions"
+      ],
+      "AKS": [
+        "MatrixComplexity.BatchedTop1.AKS"
+      ]
+    },
+    "grade_note": "The proofs use Wilkie’s theorem, Alon’s sign bound, AKS sorting and fast circuits for polynomial products, power sums, binary convolution and Hankel determinants."
+  },
+  "softmax-sampling-min-entropy": {
+    "title": "The Query Complexity of Softmax Sampling under a Min-Entropy Promise",
+    "sha256": "e3ba602377422fe21e539ccc63ab4b17fa39dc43861a570fc83ba7d0661aea41",
+    "entry": "ResultsSoftmaxSampling",
+    "assumptions": "Ternary rows and queries of dimension ⌈(log₂ V)²⌉, supplied cap and randomized word RAM. Only the lower bounds assume rOVC.",
+    "goals": [
+      {
+        "page": 3,
+        "ref": "2.2(a), 3.5 p. 5",
+        "claim": "Exact sample for every valid cap, finite expected word cost and the min-entropy exponent.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.SoftmaxSampling.exact_draw",
+          "MatrixComplexity.SoftmaxSampling.entropy_sampler",
+          "MatrixComplexity.SoftmaxSampling.registers_fit",
+          "MatrixComplexity.SoftmaxSampling.register_work_le"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 3,
+        "ref": "2.2(b), 4.4 p. 6",
+        "claim": "For each fixed total variation error below one, exclude every fixed improvement over 1−α under rOVC.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.SoftmaxSampling.OV.sample_lower_bound",
+          "MatrixComplexity.SoftmaxSampling.full_lower_bounds"
+        ],
+        "external": [
+          "Chen33"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 3,
+        "ref": "2.2(c), 5.1 p. 7",
+        "claim": "Deterministic greedy scan and the rOVC lower bound at any positive constant success probability.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.SoftmaxSampling.greedy_upper",
+          "MatrixComplexity.SoftmaxSampling.OV.greedy_lower_bound",
+          "MatrixComplexity.SoftmaxSampling.OV.greedy_far_lower_bound"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 3,
+        "ref": "2.2(d)",
+        "claim": "Both lower bounds on the subclass at total variation distance at least 1/4 from uniform.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.SoftmaxSampling.far_lower_bounds",
+          "MatrixComplexity.SoftmaxSampling.OV.sample_pass",
+          "MatrixComplexity.SoftmaxSampling.OV.greedy_pass"
+        ],
+        "external": [
+          "Chen33"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "Cor. 5.2",
+        "claim": "Exact sampling and greedy separation on the same constant-cap family.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.SoftmaxSampling.cap_eight_separation",
+          "MatrixComplexity.SoftmaxSampling.constant_cap_sampler"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "Laws are checked as probability kernels. The RAM is formalized at the level of costed subroutines. The index library represents uniform programs and prefix observations, with a worst-case build bound and pointwise expected online time defined by tail sums. Uniform includes native OV algorithms and the two explicit replayable schedules. The implementation charges word operations up to fixed constants and checks the grouped recurrence, register lengths and trial counts. The gap reduction shortens the proof by testing a score directly. This does not require a separate additive Max-IP lower bound.",
+    "references": {
+      "Chen33": "Lijie Chen, On the Hardness of Approximate and Exact (Bichromatic) Maximum Inner Product, Theory of Computing 16 (2020), [Lemma 3.3](https://theoryofcomputing.org/articles/v016a004/v016a004.pdf#page=24). Boolean gap with factor two, O(log N) coordinates, gap at least a quarter of the binary length, O(N^μ) advice strings, deterministic enumeration in O(N^(1+μ) polylog N) time. Used only by the sampling lower bound. See MatrixComplexity.SoftmaxSampling.OV.Chen33 and Gap."
+    },
+    "verification": "The entry and its 21 local dependencies compiled with Lean 4.34.1. All 15 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Chen33": [
+        "MatrixComplexity.SoftmaxSampling.OV.Chen33"
+      ]
+    },
+    "grade_note": "The lower bounds retain rOVC. The sampling lower bound also uses Chen’s Lemma 3.3 on the Boolean inner-product gap."
+  },
+  "exact-ridge-prediction": {
+    "title": "A Single Ridge Regression Prediction Is as Hard as Matrix Multiplication",
+    "sha256": "0f141a7ec3b289b6cfcaeaaf1bd4d4bd17da9220c8ebec80c5a16640c064e461",
+    "entry": "ResultsRidge",
+    "assumptions": "Definition 2.1 with arbitrary real constants. AC charges +, −, ×, ÷ and eAC also charges exp and positive-argument log. All gates must be regular on every real input for ridge and multiplication, and on all nonsingular real matrices for inverse and solve. All matrix sizes are positive. The unit-regularized rule has independent responses and queries except at the specified coordinate vectors. Only Corollary 6.3 assumes the numerical exponent identities.",
+    "goals": [
+      {
+        "page": 5,
+        "ref": "4.5",
+        "claim": "The square prediction at the first coordinate and the inverse entry both give the 18s bound for side ⌊N/3⌋.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.RidgePrediction.square_reductions",
+          "MatrixComplexity.RidgePrediction.square_inverse",
+          "MatrixComplexity.RidgePrediction.square_prediction",
+          "MatrixComplexity.RidgePrediction.square_detects"
+        ],
+        "external": [
+          "IteratedPuiseux"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.6",
+        "claim": "The rectangular bound at m = ⌊d/16⌋, k = ⌊n/4⌋ for all inputs and for (4).",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.RidgePrediction.fixed_indices",
+          "MatrixComplexity.RidgePrediction.fixed_reductions",
+          "MatrixComplexity.RidgePrediction.all_reductions",
+          "MatrixComplexity.RidgePrediction.rectangular_reduction",
+          "MatrixComplexity.RidgePrediction.rect_detects"
+        ],
+        "external": [
+          "IteratedPuiseux"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "5.1 (i–ii)",
+        "claim": "Both eAC reductions with the 24(s + 1) and 6(nd + 3s + 1) bounds.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.RidgePrediction.square_reductions",
+          "MatrixComplexity.RidgePrediction.fixed_reductions",
+          "MatrixComplexity.RidgePrediction.all_reductions",
+          "MatrixComplexity.RidgePrediction.register_dictionary",
+          "MatrixComplexity.RidgePrediction.circuit_obstruction",
+          "MatrixComplexity.RidgePrediction.Leading.output",
+          "MatrixComplexity.RidgePrediction.residual_border"
+        ],
+        "external": [
+          "IteratedPuiseux"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.1",
+        "claim": "Finite complex border rank gives the exact rectangular exponent lower bound.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.RidgePrediction.complex_power",
+          "MatrixComplexity.RidgePrediction.real_power",
+          "MatrixComplexity.RidgePrediction.tiled_lower",
+          "MatrixComplexity.RidgePrediction.lemma_6_1"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.2 (upper)",
+        "claim": "Model inclusion and a globally regular construction with a positive definite Schur recursion.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.RidgePrediction.inclusion",
+          "MatrixComplexity.RidgePrediction.ac_positive",
+          "MatrixComplexity.RidgePrediction.inversion_upper",
+          "MatrixComplexity.RidgePrediction.scaled_square",
+          "MatrixComplexity.RidgePrediction.weights_work",
+          "MatrixComplexity.RidgePrediction.prediction_work",
+          "MatrixComplexity.RidgePrediction.predict_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "6.2",
+        "claim": "Absolute tiling constant, finite lower inequalities for both models and fixed vectors, matching exponent for every 0 < a ≤ 1.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.RidgePrediction.finite_rect",
+          "MatrixComplexity.RidgePrediction.finite_square",
+          "MatrixComplexity.RidgePrediction.rect_sharp",
+          "MatrixComplexity.RidgePrediction.theorem_6_2"
+        ],
+        "external": [
+          "IteratedPuiseux"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "Cor. 6.3",
+        "claim": "Under ω = 9/4 and the stated rectangular exponent, both predictions have exponent 1 + a + a²/4, with strict dominance when a < 1.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.RidgePrediction.corollary_6_3"
+        ],
+        "external": [
+          "IteratedPuiseux"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "Prop. 6.4",
+        "claim": "All five finite comparisons, with reverse cost 5s and the same unary count.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.RidgePrediction.backward_spec",
+          "MatrixComplexity.RidgePrediction.weights_of_prediction",
+          "MatrixComplexity.RidgePrediction.system_unit",
+          "MatrixComplexity.RidgePrediction.system_sol",
+          "MatrixComplexity.RidgePrediction.weights_of_solve",
+          "MatrixComplexity.RidgePrediction.multiply_of_inverse",
+          "MatrixComplexity.RidgePrediction.comparisons"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "Cor. 6.5",
+        "claim": "Sharp square bounds for prediction, its fixed first-coordinate restriction, weights, solve, one fixed solution entry, full inverse and multiplication.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.Functional.LogForms.real_independence",
+          "MatrixComplexity.RidgePrediction.square_sharp",
+          "MatrixComplexity.RidgePrediction.mult_sharp",
+          "MatrixComplexity.RidgePrediction.corollary_6_5"
+        ],
+        "external": [
+          "IteratedPuiseux"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "Prop. 6.6",
+        "claim": "One circuit for all directional Taylor coefficients through order j at any real base point, with at most 20(j + 1)nd gates.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.RidgePrediction.Taylor.w_step",
+          "MatrixComplexity.RidgePrediction.Taylor.r_step",
+          "MatrixComplexity.RidgePrediction.Taylor.f_step",
+          "MatrixComplexity.RidgePrediction.Taylor.joint"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "`Gates false` and `Gates true` implement AC and eAC respectively. `Border` uses complex Zariski closure. The lower proof uses a common specialization for both models. An analytic register calculation bounds a span of mixed derivatives. The two designs, their dual directions, the selected poles, the combination of all visible terms and the passage to a complex tensor are proved in Lean. The resulting estimate of 12s also gives the looser constants stated in the PDF. It gives a fixed-vector result without a strict exponent gap. The Puiseux field input below applies to AC as well as eAC in this implementation. For the exponent we pass to high tensor powers, interpolate in a finite span and realify just once per power. `SharpGrowth` gives an upper estimate at every positive exponent slack and an absolute-constant lower estimate with zero slack. Costs at zero and at sizes too small for (4) are immaterial to those asymptotic statements. The Taylor proof uses iterated divided differences at zero and the coupled weight and residual equations. Alternative proof paths in the appendices are not separate claims. The logarithmic differential argument is proved in the LogForms modules. See also [Ax, On Schanuel’s conjectures, Theorem 3](https://annals.math.princeton.edu/1971/93-2/p03).",
+    "references": {
+      "IteratedPuiseux": "`MatrixComplexity.RidgePrediction.IteratedPuiseux` is the joint version of the following independent facts about fields, with its exact interface in `RidgePuiseux.lean`. The combination is explained here to distinguish it from any individual cited theorem. Use Newton–Puiseux in characteristic zero over an algebraically closed field at each of finitely many levels, as in [Eberl, Formal Puiseux Series, 2021](https://isa-afp.org/entries/Formal_Puiseux_Series.html). For the formal unit expansions see [Sambale, Example A.16, Definition A.17 and Theorem A.18](https://arxiv.org/pdf/2205.00879#page=66). Take as constants an algebraic closure of a purely transcendental extension of ℂ on independent uᵢ and enough additional variables for a basis of the source field E. Form iterated series in δ, the ordered tᵢ, then η. Each outer variable is smaller than every positive inner monomial. Take zᵢ = δuᵢ. Reduce at η alone or successively at all levels. Weights are half the corresponding exponents of the initial monomial. Nonnegative support in any one tᵢ is preserved under a product, and under inverse and roots at zero weight there. To see this, remove the initial monomial and use the geometric and binomial series in the remaining infinitesimal. Each coefficient is a finite sum in the ordered support. Coefficient partials in uᵢ extended by separability do not lower the leading order. Thus weighting them by infinitesimals wᵢ/δ gives logarithmic derivative of residue zero. Half Euler derivatives give the stated weights by acting on the initial monomial. For the field embedding use the basis argument of [Stacks, Lemma 40.10.5, proof steps 1–2](https://stacks.math.columbia.edu/tag/04LR) and the separable differential criterion in [Lemma 10.158.1](https://stacks.math.columbia.edu/tag/031U). Dual derivations certify independence by differentiating a relation of minimal degree. Each separated element is transcendental over its predecessors. Send those elements to fresh constants, extend the independent family to a basis and embed the algebraic extension. This input mentions no circuits, ridge designs, tensors or complexity bounds. It is used in `circuit_obstruction`."
+    },
+    "verification": "The entry and its 174 local dependencies compiled with Lean 4.34.1. All 45 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "IteratedPuiseux": [
+        "MatrixComplexity.RidgePrediction.IteratedPuiseux"
+      ]
+    },
+    "grade_note": "The lower bounds use iterated Puiseux fields with compatible places, derivations and an embedding of the original field."
+  },
+  "deterministic-matrix-product-verification": {
+    "title": "Deterministic Verification of Real Matrix Products Is as Hard as Multiplication",
+    "sha256": "7c064b971b6011ceab7276804909a9c1b49ccfd8af7237ee412530a44fc4b212",
+    "entry": "ResultsDeterministicVerification",
+    "assumptions": "Finite real verification programs at a fixed size, with exact comparisons and regular operations on executed paths. The two models permit arithmetic alone or arithmetic with exp and log. Arbitrary constants and input reads are free. Only Corollary 4.5 invokes a numerical hypothesis. Its finite part assumes the paper’s complex geometric border-rank bound and its growth part assumes the square multiplication exponent is 9/4.",
+    "goals": [
+      {
+        "page": 5,
+        "ref": "3.1",
+        "claim": "An accepting path has real coefficient border rank at most six times its nonlinear gate count. The same path occurs over a nonempty open base.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.MatrixProductVerification.Wilkie",
+          "MatrixComplexity.MatrixProductVerification.SmoothCellDecomposition",
+          "MatrixComplexity.MatrixProductVerification.CylindricalC2",
+          "MatrixComplexity.Tame.Regular.smooth_decomposition",
+          "MatrixComplexity.MatrixProductVerification.ArithmeticPath.border_of_frozen",
+          "MatrixComplexity.MatrixProductVerification.accepting_path_of_wilkie"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.1(1) and 4.2",
+        "claim": "For 0 < a ≤ 1 and N ≥ 2 the finite ceiling lower bound holds on an accepting execution.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.MatrixProductVerification.rectangularRankExponent_le_realCoefficientBorderRank",
+          "MatrixComplexity.MatrixProductVerification.rectangular_path_of_wilkie",
+          "MatrixComplexity.MatrixProductVerification.rectangular_work_of_wilkie"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.1(2), upper",
+        "claim": "One exact comparison suffices with multiplication work plus three operations per output and one comparison. The construction works in both models.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.MatrixProductVerification.rectangular_construct",
+          "MatrixComplexity.MatrixProductVerification.eventually_exists_oneComparison_near_rectangularRankExponent",
+          "MatrixComplexity.DeltaRule.multiplicationExponent_eq_rankExponent"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.1(2), matching growth",
+        "claim": "Minimum worst-case work is N raised to the multiplication exponent plus a vanishing error, including the square case.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.MatrixProductVerification.verification_cost_bounds",
+          "MatrixComplexity.MatrixProductVerification.optimal_verification_growth",
+          "MatrixComplexity.MatrixProductVerification.square_verification_growth"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "4.1(3)",
+        "claim": "The minimum worst-case comparison count in either model is exactly one.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.MatrixProductVerification.minimum_comparisons_eq_one"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 8,
+        "ref": "4.5",
+        "claim": "Conditional square lower bound with exponent 9/4 and conditional growth for both models.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.MatrixProductVerification.GeometricNineFourths",
+          "MatrixComplexity.MatrixProductVerification.conditional_square_gate_bound",
+          "MatrixComplexity.MatrixProductVerification.conditional_square_growth"
+        ],
+        "external": [
+          "Wilkie"
+        ],
+        "gap": ""
+      }
+    ],
+    "notes": "The lower bound works in fixed coordinate bases, including arbitrary output reindexing. It gives an accepting path on a nonempty open set of correct inputs. The cost minimum ranges over total legal trees and bounds only reachable executions. The proof identifies the rank exponent with the infimum of ordinary big-O exponents for minimum division-free multiplication cost. The two numerical conditions in Corollary 4.5 are kept separate. The cylindrical smoothness statement used by the accepting-path argument is derived in RegularCylinders. It follows from one-dimensional o-minimality, Baire category, differentiability of monotone functions and finite-dimensional calculus.",
+    "references": {
+      "Wilkie": "O-minimality of the ordered real exponential field. Wilkie (1996), [JAMS 9, 1051–1094](https://doi.org/10.1090/S0894-0347-96-00216-0), as restated by the author in [Theorem 5.2](https://eprints.maths.manchester.ac.uk/1745/1/Bourbaki_Wilkie.pdf). The proposition `Wilkie` supplies a first-order presentation with definable field operations, order and exponential, and the finite interval property with real parameters. It is used for one-dimensional sign stabilization."
+    },
+    "verification": "The entry and its 104 local dependencies compiled with Lean 4.34.1. All 19 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Wilkie": [
+        "MatrixComplexity.MatrixProductVerification.Wilkie"
+      ]
+    },
+    "grade_note": "The accepting-path argument uses Wilkie’s theorem on the real exponential field."
+  },
+  "limited-randomness": {
+    "title": "Verifying Matrix Products with Limited Randomness",
+    "sha256": "7acd626fc8ad3ee2be092570e228772914b28710cc799f1bdbe25fb729de0a90",
+    "entry": "ResultsLimitedRandomness",
+    "assumptions": "Positive dimensions. The real model allows arithmetic, division on its domain, exponential, positive logarithm and comparisons. The complex model uses arithmetic and equality, with no conjugation. Scalar multiplications are charged. The main experiment has S uniform seeds, pointwise completeness at least c and soundness error at most ε, with 0 ≤ ε < c ≤ 1 and k = ⌊εS⌋ + 1. Exponent statements use polynomially bounded S, an eventually positive constant gap and the specified growth of the dimensions and k. The additional conditions on the rectangular and thin regimes are retained. The extensions distinguish finite weighted seeds, measurable random trees and adaptive fair bits.",
+    "goals": [
+      {
+        "page": 7,
+        "ref": "3.1, nonlinear gates",
+        "claim": "On squares with threshold exponent κ, the optimal exponent is ω(α,1,α) for α = max(0,1−κ/2), for worst-case and worst-input expected cost.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.square",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.square_nonlinear"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "3.1, total operations",
+        "claim": "For either risk, the optimal total exponent is the larger of 2 and the nonlinear exponent.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.square_total"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "3.1 and 4.1–4.2, construction",
+        "claim": "One perfectly complete family achieves both bounds. The encoded product is checked on distinct nodes and coefficients are implemented with additions.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.upper",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.Joint.achieves",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.one_stage",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.fast_provided",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.linear_error",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.Nodes.independent",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.verify",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.passes_correct",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.detects"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "3.1, fair bits",
+        "claim": "Convert fair bits and error ε = n^(−β+o(1)) to threshold growth. In particular the fixed positive error formula holds with the exponent of the seed count.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.bit_growth",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.required_growth",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.bit_shape",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.square_bits",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.square_fixed_bits"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "After 3.1",
+        "claim": "Interpolation, strict total improvement for κ > 0 iff ω > 2, and nonlinear exponent one iff κ ≥ 2.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.interpolate",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.strict",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.linear_gate"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 10,
+        "ref": "5.1",
+        "claim": "Finite border-rank bound with constant one. Rescaling, monotonicity and blocking of the constrained rectangular price.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Full.exact_lower",
+          "MatrixComplexity.LimitedRandomness.rho_pow",
+          "MatrixComplexity.LimitedRandomness.phi_pow",
+          "MatrixComplexity.LimitedRandomness.phi_mono",
+          "MatrixComplexity.LimitedRandomness.phi_block"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 12,
+        "ref": "5.2",
+        "claim": "Every surjective h-dimensional projection of the product has border rank at least Φ(h).",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.projected",
+          "MatrixComplexity.LimitedRandomness.projected_product"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 13,
+        "ref": "5.3",
+        "claim": "A simultaneous restriction of both input spaces retains the measurements used in the recovery argument.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.RestrictedPair.bound",
+          "MatrixComplexity.LimitedRandomness.RestrictedPair.survivors"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 14,
+        "ref": "6.1",
+        "claim": "From joint local identification obtain counts summing to at least pq, with the 3m dimension and 72m capped projection bounds. Concatenation gives the enumeration bound.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Family.joint_recovery",
+          "MatrixComplexity.LimitedRandomness.Family.Identifying.select",
+          "MatrixComplexity.LimitedRandomness.Family.enumeration",
+          "MatrixComplexity.LimitedRandomness.Family.full_recovery"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 15,
+        "ref": "6.2–6.8",
+        "claim": "Derivative limits from the cell data, third derivatives, allocation and the two recovery estimates after choosing the perturbation.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.BasePlot.small",
+          "MatrixComplexity.LimitedRandomness.Implicit.third_rank",
+          "MatrixComplexity.LimitedRandomness.Family.Solution.third",
+          "MatrixComplexity.LimitedRandomness.Lens.allocation",
+          "MatrixComplexity.LimitedRandomness.Lens.pure_size",
+          "MatrixComplexity.LimitedRandomness.combine_recovery"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 22,
+        "ref": "7.1, real and 4.3",
+        "claim": "At almost every correct input at least c−ε mass accepts with all four bounds of (11) and the direction bound (27). Pass from this event to the mean cost.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.real_tail",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.max_cost",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.expected_lower",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.Valid.identifies",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.Valid.ae_input"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 22,
+        "ref": "7.1, complex",
+        "claim": "For all shapes the analogous complex event costs at least Φ(⌈pq/k⌉)/2.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.complex_tail",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.complex_cost",
+          "MatrixComplexity.LimitedRandomness.Holomorphic.joint"
+        ],
+        "external": [
+          "Complexgerms",
+          "Complexgeometry"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "After 7.1, affine fibres",
+        "claim": "Use transverse sections for real locally affine fibres, allowing variation with both inputs. The uncapped lower bound uses the factor four.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.Valid.sliced",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.Valid.slice_tail",
+          "MatrixComplexity.LimitedRandomness.Slice.of_subspace"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "(12), local codimensions",
+        "claim": "The sum condition on local codimensions gives rational transverse sections and the same real event bound.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Dimension.section_exists",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.Measured.sliced",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.Valid.measured_tail"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology",
+          "Frontier"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "After 7.1, complexification",
+        "claim": "Under joint isolation of the complexified accepting equalities the real paths also satisfy the stronger complex bound.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Continuation.At.price",
+          "MatrixComplexity.LimitedRandomness.Machines.Continuation.strong_tail",
+          "MatrixComplexity.LimitedRandomness.Holomorphic.joint_local"
+        ],
+        "external": [
+          "Localgerms",
+          "Complexgeometry"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "7.2, general upper bounds",
+        "claim": "Compress the output to area exponent max(0,P+Q−κ) with the most balanced feasible sides. Add the input-size exponent for total cost by taking a maximum.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.upper",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.affine_upper",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.measured_upper",
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.extended_upper",
+          "MatrixComplexity.LimitedRandomness.Machines.Continuation.combined"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "7.2, real equality of exponents",
+        "claim": "The upper exponents are optimal for either risk when min(P,Q) ≤ D, the area exponent is at most 2D, or κ = 0.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.rectangular_real"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "7.2, complex",
+        "claim": "Matching nonlinear and total exponents for complex equality trees in every shape.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.rectangular_complex"
+        ],
+        "external": [
+          "Complexgerms",
+          "Complexgeometry"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "7.2, real affine",
+        "claim": "Matching exponents for the affine real class in every shape.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.rectangular_affine"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "7.2, real under (12)",
+        "claim": "Matching exponents for the local codimension class in every shape.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.rectangular_measured"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology",
+          "Frontier"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 23,
+        "ref": "7.2, real under complex isolation",
+        "claim": "Matching exponents under the additional complex isolation condition.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Rates.rectangular_extended"
+        ],
+        "external": [
+          "Localgerms",
+          "Complexgeometry"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 25,
+        "ref": "7.3",
+        "claim": "For all block parameters satisfying the rank constraint, two tests of degree at most two in the claim attain G* and max(2,G*) in (16) with perfect completeness.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.thin_verifier",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.Paired.implements",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.System.implements",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.Core.solve",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.product_outer",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.forces"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 25,
+        "ref": "7.4, construction",
+        "claim": "Proportional block choice gives the maximum of W−κ and the uncompressed Gram exponent as an upper bound.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.proportional",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.real_upper"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 25,
+        "ref": "7.4, optimality",
+        "claim": "Sharp total exponent when V₀ ≤ max(2,W−κ), including all κ when V₀ ≤ 2. Sharp nonlinear exponent W−κ throughout the stated interval.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.optimal_both",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.optimal_total",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.all_k"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 26,
+        "ref": "7.5, necessity",
+        "claim": "A gap at total exponent two implies ω > 2.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.necessary"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 26,
+        "ref": "7.5, sufficiency",
+        "claim": "Construct the strict field gap, including the stronger affine real lower bound and a witness with both unrestricted real exponents two.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.small_positive",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.compare",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.gap_at_two",
+          "MatrixComplexity.LimitedRandomness.Machines.Thin.equivalence"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology",
+          "Complexgerms",
+          "Complexgeometry",
+          "Dual"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 30,
+        "ref": "A.1, product case",
+        "claim": "A section isolating the product gives the real partial recovery estimate via a perturbation and projected border rank.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Slice.local_price",
+          "MatrixComplexity.LimitedRandomness.Slice.Minimum.price",
+          "MatrixComplexity.LimitedRandomness.Slice.Jet.projected_limit",
+          "MatrixComplexity.LimitedRandomness.Slice.recover",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.SliceAt.lower"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 31,
+        "ref": "A.2, product case",
+        "claim": "Complex partial recovery from the codimension of a holomorphic fibre.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Holomorphic.codim_price",
+          "MatrixComplexity.LimitedRandomness.Holomorphic.joint"
+        ],
+        "external": [
+          "Complexgerms",
+          "Complexgeometry"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 35,
+        "ref": "B.1, (20)–(21)",
+        "claim": "For arbitrary random finite trees bound the probability of d gates and the expected operations on acceptance.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.arithmetic",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.worst_mean"
+        ],
+        "external": [
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 35,
+        "ref": "B.1, (22) and C.3",
+        "claim": "Exact feasibility for uniform and weighted finite laws, even with the gate budget restricted to accepting correct runs. The required count changes from pq to ⌈pq/2⌉ at 2d.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.exact_weighted",
+          "MatrixComplexity.LimitedRandomness.Machines.Construction.exact_uniform"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 37,
+        "ref": "B.5, lower",
+        "claim": "Sharp leading constants c−ε and 3(c−ε) in the two worst-input expected bills for square products at fixed probabilities.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.sharp",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.arithmetic_tape"
+        ],
+        "external": [
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 37,
+        "ref": "B.5, upper",
+        "claim": "Simultaneous leading constants with at most n gates and (3+o(1))n² operations per execution. Perfect completeness also holds with Sε/n² tending to one.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.anti_concentrate",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.good",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.assemble",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.time_le",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.joint",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.perfect"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 39,
+        "ref": "C.1",
+        "claim": "Squared-cost sum on a heavy set and the uniform event bound (26). The direction estimate (27) applies to arbitrary shapes.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Geometry.support_sum",
+          "MatrixComplexity.LimitedRandomness.Geometry.direction_lower",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.weighted_quadratic",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.uniform_quadratic"
+        ],
+        "external": [
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 40,
+        "ref": "C.3",
+        "claim": "A fixed rank-one error hyperplane survives below 2d. At the endpoint a space of codimension at most two survives. Apply the simultaneous form on a common graph box.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Singular.first_interval",
+          "MatrixComplexity.LimitedRandomness.Singular.CommonLine.fixed",
+          "MatrixComplexity.LimitedRandomness.Singular.budget_room",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.small_count",
+          "MatrixComplexity.LimitedRandomness.Machines.Deck.small_bound"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 48,
+        "ref": "E.2, lower and optimum",
+        "claim": "From d through 2d gates the minimum worst-input expected bits equal (c−ε)(log₂ s + log₂ max(ln s,1/ε)) up to an absolute additive constant.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.first_interval",
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.Tape.first_lower"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 48,
+        "ref": "E.2, upper",
+        "claim": "Dyadic branch selection and a finite fair-bit implementation, with both arithmetic constants at fixed probabilities on squares.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.deploy",
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.Flip.possible",
+          "MatrixComplexity.LimitedRandomness.Machines.Accounting.joint"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 49,
+        "ref": "E.3, converse",
+        "claim": "Invert the nonlinear exponent curve for expected and maximum fair bits even with a worst-input expected arithmetic constraint. Includes the total cost range and zero-error converse.",
+        "status": "B",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.inverse_tradeoff",
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.converse",
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.zero_lower"
+        ],
+        "external": [
+          "Realgerms",
+          "Topology"
+        ],
+        "gap": ""
+      },
+      {
+        "page": 49,
+        "ref": "E.3, attainability",
+        "claim": "Match both leading bit costs under per-execution budgets. At the multiplication exponent a deterministic plan suffices.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.sufficient",
+          "MatrixComplexity.LimitedRandomness.Machines.Coin.no_bits"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "`Rates.Exact` in `SeedExperiment.lean` supplies a single perfectly complete construction and two optimality equivalences. Each equivalence quantifies over both risks. A mean bound is uniform in the input and averages the cost over seeds only. The lower bounds on adaptive computation allow countably many accepting histories, using every finite partial sum. The upper bounds use explicit finite bit plans. For arbitrary laws the decision and counter observations are jointly measurable, as for Borel laws on finite tree shapes with real parameters. The partial recovery statements below specialize to matrix products. The two-test construction uses repeated fixed real bilinear algorithms and a bounded alphabet of interpolation coefficients. It does not require the rational-decomposition variant of Lemma F.1. The additional examples in A.3 and A.5, the separate Hessian estimate in G.1, the numerical illustrations and the open rectangular regimes are outside the claims here.",
+    "references": {
+      "Realgerms": "`HardyCoordinates realOps` in `SeedHardy.lean` packages generic coordinates in the field of definable germs at zero from the right. It supplies representatives, definable choice, the parameter derivative, compatible base derivations and one-variable cell data for those derivations. Use [Wilkie, JAMS 9 (1996)](https://doi.org/10.1090/S0894-0347-96-00216-0), [van den Dries and Miller, §§2 and 4.2–4.5](https://people.math.osu.edu/miller.1987/newg.pdf) and [Fornasiero and Kaplan, Lemma 2.13](https://arxiv.org/pdf/1905.07298). Choose the base coordinates as part of a definable-closure basis over the finite coefficient set. Vary one basis element and refine the graph cells by the signs of second derivatives to obtain `BasePlot`. The derivative limit, critical-point selection, rank estimates and recovery are proved in Lean.",
+      "Complexgerms": "`HardyCoordinates complexOps` is the semialgebraic instance of the coordinate statement in `SeedHardy.lean`. Complexify the ordered germ field using real and imaginary parts. Choose the real and imaginary coordinates jointly generic and differentiate along the real coordinate of each complex entry. This uses the same cell and basis results as [van den Dries and Miller, §4](https://people.math.osu.edu/miller.1987/newg.pdf) and [Fornasiero and Kaplan, Lemma 2.13](https://arxiv.org/pdf/1905.07298). It supplies the coordinate field for the complex partial recovery proof.",
+      "Localgerms": "`HardyCoordinates Machines.Continuation.window` uses the preceding complexification over the real field with restricted analytic functions and exponential. The strip cutoff on the imaginary argument makes the trigonometric factors definable and retains the germs at real arguments. Use [van den Dries and Miller, §§2 and 4](https://people.math.osu.edu/miller.1987/newg.pdf) and [Fornasiero and Kaplan, Lemma 2.13](https://arxiv.org/pdf/1905.07298) as for the other coordinate fields. Used only for the conditional bound after complexifying the real tests.",
+      "Topology": "`Link.NoRetraction` is the finite-dimensional closed-ball no-retraction theorem, [Hatcher, Algebraic Topology, Corollary 2.15](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=123). It is stated with squared radius and a map fixing the boundary. Lean proves the crossing, minimax and perturbation arguments from it.",
+      "Frontier": "`Dimension.Frontier` is the height-zero form of the image and frontier dimension inequalities, [van den Dries and Miller, §§2, 4.2 and 4.7](https://people.math.osu.edu/miller.1987/newg.pdf). Confine the analytic germ to a small box. Its local projection dimension plus the number of free coordinates bounds the dimension of the image. A height-zero limit of points with nonzero height lies on the frontier, which has strictly smaller dimension. Used to obtain rational sections under (12).",
+      "Complexgeometry": "`Holomorphic.Intersection`, `Hyperplane` and `LocalOpen` in `SeedHolomorphic.lean` concern arbitrary finite-dimensional analytic germs. They give subadditivity of codimension under intersection, a dimension drop by one linear combination when the base locus is isolated, and openness near an isolated fibre in equal dimensions. See [Chirka, Complex Analytic Sets](https://doi.org/10.1007/978-94-009-2366-9) and [Demailly, Complex Analytic and Differential Geometry, Chapter II, Theorems 5.9, 6.2, Proposition 8.2 and Theorem 8.8](https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf#page=117). The intersection inequality uses the diagonal. The hyperplane avoids finitely many components. Local openness uses the proper finite restriction. The dimension convention is the least number of linear cuts isolating the origin.",
+      "Dual": "`Machines.Thin.PositiveDual` states existence of a positive rectangular parameter strictly below one with exponent at most two. This is the qualitative consequence of Coppersmith’s rectangular multiplication result cited as [8] on p. 26, also given in [Rectangular matrix multiplication revisited](https://research.ibm.com/publications/rectangular-matrix-multiplication-revisited). The Lean proof uses no numerical exponent bound."
+    },
+    "verification": "The entry and its 567 local dependencies compiled with Lean 4.34.1. All 124 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "premises": {
+      "Realgerms": [
+        "MatrixComplexity.LimitedRandomness.HardyCoordinates"
+      ],
+      "Complexgerms": [
+        "MatrixComplexity.LimitedRandomness.HardyCoordinates"
+      ],
+      "Localgerms": [
+        "MatrixComplexity.LimitedRandomness.HardyCoordinates"
+      ],
+      "Topology": [
+        "MatrixComplexity.LimitedRandomness.Link.NoRetraction"
+      ],
+      "Frontier": [
+        "MatrixComplexity.LimitedRandomness.Dimension.Frontier"
+      ],
+      "Complexgeometry": [
+        "MatrixComplexity.LimitedRandomness.Holomorphic.Intersection",
+        "MatrixComplexity.LimitedRandomness.Holomorphic.Hyperplane",
+        "MatrixComplexity.LimitedRandomness.Holomorphic.LocalOpen"
+      ],
+      "Dual": [
+        "MatrixComplexity.LimitedRandomness.Machines.Thin.PositiveDual"
+      ]
+    },
+    "grade_note": "The proofs use coordinates for definable germs, the no-retraction theorem and dimension bounds. Some extensions also use complex analytic geometry or a positive dual exponent."
+  },
+  "delta-rule-work-depth": {
+    "title": "The Arithmetic Complexity of Batched Delta-Rule Readouts",
+    "sha256": "559650a3c0a5e833e5e341c12cbfbc6da86c23736ded9de9ca808b38251b6198",
+    "entry": "ResultsDeltaRule",
+    "assumptions": "The main work theorem takes d = N, 0 < b ≤ 1, and m ≤ N with m = N^(b+o(1)). The lower bound has a fixed gate β and positive key norm η with βη² outside {0,1}. Only the numerical evaluation assumes equation (2), restricted to the weights (1,b,b).",
+    "goals": [
+      {
+        "page": 3,
+        "ref": "3.1(i)",
+        "claim": "Uniform division-free work and depth on all real inputs for arbitrary admissible channel sequences.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.AsymptoticCosts.PowerGrowth.iff_error",
+          "MatrixComplexity.DeltaRule.uniform_deltaSubprogramBounds",
+          "MatrixComplexity.DeltaRule.divisionFree_delta_growth"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 3,
+        "ref": "3.1(ii), Cor. 5.5",
+        "claim": "Every circuit on the restricted inputs has the stated lower exponent at every depth. Matching minimum work on all inputs.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.DeltaRule.finBatchedDeltaWork_lowerBound",
+          "MatrixComplexity.DeltaRule.any_depth_delta_bound",
+          "MatrixComplexity.DeltaRule.minimumDeltaWork_growth",
+          "MatrixComplexity.DeltaRule.delta_work_and_depth"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 3,
+        "ref": "3.1, numerical",
+        "claim": "The work exponent specializes to 2 + b²/4 under the paper’s numerical hypothesis.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.DeltaRule.DeltaNumericalFormula",
+          "MatrixComplexity.DeltaRule.delta_exponent_value",
+          "MatrixComplexity.DeltaRule.delta_numerical_growth"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 3,
+        "ref": "Cor. 3.2(a–c)",
+        "claim": "Depth N^θ with the two work regimes separated at θ = 1−b, plus the log-squared bound, including b = 1.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.DeltaRule.restrict_delta_channels",
+          "MatrixComplexity.DeltaRule.delta_power_depth",
+          "MatrixComplexity.DeltaRule.delta_log_squared_depth",
+          "MatrixComplexity.DeltaRule.depth_exponent_cases"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 5,
+        "ref": "4.3 and Table 2",
+        "claim": "Exact schedule at every chunk length, with seven matrix products, triangular inversion, explicit overhead and the work-optimal r=m family.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.DeltaRule.tableInverse_admissible",
+          "MatrixComplexity.DeltaRule.tableOps",
+          "MatrixComplexity.DeltaRule.arbitrary_chunk_circuit",
+          "MatrixComplexity.DeltaRule.table_chunk_schedule",
+          "MatrixComplexity.DeltaRule.compiledCanonicalDelta_value",
+          "MatrixComplexity.DeltaRule.divisionFree_delta_growth"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.4",
+        "claim": "Finite direct-sum rank upper bound and the exponential lower bound at the logarithmic aspect ratio.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.DeltaRule.finBDR_direct_sum_decomposition",
+          "MatrixComplexity.BilinearAlgorithms.equalRectangular_borderRank_sum_log",
+          "MatrixComplexity.DeltaRule.finite_delta_direct_sum"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "`PowerGrowth.iff_error` gives the literal exponent-error convention. The upper bound is realized by a family sharing one depth constant as work slack vanishes. For arbitrary chunk lengths the explicit finite bound keeps all dimensions. The logarithmic depth estimate holds uniformly for dimensions bounded by any fixed power of N, as in Fact 2.1 and all main regimes, hence also for each fixed pair d,m. The inverse budget includes the quadratic row scalings and retains the square work upper exponent. In Theorem 5.4 we normalize the weights by log s. The proof uses the stronger equal-product sum inequality. Remark 3.3 and the separate wider-than-state extension of Appendix B are outside the main scope.",
+    "verification": "The entry and its 81 local dependencies compiled with Lean 4.34.1. All 22 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "grade_note": "The lower bound retains the restrictions on β and η. The numerical exponent assumes equation (2) from the paper."
+  },
+  "exact-per-example-gradient-clipping": {
+    "title": "The Arithmetic Complexity of Exact Per-Example Gradient Clipping",
+    "sha256": "2349b254c9a3899f3345a1851027c2eb7372c4453d6bafeae77f7c06aca62d6b",
+    "entry": "ResultsClipping",
+    "assumptions": "Nonuniform exact real computation trees with arithmetic, division, square roots and trichotomous comparisons. All executed operations must be defined. Positive finite dimensions, with a, b and t nonnegative in the power laws. Only the illustrative profile calculations use the paper's Hypothesis 2.1.",
+    "goals": [
+      {
+        "page": 2,
+        "ref": "1.1 and 1.2",
+        "claim": "Balanced plain, entry and full costs. A faster single entry would improve the square exponent. Characterization of polynomial overhead.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.balanced_exponents",
+          "MatrixComplexity.PerExampleGradientClipping.balanced",
+          "MatrixComplexity.PerExampleGradientClipping.balanced_implication"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "§2, exponent convention",
+        "claim": "The ordinary big-O division-free work exponent agrees with exact rank for all equal outer exponents, including zero.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.work_exponent",
+          "MatrixComplexity.DeltaRule.rankOmega_outer_zero"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "3.1, plain",
+        "claim": "The stacked map and the unclipped neighborhood yield a sharp power lower bound with no exponent slack.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.plain_lower",
+          "MatrixComplexity.PerExampleGradientClipping.finite_plain_power",
+          "MatrixComplexity.PerExampleGradientClipping.sharp_growth"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "3.1, entry",
+        "claim": "Single-entry complexity at exponent S, including width one, one token and strictly active families for every positive width exponent.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.single_feature_lower",
+          "MatrixComplexity.PerExampleGradientClipping.single_token_bound",
+          "MatrixComplexity.PerExampleGradientClipping.active_bound",
+          "MatrixComplexity.PerExampleGradientClipping.active_paths",
+          "MatrixComplexity.PerExampleGradientClipping.entry_lower"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "3.1, full",
+        "claim": "Sharp growth at the larger of P and S, over all nonnegative dimension exponents.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.full_lower",
+          "MatrixComplexity.PerExampleGradientClipping.sharp_growth"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 4,
+        "ref": "3.2",
+        "claim": "Two norm algorithms, legal weight decisions, one-entry and full output circuits, followed by the rounded asymptotic upper bounds.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.df_plain",
+          "MatrixComplexity.PerExampleGradientClipping.df_tall_norms",
+          "MatrixComplexity.PerExampleGradientClipping.df_wide_norms",
+          "MatrixComplexity.PerExampleGradientClipping.build_weights",
+          "MatrixComplexity.PerExampleGradientClipping.build_entry",
+          "MatrixComplexity.PerExampleGradientClipping.build_full",
+          "MatrixComplexity.PerExampleGradientClipping.algorithm_bounds",
+          "MatrixComplexity.PerExampleGradientClipping.upper_bounds"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.6, extraction",
+        "claim": "Both marked wire charts, a common reverse pass, division by a nonzero derivative and mixed coefficients. Charge all extra ratios to necessary inputs.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.charge_ratios",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.tall",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.wide",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.ratio",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.recover",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.tall_rank",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.wide_rank",
+          "MatrixComplexity.PerExampleGradientClipping.Marked.direct_sum"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 6,
+        "ref": "4.6, asymptotic rank",
+        "claim": "Finite inequalities with c = 1/44, rank roots of tensor powers and exact amortization. The lower bound also holds if correctness is required only on active inputs.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.batch_root_bound",
+          "MatrixComplexity.PerExampleGradientClipping.batch_asymptotic",
+          "MatrixComplexity.PerExampleGradientClipping.finite_entry_bound",
+          "MatrixComplexity.PerExampleGradientClipping.aspect_le_asymptoticRank",
+          "MatrixComplexity.PerExampleGradientClipping.rank_quarters"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "§5, boundaries",
+        "claim": "General overhead criterion and unconditional absence of a polynomial overhead if either a or t is zero.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.overhead",
+          "MatrixComplexity.PerExampleGradientClipping.zero_outer",
+          "MatrixComplexity.PerExampleGradientClipping.zero_tokens",
+          "MatrixComplexity.PerExampleGradientClipping.free_boundary"
+        ],
+        "external": [],
+        "gap": ""
+      },
+      {
+        "page": 7,
+        "ref": "5.1 and 5.2",
+        "claim": "Conditional formulas for P and S, overhead exponent and both strict separation tests. Balanced powers 25/8, 13/4 and 1/8 under the same hypothesis.",
+        "status": "A",
+        "declarations": [
+          "MatrixComplexity.PerExampleGradientClipping.profile",
+          "MatrixComplexity.PerExampleGradientClipping.delta_eq",
+          "MatrixComplexity.PerExampleGradientClipping.delta_pos",
+          "MatrixComplexity.PerExampleGradientClipping.conditional_overhead",
+          "MatrixComplexity.PerExampleGradientClipping.balanced_profile"
+        ],
+        "external": [],
+        "gap": ""
+      }
+    ],
+    "notes": "SharpGrowth includes an eventual multiplicative lower constant with no exponent slack. Positive folds of the product tensor use tuple axes reindexed by their cardinalities. The active lower bound applies even with a path budget promised only on strictly clipped inputs. The finite proof translates regular square roots to exp and log internally. The algorithms use only the original gates. Historical numerical records and illustrative plots are outside scope.",
+    "references": {},
+    "verification": "The entry and its 91 local dependencies compiled with Lean 4.34.1. All 44 indexed declarations passed `#check`, `#print` and `#print axioms`. Each axiom list is a subset of `propext`, `Classical.choice` and `Quot.sound`. The paper archive includes the complete audit output and a separate build record.",
+    "grade_note": "The exponent bounds use the paper’s assumptions. The numerical examples retain Hypothesis 2.1."
+  }
+}
