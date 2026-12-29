@@ -13,13 +13,25 @@ SPECTRUM = "https://github.com/openai/math/blob/main/preprints/The-matrix-multip
 EXPONENTS = "https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md"
 DATA = json.loads((ROOT / "content/results.json").read_text(encoding="utf-8"))
 PAPERS = DATA["papers"]
+LEAN = json.loads((ROOT / "content/lean-release.json").read_text(encoding="utf-8"))
+RELEASE = f"{REPO}/releases/tag/{LEAN['tag']}"
+PROOF_ROOT = f"{REPO}/blob/{LEAN['source']}/formalization"
+LEAN_GUIDE = ('<strong>Grade A</strong> proofs use the paper’s assumptions. '
+              '<strong>Grade B</strong> proofs also rely on named external theorems. '
+              f'<a href="{RELEASE}">Release notes and checksums</a>')
 THEMES = DATA["themes"]
 TOOLS = DATA["tools"]
 for paper in PAPERS:
     source = (ROOT / "preprints" / paper["id"] / "index.html").read_text(encoding="utf-8")
     paper["title"] = re.search(r"<title>(.*?)</title>", source)[1]
-    lean = re.search(r'<a class="lean-link" href="([^"]+)">', source)
-    paper["lean"] = lean[1] if lean else None
+    paper["grade"] = None
+    if paper["id"] in LEAN["papers"]:
+        proof = LEAN["papers"][paper["id"]]
+        grade = proof["grade"]
+        if grade not in ("A", "B"):
+            raise ValueError(f"Unverified paper {paper['id']}")
+        paper["grade"] = grade
+        paper["entry"] = proof["entry"]
     paper["path"] = f'preprints/{paper["id"]}/'
 
 
@@ -73,11 +85,45 @@ def page(title, slug, body, scripts=""):
 </body></html>"""
 
 
+def lean_links(paper):
+    if not paper["grade"]:
+        return ""
+    key = paper["id"]
+    filename = f"{key}-lean.zip"
+    download = f"{REPO}/releases/download/{LEAN['tag']}/{filename}"
+    source = f"{PROOF_ROOT}/MatrixComplexityLean/{paper['entry']}.lean#L1"
+    return (f'<a class="lean-download" href="{download}">Lean formalization (.zip)</a>'
+            f'<a class="lean-link" href="{source}">Lean source</a>'
+            f'<a class="lean-grade" href="{PROOF_ROOT}/coverage.md#{key}" title="Coverage, assumptions and theorem statements">Grade {paper["grade"]}</a>')
+
+
+def update_paper_links(paper):
+    if not paper["grade"]:
+        return
+    path = ROOT / paper["path"] / "index.html"
+    source = path.read_text(encoding="utf-8")
+    note = escape(LEAN["papers"][paper["id"]]["note"])
+    section = (f'<div class="lean-files">\n'
+               f'        <div class="lean-actions">{lean_links(paper)}</div>\n'
+               f'        <p>{note}</p>\n'
+               f'      </div>')
+    pattern = r'<div class="lean-files">.*?\n      </div>'
+    if re.search(pattern, source, re.S):
+        updated = re.sub(pattern, lambda _: section, source, count=1, flags=re.S)
+    else:
+        updated, n = re.subn(r'(<div class="paper-links">.*?</div>)',
+                             lambda m: m[1] + "\n      " + section, source, count=1, flags=re.S)
+        if n != 1:
+            raise ValueError(f"Missing paper links in {path}")
+    if source != updated:
+        write(path, updated)
+
+
 def paper_links(paper, root=""):
     path = root + paper["path"]
     links = f'<a href="{path}">Abstract</a><a href="{path}paper.pdf">PDF</a><a href="{path}#citation">BibTeX</a>'
-    if paper["lean"]:
-        links += f'<a class="lean-link" href="{escape(paper["lean"])}">Lean lemmas</a>'
+    if paper["grade"]:
+        links += f'<span class="lean-actions">{lean_links(paper)}</span>'
     return links
 
 
@@ -104,7 +150,8 @@ def results():
     return f"""<main id="main" class="wrap inner atlas">
 <header class="page-intro"><h1>Results</h1>
 <p>Main results by research theme, with their assumptions and theorem references.
-See <a href="{REPO}/blob/main/formalization/coverage.md">Lean coverage</a> for the supporting lemmas verified so far.</p></header>
+Each paper has a separate Lean 4 download.</p>
+<p class="lean-guide">{LEAN_GUIDE}</p></header>
 <aside class="foundation-link"><a href="../#exponents">Exponent curves</a><a href="../#exact-softmax">Exact softmax benchmark</a><a href="#rectangular">Rectangular exponent comparison</a><a href="../foundations/">Mathematical Foundations</a></aside>
 <div class="filters" id="filters" hidden>
 <label class="query">Search results<input id="result-search" type="search" placeholder="Search by title, theorem, or keyword"></label>
@@ -176,6 +223,7 @@ def landscape():
                             f'<h3 id="{heading}">{label}</h3><ul class="paper-list">{"".join(rows)}</ul></article>')
     return f"""<section id="research-map" class="section"><div class="wrap">
 <h2 id="map-title">Research papers</h2>
+<p class="lean-guide">{LEAN_GUIDE}</p>
 <div class="themes">{''.join(theme_blocks)}</div>
 <div class="inline-links research-links" id="paper-index">
 <a href="results/">Browse all results</a>
@@ -195,6 +243,8 @@ def home():
 
 
 def main():
+    for paper in PAPERS:
+        update_paper_links(paper)
     write("index.html", page("When Is Matrix Multiplication Unavoidable?", "", home()))
     write("results/index.html", page("Results", "results/", results()))
     write("foundations/index.html", page("Mathematical Foundations", "foundations/", foundation_page()))

@@ -97,6 +97,13 @@ h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.25; }
 .pdf-link { padding: 0.35rem 0.15rem; }
 .paper-heading h1 { max-width: 30ch; font-size: clamp(2rem, 5.2vw, 3.75rem); }
 .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.2rem; margin-top: 1.25rem; }
+.lean-files { max-width: 76ch; margin-top: 1.3rem; border-top: 1px dashed var(--rule); padding-top: 1rem; }
+.lean-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: baseline; }
+.lean-download { font-weight: 700; }
+@media (max-width: 480px) {
+  .lean-actions { column-gap: .75rem; font-size: .92rem; }
+}
+.lean-files p { margin-top: .3rem; font-size: .94rem; color: var(--muted); }
 .action {
   padding: 0.55rem 1rem;
   color: var(--button-text);

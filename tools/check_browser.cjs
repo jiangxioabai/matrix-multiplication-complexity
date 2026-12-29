@@ -9,6 +9,12 @@ fs.mkdirSync(screenshotDir, { recursive: true });
 const browser = await chromium.launch({channel: process.env.SITE_CHROME || "chrome", headless:true});
 const root = process.env.SITE_URL || "http://127.0.0.1:8765/";
 const papers = require("../content/results.json").papers;
+const leanRelease = require("../content/lean-release.json");
+const formalizations = leanRelease.papers;
+const downloads = new Map(Object.keys(formalizations).map(id => [
+  id, "https://github.com/jiangxioabai/matrix-multiplication-complexity/releases/download/" +
+    leanRelease.tag + "/" + id + "-lean.zip"
+]));
 const paperPaths = papers.map(p => `preprints/${p.id}/`);
 const leanLinks = new Map(paperPaths.map(paperPath => {
   const html = fs.readFileSync(path.join(__dirname, "..", paperPath, "index.html"), "utf8");
@@ -25,6 +31,21 @@ for (const [name,width,height] of [["desktop",1440,1000],["tablet",820,1180],["m
     await page.goto(root+path);
     await page.evaluate(() => document.fonts.ready);
     if (!path || path === "results/" || path.startsWith("preprints/")) {
+      const selected = [...downloads.keys()].filter(id => !path.startsWith("preprints/") || path === "preprints/"+id+"/");
+      const files = page.locator("a.lean-download");
+      assert.equal(await files.count(), selected.length, path);
+      for (const id of selected) {
+        const file = page.locator('a.lean-download[href="'+downloads.get(id)+'"]');
+        assert.equal(await file.innerText(), "Lean formalization (.zip)", id);
+        assert.ok(await file.isVisible(), id);
+        const group = file.locator("..");
+        const grade = formalizations[id].grade;
+        assert.equal(await group.locator(".lean-grade").innerText(), "Grade "+grade, id);
+        assert.ok((await group.locator(".lean-grade").getAttribute("href")).endsWith("/coverage.md#"+id));
+        assert.ok((await group.locator(".lean-link").getAttribute("href")).endsWith("/"+formalizations[id].entry+".lean#L1"));
+        if (path === "results/") assert.equal(await file.locator("xpath=ancestor::article").getAttribute("id"), id);
+        if (!path) assert.equal(await file.locator("xpath=ancestor::li/a[1]").getAttribute("href"), "preprints/"+id+"/");
+      }
       const links = await page.locator("a.lean-link").evaluateAll(elements => elements.map(link => link.href));
       const expected = leanLinks.get(path) ?? [...leanLinks.values()].flat();
       assert.deepEqual(links.sort(), [...expected].sort(), path);

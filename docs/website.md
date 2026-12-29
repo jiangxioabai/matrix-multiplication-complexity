@@ -21,6 +21,35 @@ Commit the editable inputs and generated output together. Publishing from the ex
 4. Keep anonymous works separate from the attributed paper index. Keep exponents symbolic where numeric values depend on a cited result and record any conditional dependencies alongside the statement.
 5. Regenerate the site. Update the GitHub README’s index, then preview the changed pages and compare each theorem summary with its PDF.
 
+## Publish Lean downloads
+
+See the [Lean build instructions](../formalization/README.md) for the pinned
+toolchain, grading and independent archive checks. Use the verified output
+directory with the ZIPs and JSON receipts. Create a new release at the proof
+commit, upload the individual ZIPs to its draft, check all filenames and
+checksums, and publish the release before updating the live links.
+
+From the repository root, record the release tag and local bundle directory.
+For example, the first release uses the following commands.
+
+    python tools/record_lean_release.py --tag lean-v1.0.0 --bundles ../output/lean-release
+    python tools/build_site.py
+    python tools/check_links.py
+    node --check assets/site.js
+
+The recording script validates the publication list, proof commit, grade,
+PDF hash, archive hash and entry module. It updates the GitHub README files
+and content/lean-release.json. The site builder uses the recorded revision
+for source and coverage links. It regenerates the download links on the
+overview, Results and each corresponding paper page. A grade applies to
+the main claims in the recorded PDF version. The notes identify conditions
+and external premises. Preserve the older supporting-lemma links separately.
+
+After deployment, check each public ZIP against its SHA-256 digest in
+content/lean-release.json and confirm that the paper page links to the
+corresponding archive. The offline checks verify link targets and PDF
+versions. The browser tests also check the grouping of links and the grade.
+
 ## Verification
 
 Run the local-link checker after regenerating the site.
@@ -32,13 +61,15 @@ For browser regression checks, install Playwright in a tooling environment with 
 
     node tools/check_browser.cjs
 
-Optional environment variables select the Playwright module path (SITE_PLAYWRIGHT), Chromium channel (SITE_CHROME), preview URL (SITE_URL), and screenshot directory (SITE_SCREENSHOTS). Site pages do not depend on Playwright. The browser check visits the overview, results, foundations, and all 12 abstract pages at three viewport sizes. It also exercises the four demonstrations, search, and the research-theme filter.
+Optional environment variables select the Playwright module path (SITE_PLAYWRIGHT), Chromium channel (SITE_CHROME), preview URL (SITE_URL), and screenshot directory (SITE_SCREENSHOTS). Site pages do not depend on Playwright. The browser check visits the overview, results, foundations, and all 14 abstract pages at three viewport sizes. It also exercises the four demonstrations, search, and the research-theme filter.
 
 ## Source layout
 
 - content/home.html holds the homepage narrative and controls.
 - content/rectangular.html and content/score-differences.html hold the demonstrations on Results and Mathematical Foundations.
 - content/results.json holds structured results and classification.
+- content/lean-release.json records per-paper Lean grades, hashes and the pinned source revision.
+- tools/record_lean_release.py validates release receipts and synchronizes README links.
 - tools/build_site.py holds the shared HTML, contraction figure, landscape relationships, and foundations prose.
 - assets/site.css and assets/site.js implement the shared design and interactive demonstrations.
 - preprints/ holds the individual paper pages and existing resources.

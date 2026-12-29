@@ -1,0 +1,104 @@
+{
+  "tag": "lean-v1.0.0",
+  "source": "ab9213c033cf9ce90384a3acd1f84c1901755047",
+  "papers": {
+    "exact-polynomial-attention": {
+      "grade": "A",
+      "entry": "ResultsPolynomialAttention",
+      "note": "The numerical exponents and gap thresholds retain Hypothesis 2.3 from the paper.",
+      "sha256": "042bbe5a7658478eeef876a3f9a6e664e7a35072f1bdddf9946116d7ac083470",
+      "paper_sha256": "eb85b98e2d8a800bf999241507cfe4b4526a237fc9cb787303416f5bde3a61e6"
+    },
+    "strassen-and-tensor-attention": {
+      "grade": "B",
+      "entry": "ResultsStrassenTensor",
+      "note": "The tensor upper bounds use the graded operator identity with normalized duality and the Hardy–Ramanujan partition asymptotic.",
+      "sha256": "a58fbe3b2bb313c47c092987cf0e7411f0c0b0dc3eb12b52275a1d2b0bd45f1f",
+      "paper_sha256": "1821e54662be76efc78f045a6aa49e9b6f9baedab3840d05992d5b51322b8df7"
+    },
+    "arbitrarily-accurate-softmax-attention": {
+      "grade": "B",
+      "entry": "ResultsAttentionPrecision",
+      "note": "The proofs use Q19, Theorem 55, a Laurent arc criterion and bounds of Khovanskii and Heintz. The numerical specialization also uses the square exponent.",
+      "sha256": "8ddfd6dc04e9c5f6c8cfc9e15748d3be8d63e13b890a045cec9c8e9588b1c8c1",
+      "paper_sha256": "8db1816cf83b96dcfeffd63caecec05a97fc29d101ccefd3bf13fd7840d36c28"
+    },
+    "preprocessed-softmax-attention": {
+      "grade": "B",
+      "entry": "ResultsPreprocessedAttention",
+      "note": "The generic lower bounds use Wilkie’s theorem on the real exponential field.",
+      "sha256": "61a06b4ba58a21c78f724eafa98fe64e55153c44432ea7b5d49a0b4351f5ee7c",
+      "paper_sha256": "9639d934ff6825d21432596cedf7e353aaab4c0cbf708141f5f74dadac68a227"
+    },
+    "exact-transformer-cache-updates": {
+      "grade": "B",
+      "entry": "ResultsCacheUpdates",
+      "note": "The lifting argument uses Wilkie’s theorem on the real exponential field.",
+      "sha256": "c3790bf1b3406887d92d12624b28eec147cd664bc47da73f8d91407c955c341e",
+      "paper_sha256": "b9a73a7b8e63e61b9be032365f362b6642fcf18c56f8f479a02d24d24ea64ef2"
+    },
+    "memory-recomputation-attention": {
+      "grade": "A",
+      "entry": "ResultsMemoryRecomputation",
+      "note": "The symbolic tradeoff uses the paper’s assumptions. Corollary 2.5 retains the stated formula for rectangular exponents.",
+      "sha256": "64b6dab9e62ed72bb38b24f49f7f4a841887a8dab860a848fca770fef31fb16b",
+      "paper_sha256": "8a6499787314c64f3710cc70425778652de8a2555b2c83ef2df8ca4f97b77495"
+    },
+    "unrestricted-attention-io": {
+      "grade": "B",
+      "entry": "ResultsAttentionIO",
+      "note": "The proofs use a spectral placement theorem over finite fields and the formula for sorted rectangular exponents.",
+      "sha256": "bf18509f31601cfd3e9f1099f24796dbec7fbc39a3196165b180ce4dd990680a",
+      "paper_sha256": "5143776a69d6defcbf330209568e525012d46fa759ebcd921a93b3c10376db51"
+    },
+    "exact-batched-top1": {
+      "grade": "B",
+      "entry": "ResultsBatchedTop1",
+      "note": "The proofs use Wilkie’s theorem, Alon’s sign bound, AKS sorting and fast circuits for polynomial products, power sums, binary convolution and Hankel determinants.",
+      "sha256": "89448ea9d26dbc04624c44f60ca7ea9eb0dfe08d8232f6e715d6e9bd9f996510",
+      "paper_sha256": "0c4ad4d336e412f42ec242b1b44d8d76b8924f67c7c456a41978ff443ef97c45"
+    },
+    "softmax-sampling-min-entropy": {
+      "grade": "B",
+      "entry": "ResultsSoftmaxSampling",
+      "note": "The lower bounds retain rOVC. The sampling lower bound also uses Chen’s Lemma 3.3 on the Boolean inner-product gap.",
+      "sha256": "d652089b73168d837ef42b2e9ada3f56b80b7cc4a854286ae016678cb96d92cd",
+      "paper_sha256": "e3ba602377422fe21e539ccc63ab4b17fa39dc43861a570fc83ba7d0661aea41"
+    },
+    "exact-ridge-prediction": {
+      "grade": "B",
+      "entry": "ResultsRidge",
+      "note": "The lower bounds use iterated Puiseux fields with compatible places, derivations and an embedding of the original field.",
+      "sha256": "bb78fae4473888a71514fdf5d09f4ea5c5e2f69e363487b3468df4a233563315",
+      "paper_sha256": "0f141a7ec3b289b6cfcaeaaf1bd4d4bd17da9220c8ebec80c5a16640c064e461"
+    },
+    "deterministic-matrix-product-verification": {
+      "grade": "B",
+      "entry": "ResultsDeterministicVerification",
+      "note": "The accepting-path argument uses Wilkie’s theorem on the real exponential field.",
+      "sha256": "d0f010a231a4bf8b1c46d8d31ad2142cb0c501fa967b9b0fdfeba61a6cf5fce2",
+      "paper_sha256": "7c064b971b6011ceab7276804909a9c1b49ccfd8af7237ee412530a44fc4b212"
+    },
+    "limited-randomness": {
+      "grade": "B",
+      "entry": "ResultsLimitedRandomness",
+      "note": "The proofs use coordinates for definable germs, the no-retraction theorem and dimension bounds. Some extensions also use complex analytic geometry or a positive dual exponent.",
+      "sha256": "a37ee7ee666a25dffbc4630783b5f75b1f1b923795b541534ae819b0d4df641c",
+      "paper_sha256": "7acd626fc8ad3ee2be092570e228772914b28710cc799f1bdbe25fb729de0a90"
+    },
+    "delta-rule-work-depth": {
+      "grade": "A",
+      "entry": "ResultsDeltaRule",
+      "note": "The lower bound retains the restrictions on β and η. The numerical exponent assumes equation (2) from the paper.",
+      "sha256": "ee8697ed3a512b0501cde014490d454e784184c3883ff3a4dabef1191be531e3",
+      "paper_sha256": "559650a3c0a5e833e5e341c12cbfbc6da86c23736ded9de9ca808b38251b6198"
+    },
+    "exact-per-example-gradient-clipping": {
+      "grade": "A",
+      "entry": "ResultsClipping",
+      "note": "The exponent bounds use the paper’s assumptions. The numerical examples retain Hypothesis 2.1.",
+      "sha256": "36188e5830fa47c94dfc3bfc3e1c59e0618f81899dea74979bdec138a10c17e3",
+      "paper_sha256": "2349b254c9a3899f3345a1851027c2eb7372c4453d6bafeae77f7c06aca62d6b"
+    }
+  }
+}

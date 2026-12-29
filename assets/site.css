@@ -123,6 +123,12 @@ select{appearance:none;padding-right:1.65rem;background:var(--white) url("data:i
 .paper-list li>div:first-child>a:hover{text-decoration:underline}
 .paper-list small{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}
 .inline-links{font-size:.9rem;white-space:nowrap}
+.lean-guide,.page-intro>p.lean-guide:last-child{max-width:100ch;color:var(--muted);font-size:.96rem}
+#research-map .lean-guide{margin-block:1rem 1.8rem}
+.inline-links .lean-actions{display:inline-flex;flex-wrap:wrap;gap:.65rem 1.05rem}
+.inline-links .lean-download{font-weight:700}
+.lean-guide a{white-space:nowrap}
+@media(max-width:480px){.inline-links .lean-actions{column-gap:.75rem}}
 .footer{padding:2rem 0;border-top:1px solid var(--rule);background:#edeae2;font-size:.9rem}
 .footer-credit{margin-top:1.2rem;padding-top:.7rem;border-top:1px solid var(--rule);font-size:1rem}
 .footer p{color:var(--muted);margin:.25rem 0 0}
